@@ -138,6 +138,18 @@
     }
     #theme-entry-table-container input[type="number"] { width: 7rem; }
     #theme-entry-table-container input[type="text"] { min-width: 220px; }
+    #theme-entry-table-container input[data-entry-num-label],
+    #theme-entry-table-container input[data-entry-den-label] {
+      display: block;
+      width: 100%;
+      min-width: 240px;
+      margin-bottom: 0.5rem;
+    }
+    #theme-entry-table-container input[data-entry-num],
+    #theme-entry-table-container input[data-entry-den] {
+      display: block;
+      width: 100%;
+    }
     #add-kpi-modal input,
     #add-kpi-modal select {
       width: 100%;
@@ -1660,8 +1672,12 @@
             num: Number(row.num),
             den: Number(row.den),
             pct: Number(row.den) > 0 ? Number(((Number(row.num) / Number(row.den)) * 100).toFixed(2)) : 0,
-            note: row.note || ''
+            note: row.note || '',
+            numerator_label: row.numerator_label || '',
+            denominator_label: row.denominator_label || ''
           };
+          if (entry.numerator_label) kpi.numerator_label = entry.numerator_label;
+          if (entry.denominator_label) kpi.denominator_label = entry.denominator_label;
 
           const idx = kpi.history.findIndex(h => h.block === entry.block && h.month === entry.month);
           if (idx >= 0) kpi.history[idx] = entry;
@@ -2547,8 +2563,8 @@
           <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200 uppercase">
             <tr>
               <th class="px-4 py-3">Indicator</th>
-              <th class="px-4 py-3">Numerator</th>
-              <th class="px-4 py-3">Denominator</th>
+              <th class="px-4 py-3">Numerator definition + value</th>
+              <th class="px-4 py-3">Denominator definition + value</th>
               <th class="px-4 py-3">Percentage</th>
               <th class="px-4 py-3">Action / To-Do Note <span class="font-normal normal-case text-slate-400">(optional)</span></th>
             </tr>
@@ -2567,12 +2583,12 @@
                     ${!isDue ? '<span class="mt-1 inline-block rounded bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-500">Not due this month</span>' : ''}
                   </td>
                   <td class="px-4 py-3">
-                    <span class="mb-1 block max-w-[190px] text-[10px] leading-snug text-slate-500">${escapeHtml(kpi.numerator_label || 'Numerator / achieved value')}</span>
-                    <input type="number" min="0" step="any" data-entry-num="${id}" value="${entry ? escapeHtml(entry.num) : ''}" placeholder="Value" aria-label="Numerator value for ${escapeHtml(kpi.name)}" ${isDue ? '' : 'disabled'}>
+                    <input type="text" data-entry-num-label="${id}" value="${escapeHtml(kpi.numerator_label || '')}" placeholder="What are you counting?" aria-label="Numerator definition for ${escapeHtml(kpi.name)}" ${isDue ? '' : 'disabled'}>
+                    <input type="number" min="0" step="any" data-entry-num="${id}" value="${entry ? escapeHtml(entry.num) : ''}" placeholder="Numerator value" aria-label="Numerator value for ${escapeHtml(kpi.name)}" ${isDue ? '' : 'disabled'}>
                   </td>
                   <td class="px-4 py-3">
-                    <span class="mb-1 block max-w-[190px] text-[10px] leading-snug text-slate-500">${escapeHtml(kpi.denominator_label || 'Denominator / base value')}</span>
-                    <input type="number" min="0.000001" step="any" data-entry-den="${id}" value="${entry ? escapeHtml(entry.den) : ''}" placeholder="Value" aria-label="Denominator value for ${escapeHtml(kpi.name)}" ${isDue ? '' : 'disabled'}>
+                    <input type="text" data-entry-den-label="${id}" value="${escapeHtml(kpi.denominator_label || '')}" placeholder="What is the total/base?" aria-label="Denominator definition for ${escapeHtml(kpi.name)}" ${isDue ? '' : 'disabled'}>
+                    <input type="number" min="0.000001" step="any" data-entry-den="${id}" value="${entry ? escapeHtml(entry.den) : ''}" placeholder="Denominator value" aria-label="Denominator value for ${escapeHtml(kpi.name)}" ${isDue ? '' : 'disabled'}>
                   </td>
                   <td class="px-4 py-3"><span data-entry-pct="${id}" class="inline-flex min-w-[76px] justify-center rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 font-black tabular-nums text-emerald-800">${entry ? Number(entry.pct).toFixed(2) : isDue ? '0.00' : '—'}${entry || isDue ? '%' : ''}</span></td>
                   <td class="px-4 py-3"><input type="text" data-entry-note="${id}" value="${entry ? escapeHtml(entry.note || '') : ''}" placeholder="Add an action or next step..." aria-label="Action note for ${escapeHtml(kpi.name)}" ${isDue ? '' : 'disabled'}></td>
@@ -2736,15 +2752,23 @@
       for (const kpi of kpis) {
         if (!isEntryPeriodAllowed(kpi.periodicity, monthInput)) continue;
         const id = CSS.escape(kpi.id);
+        const numeratorLabelInput = document.querySelector(`[data-entry-num-label="${id}"]`);
         const numeratorInput = document.querySelector(`[data-entry-num="${id}"]`);
+        const denominatorLabelInput = document.querySelector(`[data-entry-den-label="${id}"]`);
         const denominatorInput = document.querySelector(`[data-entry-den="${id}"]`);
         const noteInput = document.querySelector(`[data-entry-note="${id}"]`);
-        if (!numeratorInput || !denominatorInput || !noteInput) continue;
+        if (!numeratorLabelInput || !numeratorInput || !denominatorLabelInput || !denominatorInput || !noteInput) continue;
 
+        const numeratorLabel = numeratorLabelInput.value.trim();
         const numeratorText = numeratorInput.value.trim();
+        const denominatorLabel = denominatorLabelInput.value.trim();
         const denominatorText = denominatorInput.value.trim();
         const note = noteInput.value.trim();
         if (!numeratorText && !denominatorText && !note) continue;
+        if (!numeratorLabel || !denominatorLabel) {
+          showToast(`Enter both numerator and denominator definitions for "${kpi.name}".`);
+          return;
+        }
         if (!numeratorText || !denominatorText) {
           showToast(`Enter both numerator and denominator for "${kpi.name}".`);
           return;
@@ -2756,7 +2780,15 @@
           showToast(`Use a non-negative numerator and a denominator greater than zero for "${kpi.name}".`);
           return;
         }
-        entries.push({ kpi, num, den, pct: Number(((num / den) * 100).toFixed(2)), note });
+        entries.push({
+          kpi,
+          numeratorLabel,
+          denominatorLabel,
+          num,
+          den,
+          pct: Number(((num / den) * 100).toFixed(2)),
+          note
+        });
       }
 
       if (!entries.length) {
@@ -2767,8 +2799,10 @@
         return;
       }
 
-      entries.forEach(({ kpi, num, den, pct, note }) => {
-        const entry = { block, month: monthInput, label, num, den, pct, note };
+      entries.forEach(({ kpi, numeratorLabel, denominatorLabel, num, den, pct, note }) => {
+        kpi.numerator_label = numeratorLabel;
+        kpi.denominator_label = denominatorLabel;
+        const entry = { block, month: monthInput, label, num, den, pct, note, numerator_label: numeratorLabel, denominator_label: denominatorLabel };
         const existingIdx = kpi.history.findIndex(item => item.block === block && item.month === monthInput);
         if (existingIdx >= 0) kpi.history[existingIdx] = entry;
         else kpi.history.push(entry);
@@ -2787,8 +2821,8 @@
           den,
           pct,
           note,
-          numerator_label: kpi.numerator_label || '',
-          denominator_label: kpi.denominator_label || '',
+          numerator_label: numeratorLabel,
+          denominator_label: denominatorLabel,
           updated_by: currentUser ? currentUser.username : 'unknown'
         });
       });
