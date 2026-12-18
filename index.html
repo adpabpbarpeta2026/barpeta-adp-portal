@@ -8,6 +8,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Lucide Icons CDN -->
   <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="kpi-report-catalog.js"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -53,6 +54,127 @@
       border: 1px solid #94a3b8;
       border-radius: 0.5rem;
       min-height: 2.25rem;
+    }
+    .kpi-entry-filters {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.75rem;
+      padding: 1rem;
+      border: 1px solid #dbe3ec;
+      border-radius: 1rem;
+      background: linear-gradient(135deg, #ffffff, #f8fafc);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    .kpi-entry-filters > div { min-width: 0; }
+    .kpi-entry-filters label {
+      display: block;
+      margin-bottom: 0.4rem;
+      color: #475569;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .kpi-entry-filters select {
+      width: 100%;
+      min-height: 2.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 0.7rem;
+      background: #fff;
+      padding: 0.6rem 0.75rem;
+      color: #0f172a;
+      font-weight: 700;
+      transition: border-color 120ms ease, box-shadow 120ms ease;
+    }
+    .kpi-entry-filters select:focus,
+    #theme-entry-table-container input:focus,
+    #add-kpi-modal input:focus,
+    #add-kpi-modal select:focus {
+      outline: none;
+      border-color: #d97706;
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15);
+    }
+    #theme-entry-table-container {
+      max-height: min(58vh, 640px);
+      overflow: auto;
+      border-radius: 1rem;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+    #theme-entry-table-container table {
+      min-width: 980px;
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+    #theme-entry-table-container thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #f8fafc;
+      padding-top: 0.9rem;
+      padding-bottom: 0.9rem;
+      color: #475569;
+      font-size: 0.63rem;
+      letter-spacing: 0.06em;
+    }
+    #theme-entry-table-container tbody tr { transition: background-color 120ms ease; }
+    #theme-entry-table-container tbody tr:nth-child(even) { background: #fcfdff; }
+    #theme-entry-table-container tbody tr:nth-child(even):hover,
+    #theme-entry-table-container tbody tr:nth-child(odd):hover { background: #fffbeb; }
+    #theme-entry-table-container tbody td {
+      padding-top: 1rem;
+      padding-bottom: 1rem;
+      vertical-align: middle;
+    }
+    #theme-entry-table-container tbody td:first-child { white-space: normal; }
+    #theme-entry-table-container input {
+      min-height: 2.65rem;
+      border-color: #cbd5e1;
+      border-radius: 0.65rem;
+      background: #fff;
+      color: #0f172a;
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: border-color 120ms ease, box-shadow 120ms ease;
+    }
+    #theme-entry-table-container input[type="number"] { width: 7rem; }
+    #theme-entry-table-container input[type="text"] { min-width: 220px; }
+    #add-kpi-modal input,
+    #add-kpi-modal select {
+      width: 100%;
+      min-height: 2.65rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 0.65rem;
+      color: #0f172a;
+    }
+    #tab-data-entry .entry-save-bar {
+      position: sticky;
+      bottom: -1.5rem;
+      z-index: 3;
+      margin: 0 -0.5rem -0.5rem;
+      padding: 0.85rem 0.5rem;
+      border-top: 1px solid #e2e8f0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+    }
+    .admin-tab-nav {
+      display: flex;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: thin;
+    }
+    .admin-tab-nav button { flex-shrink: 0; }
+    @media (max-width: 1023px) {
+      .kpi-entry-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 639px) {
+      .kpi-entry-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0.75rem; gap: 0.65rem; }
+      .kpi-entry-filters select { min-height: 2.6rem; padding: 0.5rem; font-size: 0.75rem; }
+      #tab-data-entry .entry-save-bar { bottom: -1rem; }
+      #tab-data-entry .entry-save-bar button[type="submit"] { padding-inline: 0.75rem; font-size: 0.65rem; }
+      .admin-tab-nav button { font-size: 0.65rem; }
+    }
+    @media (max-width: 380px) {
+      .kpi-entry-filters { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -259,12 +381,12 @@
             <div class="flex items-center space-x-1.5 bg-slate-100 p-1 rounded-lg">
               <span class="text-[11px] font-bold text-slate-500 uppercase px-2">Period:</span>
               <select id="kpi-period-filter" onchange="renderKpis()" class="period-control text-xs font-bold px-2.5 py-1.5 text-slate-800 focus:outline-none">
-                <option value="all">All recorded months</option>
-                <optgroup label="Cumulative periods">
-                  <option value="cum1">1st cumulative (Apr-Jun)</option>
-                  <option value="cum2">2nd cumulative (Jul-Aug)</option>
-                  <option value="cum3">3rd cumulative (Sep-Nov)</option>
-                  <option value="cum4">4th cumulative (Dec-Mar)</option>
+                <option value="all">All reporting periods</option>
+                <optgroup label="Fiscal-year reporting windows">
+                  <option value="cum1">Q1 snapshot (Apr-Jun)</option>
+                  <option value="cum2">Q2 snapshot (Jul-Sep)</option>
+                  <option value="cum3">Q3 snapshot (Oct-Dec)</option>
+                  <option value="cum4">Q4 snapshot (Jan-Mar)</option>
                 </optgroup>
                 <optgroup label="Monthly">
                   <option value="2026-04">April 2026</option>
@@ -314,11 +436,11 @@
             <option value="2026-08">August 2026</option>
             <option value="2026-07">July 2026</option>
             <option value="2026-03">March 2026</option>
-            <optgroup label="Cumulative periods">
-              <option value="cum1">1st cumulative (Apr-Jun)</option>
-              <option value="cum2">2nd cumulative (Jul-Aug)</option>
-              <option value="cum3">3rd cumulative (Sep-Nov)</option>
-              <option value="cum4">4th cumulative (Dec-Mar)</option>
+            <optgroup label="Fiscal-year reporting windows">
+              <option value="cum1">Q1 snapshot (Apr-Jun)</option>
+              <option value="cum2">Q2 snapshot (Jul-Sep)</option>
+              <option value="cum3">Q3 snapshot (Oct-Dec)</option>
+              <option value="cum4">Q4 snapshot (Jan-Mar)</option>
             </optgroup>
             <optgroup label="All months">
               <option value="2026-04">April 2026</option>
@@ -538,7 +660,7 @@
 
   <!-- MODAL: ADD NEW KPI -->
   <div id="add-kpi-modal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-xl w-full max-h-[92vh] overflow-y-auto p-6 sm:p-8 shadow-2xl">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto p-5 sm:p-8 shadow-2xl">
       <div class="flex justify-between items-start border-b border-slate-100 pb-3">
         <div>
           <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Indicator Registry</span>
@@ -550,7 +672,7 @@
         </button>
       </div>
 
-      <form onsubmit="handleCreateNewKpi(event)" class="space-y-4 mt-4 text-xs">
+      <form onsubmit="handleCreateNewKpi(event)" class="space-y-5 mt-5 text-xs">
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block font-bold text-slate-700 uppercase mb-1">Target Segment</label>
@@ -565,41 +687,15 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-3 gap-3">
+        <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block font-bold text-slate-700 uppercase mb-1">Sl No (e.g. 1.5)</label>
             <input type="text" id="new-kpi-sl" required placeholder="1.5" class="w-full border border-slate-300 rounded-lg p-2.5 bg-white">
           </div>
-          <div class="col-span-2">
+          <div>
             <label class="block font-bold text-slate-700 uppercase mb-1">Implementing Department</label>
             <input type="text" id="new-kpi-dept" required placeholder="e.g. Health & Family Welfare" class="w-full border border-slate-300 rounded-lg p-2.5 bg-white">
           </div>
-        </div>
-
-        <div>
-          <label class="block font-bold text-slate-700 uppercase mb-1">Indicator Name / Description</label>
-          <input type="text" id="new-kpi-name" required placeholder="e.g. Percentage of children screened for micronutrient deficiencies" class="w-full border border-slate-300 rounded-lg p-2.5 bg-white">
-        </div>
-
-        <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-3">
-          <span class="font-bold text-slate-800 uppercase block text-[11px]">Initial Cycle Data Setup (Numerator / Denominator)</span>
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block text-[10px] font-semibold text-slate-600 uppercase mb-1">Initial Numerator (Achieved)</label>
-              <input type="number" id="new-kpi-num" oninput="calculateModalPercentage()" required placeholder="e.g. 1200" class="w-full border border-slate-300 rounded-lg p-2 bg-white">
-            </div>
-            <div>
-              <label class="block text-[10px] font-semibold text-slate-600 uppercase mb-1">Initial Denominator (Total Target Base)</label>
-              <input type="number" id="new-kpi-den" oninput="calculateModalPercentage()" required placeholder="e.g. 1500" class="w-full border border-slate-300 rounded-lg p-2 bg-white">
-            </div>
-          </div>
-          <div class="flex justify-between items-center text-slate-700 font-bold pt-1">
-            <span>Computed Initial Value:</span>
-            <span id="new-kpi-calc-preview" class="text-emerald-700 font-black text-sm">0.00%</span>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-3 gap-3">
           <div>
             <label class="block font-bold text-slate-700 uppercase mb-1">Periodicity</label>
             <select id="new-kpi-period" class="w-full border border-slate-300 rounded-lg p-2.5 bg-white">
@@ -609,6 +705,49 @@
               <option>Yearly</option>
             </select>
           </div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 uppercase mb-1">Indicator Name / Description</label>
+          <input type="text" id="new-kpi-name" required placeholder="e.g. Percentage of children screened for micronutrient deficiencies" class="w-full border border-slate-300 rounded-lg p-2.5 bg-white">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 uppercase mb-1">Initial Month</label>
+            <select id="new-kpi-month" required class="w-full border border-slate-300 rounded-lg p-2.5 bg-white"></select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 uppercase mb-1">Initial Year</label>
+            <select id="new-kpi-year" required class="w-full border border-slate-300 rounded-lg p-2.5 bg-white"></select>
+          </div>
+        </div>
+
+        <div class="p-4 bg-amber-50/70 border border-amber-200 rounded-2xl space-y-3">
+          <div class="flex items-start gap-2">
+            <i data-lucide="calculator" class="w-4 h-4 text-amber-700 mt-0.5"></i>
+            <div>
+              <span class="font-bold text-slate-800 uppercase block text-[11px]">Initial Cycle Data</span>
+              <span class="text-[11px] text-slate-500">Enter achieved and base values; percentage is calculated automatically.</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-600 uppercase mb-1">Initial Numerator (Achieved)</label>
+              <input type="number" min="0" step="any" id="new-kpi-num" oninput="calculateModalPercentage()" required placeholder="e.g. 1200" class="w-full border border-slate-300 rounded-lg p-2 bg-white">
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-600 uppercase mb-1">Initial Denominator (Total Target Base)</label>
+              <input type="number" min="0.000001" step="any" id="new-kpi-den" oninput="calculateModalPercentage()" required placeholder="e.g. 1500" class="w-full border border-slate-300 rounded-lg p-2 bg-white">
+            </div>
+          </div>
+          <div class="flex justify-between items-center text-slate-700 font-bold pt-2 border-t border-amber-200">
+            <span class="text-[11px] uppercase tracking-wide">Computed Initial Value</span>
+            <span id="new-kpi-calc-preview" class="text-emerald-800 bg-white border border-emerald-200 rounded-lg px-3 py-1.5 font-black text-sm">0.00%</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
           <div>
             <label class="block font-bold text-slate-700 uppercase mb-1">Baseline Value (%)</label>
             <input type="number" step="0.01" id="new-kpi-baseline" required placeholder="50.0" class="w-full border border-slate-300 rounded-lg p-2.5 bg-white">
@@ -706,19 +845,28 @@
       </div>
 
       <!-- Navigation Tabs -->
-      <div class="flex border-b border-slate-200 mt-4 space-x-4 text-xs font-bold">
+      <div class="admin-tab-nav border-b border-slate-200 mt-4 space-x-4 text-xs font-bold">
         <button onclick="switchAdminTab('data-entry')" id="btn-tab-data-entry" class="pb-2 border-b-2 border-slate-950 text-slate-950">1. Monthly Data Entry</button>
         <button onclick="switchAdminTab('project-management')" id="btn-tab-project-management" class="pb-2 border-b-2 border-transparent text-slate-500 hover:text-slate-800">2. Project & Scheme Status</button>
         <button onclick="switchAdminTab('kpi-management')" id="btn-tab-kpi-management" class="pb-2 border-b-2 border-transparent text-slate-500 hover:text-slate-800">3. Indicator Catalog</button>
         <button onclick="switchAdminTab('account-management')" id="btn-tab-account-management" class="pb-2 border-b-2 border-transparent text-slate-500 hover:text-slate-800">4. Officer Accounts</button>
       </div>
 
-      <!-- TAB 1: Monthly Entry Form -->
-      <div id="tab-data-entry" class="space-y-4 mt-4">
-        <form onsubmit="handleLiveKpiSave(event)" class="space-y-4 text-xs">
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+      <!-- TAB 1: Theme-Wise Monthly Entry -->
+      <div id="tab-data-entry" class="space-y-5 mt-5">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 px-1">
+          <div>
+            <h4 class="text-base font-black text-slate-900">Theme-wise KPI data entry</h4>
+            <p class="text-xs text-slate-500 mt-1">Rows are enabled only when the selected month matches each indicator’s reporting cadence (fiscal year: April–March).</p>
+          </div>
+          <span id="theme-entry-count" class="inline-flex items-center gap-1.5 w-fit rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-[11px] font-bold text-amber-900">
+            <i data-lucide="list-checks" class="w-3.5 h-3.5"></i>
+            <span>0 indicators</span>
+          </span>
+        </div>
+        <div class="kpi-entry-filters text-xs">
             <div>
-              <label class="block font-bold text-slate-700 uppercase mb-1">Programme</label>
+              <label class="block font-bold text-slate-700 uppercase mb-1">Segment</label>
               <select id="kpi-input-segment" onchange="syncAdminEntryThemes()" class="w-full border border-slate-300 rounded-lg p-2.5 bg-white font-semibold text-slate-800">
                 <option value="ADP">ADP</option>
                 <option value="ABP">ABP</option>
@@ -726,11 +874,11 @@
             </div>
             <div>
               <label class="block font-bold text-slate-700 uppercase mb-1">Theme</label>
-              <select id="kpi-input-theme" onchange="syncAdminIndicatorDropdown()" class="w-full border border-slate-300 rounded-lg p-2.5 bg-white font-semibold text-slate-800"></select>
+              <select id="kpi-input-theme" onchange="renderThemeEntryRows()" class="w-full border border-slate-300 rounded-lg p-2.5 bg-white font-semibold text-slate-800"></select>
             </div>
             <div>
-              <label class="block font-bold text-slate-700 uppercase mb-1">Target Block Jurisdiction</label>
-              <select id="kpi-input-block" class="w-full border border-slate-300 rounded-lg p-2.5 bg-white font-semibold text-slate-800 disabled:bg-slate-100 disabled:text-slate-500">
+              <label class="block font-bold text-slate-700 uppercase mb-1">Block</label>
+              <select id="kpi-input-block" onchange="renderThemeEntryRows()" class="w-full border border-slate-300 rounded-lg p-2.5 bg-white font-semibold text-slate-800 disabled:bg-slate-100 disabled:text-slate-500">
                 <option value="District Total">District Total (Consolidated)</option>
                 <option value="Mandia">Mandia</option>
                 <option value="Chenga">Chenga</option>
@@ -744,44 +892,25 @@
               </select>
             </div>
             <div>
-              <label class="block font-bold text-slate-700 uppercase mb-1">Target Indicator</label>
-              <select id="kpi-input-indicator" class="w-full border border-slate-300 rounded-lg p-2.5 bg-white text-slate-800 font-semibold"></select>
+              <label class="block font-bold text-slate-700 uppercase mb-1">Month</label>
+              <select id="kpi-input-month" onchange="renderThemeEntryRows()" class="w-full border border-slate-300 rounded-lg p-2.5 bg-white font-semibold"></select>
             </div>
             <div>
-              <label class="block font-bold text-slate-700 uppercase mb-1">Reporting Month</label>
-              <input type="month" id="kpi-input-month" value="2026-08" class="w-full border border-slate-300 rounded-lg p-2.5 bg-white font-semibold">
+              <label class="block font-bold text-slate-700 uppercase mb-1">Year</label>
+              <select id="kpi-input-year" onchange="renderThemeEntryRows()" class="w-full border border-slate-300 rounded-lg p-2.5 bg-white font-semibold"></select>
             </div>
+        </div>
+        <form onsubmit="handleThemeEntriesSave(event)" class="space-y-4 text-xs">
+          <div id="theme-entry-table-container" class="overflow-x-auto border border-slate-200 rounded-xl bg-white">
+            <p class="p-6 text-center text-slate-500">Select a segment and theme to display registered indicators.</p>
           </div>
-
-          <div class="grid grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
-            <div>
-              <label class="block font-bold text-slate-700 uppercase mb-1">Numerator (Achieved Cases / Count)</label>
-              <input type="number" id="kpi-input-num" required oninput="computeLivePercentage()" placeholder="e.g. 4685" class="w-full border border-slate-300 rounded-lg p-2.5 bg-white text-slate-900 font-bold">
-            </div>
-            <div>
-              <label class="block font-bold text-slate-700 uppercase mb-1">Denominator (Eligible / Target Base)</label>
-              <input type="number" id="kpi-input-den" required oninput="computeLivePercentage()" placeholder="e.g. 5300" class="w-full border border-slate-300 rounded-lg p-2.5 bg-white text-slate-900 font-bold">
-            </div>
-          </div>
-
-          <div class="flex justify-between items-center bg-slate-900 text-white p-3 rounded-xl">
-            <span class="font-semibold text-slate-300">Live Computed Value (%):</span>
-            <span id="kpi-computed-output" class="text-lg font-black text-amber-400">0.00%</span>
-          </div>
-
-          <div>
-            <label class="block font-bold text-slate-700 uppercase mb-1">
-              Latest Action / To-Do Note <span class="text-slate-400 font-normal">(Replaces previous note directly)</span>
-            </label>
-            <textarea id="kpi-input-note" rows="2" placeholder="Describe actions taken or challenges..." class="w-full border border-slate-300 rounded-lg p-2.5 bg-white"></textarea>
-          </div>
-
-          <div class="flex justify-between items-center pt-2">
+          <div class="entry-save-bar flex flex-col-reverse sm:flex-row sm:justify-between sm:items-center gap-3 pt-3">
             <button type="button" onclick="resetDemoData()" class="text-rose-600 hover:text-rose-700 font-semibold text-[11px]">
               Reset Saved Data to Default
             </button>
-            <button type="submit" class="px-5 py-2.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold uppercase tracking-wider transition">
-              Publish Monthly Figures
+            <button type="submit" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-950 hover:bg-slate-800 text-amber-300 font-bold uppercase tracking-wider transition shadow-lg shadow-slate-900/15">
+              <i data-lucide="save" class="w-4 h-4"></i>
+              <span>Save All Theme Entries</span>
             </button>
           </div>
         </form>
@@ -1412,10 +1541,32 @@
       FUND_PHASES: 'barpeta_adp_abp_funds_v1',
       AUTH_USER: 'barpeta_adp_abp_user_v1'
     };
+    const KPI_REPORT_SEED_KEY = 'barpeta_adp_abp_report_seed_v1';
 
     function saveAllToStorage() {
       localStorage.setItem(STORAGE_KEYS.KPI_STORE, JSON.stringify(kpiStore));
       localStorage.setItem(STORAGE_KEYS.FUND_PHASES, JSON.stringify(fundPhasesMaster));
+    }
+
+    function normalizeKpiMetrics() {
+      kpiStore.forEach(kpi => {
+        if (!Array.isArray(kpi.history)) kpi.history = [];
+        kpi.history.forEach(entry => {
+          entry.num = Number(entry.num) || 0;
+          entry.den = Number(entry.den) || 0;
+          entry.pct = entry.den > 0 ? Number(((entry.num / entry.den) * 100).toFixed(2)) : 0;
+        });
+        const latest = [...kpi.history].sort((a, b) => a.month.localeCompare(b.month)).at(-1);
+        kpi.numerator = latest ? latest.num : Number(kpi.numerator) || 0;
+        kpi.denominator = latest ? latest.den : Number(kpi.denominator) || 0;
+        kpi.percentage = latest ? latest.pct : Number(kpi.percentage) || 0;
+      });
+    }
+
+    function formatOptionalPercentage(value) {
+      return value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value))
+        ? `${Number(value)}%`
+        : 'Not set';
     }
 
     function loadAllFromStorage() {
@@ -1437,6 +1588,36 @@
       }
     }
 
+    function seedReportKpis() {
+      if (localStorage.getItem(KPI_REPORT_SEED_KEY) === 'done') return;
+      if (!Array.isArray(window.STARTER_KPI_REPORTS)) {
+        throw new Error('The starter KPI report catalog could not be loaded.');
+      }
+
+      window.STARTER_KPI_REPORTS.forEach(starter => {
+        const existing = kpiStore.find(kpi => kpi.id === starter.id) || kpiStore.find(kpi =>
+          kpi.segment === starter.segment &&
+          kpi.theme === starter.theme &&
+          String(kpi.sl_no) === String(starter.sl_no)
+        );
+        if (!existing) {
+          kpiStore.push({ ...starter, history: starter.history.map(entry => ({ ...entry })) });
+          return;
+        }
+
+        if (!Array.isArray(existing.history)) existing.history = [];
+        starter.history.forEach(entry => {
+          const alreadySaved = existing.history.some(saved =>
+            saved.block === entry.block && saved.month === entry.month
+          );
+          if (!alreadySaved) existing.history.push({ ...entry });
+        });
+        if (!existing.unit) existing.unit = starter.unit;
+      });
+
+      localStorage.setItem(KPI_REPORT_SEED_KEY, 'done');
+    }
+
     async function syncFromGoogleSheet() {
       const badge = document.getElementById('live-indicator-header');
       if (badge) badge.innerText = 'Syncing Sheet...';
@@ -1456,7 +1637,8 @@
             label: row.label,
             num: Number(row.num),
             den: Number(row.den),
-            pct: Number(row.pct)
+            pct: Number(row.den) > 0 ? Number(((Number(row.num) / Number(row.den)) * 100).toFixed(2)) : 0,
+            note: row.note || ''
           };
 
           const idx = kpi.history.findIndex(h => h.block === entry.block && h.month === entry.month);
@@ -1464,7 +1646,10 @@
           else kpi.history.push(entry);
 
           kpi.history.sort((a, b) => a.month.localeCompare(b.month));
-          if (row.note) kpi.latest_todo = row.note;
+          kpi.numerator = entry.num;
+          kpi.denominator = entry.den;
+          kpi.percentage = entry.pct;
+          if (entry.note) kpi.latest_todo = entry.note;
         });
 
         json.schemes.forEach(row => {
@@ -1508,6 +1693,7 @@
         localStorage.removeItem(STORAGE_KEYS.KPI_STORE);
         localStorage.removeItem(STORAGE_KEYS.FUND_PHASES);
         localStorage.removeItem(STORAGE_KEYS.AUTH_USER);
+        localStorage.removeItem(KPI_REPORT_SEED_KEY);
         location.reload();
       }
     }
@@ -1582,15 +1768,19 @@
       const roleBadge = document.getElementById('workspace-role-badge');
 
       const canEditFunds = ['District Total', 'Nodal Officer', 'Finance Officer'].includes(currentUser.role);
-      if (currentUser.role === 'District Total' || currentUser.role === 'Nodal Officer' || currentUser.role === 'Finance Officer') {
+      if (currentUser.role === 'District Total') {
         blockSelect.disabled = false;
-        if (currentUser.role === 'Nodal Officer' || currentUser.role === 'Finance Officer') blockSelect.value = 'District Total';
         tabProject.classList.toggle('hidden', !canEditFunds);
         tabCatalog.classList.toggle('hidden', !['District Total', 'Nodal Officer'].includes(currentUser.role));
         tabAccounts.classList.toggle('hidden', currentUser.role !== 'District Total');
-        roleBadge.innerText = currentUser.role === 'District Total'
-          ? 'District Admin (All 9 Blocks)'
-          : `${currentUser.role} (District Wide)`;
+        roleBadge.innerText = 'District Admin (All 9 Blocks)';
+      } else if (currentUser.role === 'Nodal Officer' || currentUser.role === 'Finance Officer') {
+        blockSelect.value = 'District Total';
+        blockSelect.disabled = true;
+        tabProject.classList.toggle('hidden', !canEditFunds);
+        tabCatalog.classList.toggle('hidden', !['District Total', 'Nodal Officer'].includes(currentUser.role));
+        tabAccounts.classList.add('hidden');
+        roleBadge.innerText = `${currentUser.role} (District Wide)`;
       } else {
         blockSelect.value = currentUser.role;
         blockSelect.disabled = true;
@@ -1600,6 +1790,7 @@
         roleBadge.innerText = `${currentUser.role} Block Officer`;
         switchAdminTab('data-entry');
       }
+      renderThemeEntryRows();
     }
 
     // NAVIGATION
@@ -1703,46 +1894,54 @@
     function periodMonths(period) {
       const ranges = {
         cum1: ['2026-04', '2026-05', '2026-06'],
-        cum2: ['2026-07', '2026-08'],
-        cum3: ['2026-09', '2026-10', '2026-11'],
-        cum4: ['2026-12', '2027-01', '2027-02', '2027-03']
+        cum2: ['2026-07', '2026-08', '2026-09'],
+        cum3: ['2026-10', '2026-11', '2026-12'],
+        cum4: ['2027-01', '2027-02', '2027-03']
       };
       return ranges[period] || null;
     }
 
     function periodLabel(period) {
       const labels = {
-        cum1: '1st cumulative (Apr-Jun)',
-        cum2: '2nd cumulative (Jul-Aug)',
-        cum3: '3rd cumulative (Sep-Nov)',
-        cum4: '4th cumulative (Dec-Mar)'
+        cum1: 'Q1 snapshot (Apr-Jun)',
+        cum2: 'Q2 snapshot (Jul-Sep)',
+        cum3: 'Q3 snapshot (Oct-Dec)',
+        cum4: 'Q4 snapshot (Jan-Mar)'
       };
       return labels[period] || null;
     }
 
-    function aggregateHistory(entries, label) {
-      if (!entries.length) return null;
-      const num = entries.reduce((sum, entry) => sum + Number(entry.num || 0), 0);
-      const den = entries.reduce((sum, entry) => sum + Number(entry.den || 0), 0);
-      return {
-        month: entries[entries.length - 1].month,
-        label,
-        num,
-        den,
-        pct: den ? Number(((num / den) * 100).toFixed(2)) : 0
-      };
+    function reportingPeriodKey(month, periodicity) {
+      const [year, monthNumber] = month.split('-').map(Number);
+      const fiscalYear = monthNumber >= 4 ? year : year - 1;
+      const fiscalMonth = (monthNumber + 8) % 12;
+      const cadence = String(periodicity || 'Monthly').toLowerCase().replace(/[-_]/g, ' ');
+      if (cadence.includes('quarter')) return `${fiscalYear}-q${Math.floor(fiscalMonth / 3) + 1}`;
+      if (cadence.includes('half')) return `${fiscalYear}-h${fiscalMonth < 6 ? 1 : 2}`;
+      if (cadence.includes('year')) return `${fiscalYear}-y`;
+      return month;
     }
 
-    function getPeriodHistory(kpiHistory, period) {
+    function collapseHistoryToReportingPeriods(entries, periodicity) {
+      const periods = new Map();
+      entries.forEach(entry => {
+        const key = reportingPeriodKey(entry.month, periodicity);
+        const previous = periods.get(key);
+        if (!previous || entry.month > previous.month) periods.set(key, entry);
+      });
+      return [...periods.values()].sort((a, b) => a.month.localeCompare(b.month));
+    }
+
+    function getPeriodHistory(kpiHistory, period, periodicity = 'Monthly') {
       const months = periodMonths(period);
       const blockHistory = kpiHistory
         .filter(entry => period === 'all' || (months ? months.includes(entry.month) : entry.month === period))
         .sort((a, b) => a.month.localeCompare(b.month));
 
-      if (period === 'all') return blockHistory;
+      if (period === 'all') return collapseHistoryToReportingPeriods(blockHistory, periodicity);
       if (months) {
-        const cumulative = aggregateHistory(blockHistory, periodLabel(period));
-        return cumulative ? [cumulative] : [];
+        const latest = blockHistory[blockHistory.length - 1];
+        return latest ? [{ ...latest, label: periodLabel(period) }] : [];
       }
       return blockHistory.filter(entry => entry.month === period);
     }
@@ -1772,8 +1971,10 @@
       }
 
       filteredKpis.forEach(kpi => {
-        const blockHistory = getPeriodHistory(kpi.history.filter(h => h.block === selectedBlockFilter), selectedPeriod);
+        const blockHistory = getPeriodHistory(kpi.history.filter(h => h.block === selectedBlockFilter), selectedPeriod, kpi.periodicity);
         const latest = blockHistory[blockHistory.length - 1] || { month: 'N/A', label: 'No Data for this Block', num: 0, den: 0, pct: 0 };
+        const reportedValueDiffers = latest.reported_pct !== undefined &&
+          Math.abs(Number(latest.reported_pct) - latest.pct) > 0.02;
         const prev = blockHistory[blockHistory.length - 2] || latest;
         const diff = (latest.pct - prev.pct).toFixed(2);
         const diffText = diff >= 0 ? `▲ +${diff}%` : `▼ ${diff}%`;
@@ -1784,13 +1985,13 @@
           row.className = "bg-white border border-slate-200 rounded-xl p-4 shadow-xs flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3";
           row.innerHTML = `
             <div class="space-y-1">
-              <span class="text-[10px] font-bold text-slate-400">Sl ${kpi.sl_no} • ${kpi.department} • Block: ${selectedBlockFilter}</span>
+              <span class="text-[10px] font-bold text-slate-400">Sl ${kpi.sl_no} • ${kpi.department || 'Department not specified'} • Block: ${selectedBlockFilter}</span>
               <h4 class="text-sm font-bold text-slate-900">${kpi.name}</h4>
             </div>
             <div class="flex items-center space-x-6 text-xs">
               <div>
                 <span class="text-[10px] text-slate-400 uppercase font-semibold block">Baseline</span>
-                <span class="font-bold text-slate-700">${kpi.baseline_val}%</span>
+                <span class="font-bold text-slate-700">${formatOptionalPercentage(kpi.baseline_val)}</span>
               </div>
               <div>
                 <span class="text-[10px] text-slate-400 uppercase font-semibold block">Latest (${latest.label})</span>
@@ -1798,7 +1999,7 @@
               </div>
               <div>
                 <span class="text-[10px] text-slate-400 uppercase font-semibold block">Target</span>
-                <span class="font-bold text-slate-700">${kpi.target_val}%</span>
+                <span class="font-bold text-slate-700">${formatOptionalPercentage(kpi.target_val)}</span>
               </div>
               <button onclick="removeKpi('${kpi.id}')" class="text-rose-600 hover:text-rose-800 p-1" title="Remove Indicator">
                 <i data-lucide="trash-2" class="w-4 h-4"></i>
@@ -1812,13 +2013,13 @@
           card.innerHTML = `
             <div class="flex justify-between items-start">
               <div>
-                <span class="text-[10px] font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded">Sl ${kpi.sl_no} • ${kpi.periodicity} • Jurisdiction: ${selectedBlockFilter}</span>
+                <span class="text-[10px] font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded">Sl ${kpi.sl_no} • ${kpi.periodicity} • ${kpi.unit || 'Percent'} • Jurisdiction: ${selectedBlockFilter}</span>
                 <h4 class="text-base font-bold text-slate-900 mt-1">${kpi.name}</h4>
-                <p class="text-xs text-slate-500">${kpi.department}</p>
+                <p class="text-xs text-slate-500">${kpi.department || 'Department not specified in report'}</p>
               </div>
               <div class="flex items-center space-x-2">
                 <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200">
-                  Target: ${kpi.target_val}%
+                  Target: ${formatOptionalPercentage(kpi.target_val)}
                 </span>
                 <button onclick="removeKpi('${kpi.id}')" class="p-1 text-slate-400 hover:text-rose-600 transition" title="Delete Indicator">
                   <i data-lucide="trash-2" class="w-4 h-4"></i>
@@ -1841,6 +2042,7 @@
                   <span class="text-base font-black text-slate-950">${latest.pct}%</span>
                   <span class="text-xs font-bold ${diffColor}">(${diffText})</span>
                 </div>
+                ${reportedValueDiffers ? `<span class="mt-1 block text-[10px] text-amber-700">Report value: ${latest.reported_pct} ${kpi.unit || ''}</span>` : ''}
               </div>
             </div>
 
@@ -1881,9 +2083,9 @@
         const instKpi = kpiStore.find(k => k.id === 'adp_inst_del');
         const toiletKpi = kpiStore.find(k => k.id === 'adp_edu_girls_toilet');
 
-        const ancHistory = getPeriodHistory(ancKpi?.history.filter(h => h.block === bName) || [], period);
-        const instHistory = getPeriodHistory(instKpi?.history.filter(h => h.block === bName) || [], period);
-        const toiletHistory = getPeriodHistory(toiletKpi?.history.filter(h => h.block === bName) || [], period);
+        const ancHistory = getPeriodHistory(ancKpi?.history.filter(h => h.block === bName) || [], period, ancKpi?.periodicity);
+        const instHistory = getPeriodHistory(instKpi?.history.filter(h => h.block === bName) || [], period, instKpi?.periodicity);
+        const toiletHistory = getPeriodHistory(toiletKpi?.history.filter(h => h.block === bName) || [], period, toiletKpi?.periodicity);
         const ancVal = ancHistory[ancHistory.length - 1]?.pct ?? 'N/A';
         const instVal = instHistory[instHistory.length - 1]?.pct ?? 'N/A';
         const toiletVal = toiletHistory[toiletHistory.length - 1]?.pct ?? 'N/A';
@@ -2071,10 +2273,71 @@
       if (!isNaN(num) && !isNaN(den) && den > 0) {
         const pct = ((num / den) * 100).toFixed(2);
         preview.innerText = `${pct}%`;
-        document.getElementById('new-kpi-baseline').value = pct;
       } else {
         preview.innerText = "0.00%";
       }
+    }
+
+    const MONTH_NAMES = [
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December'
+    ];
+
+    function populatePeriodSelectors() {
+      const monthSelects = ['new-kpi-month', 'kpi-input-month'];
+      const yearSelects = ['new-kpi-year', 'kpi-input-year'];
+      const currentDate = new Date();
+      const defaultYear = currentDate.getFullYear() >= 2024 && currentDate.getFullYear() <= 2028
+        ? currentDate.getFullYear()
+        : 2026;
+
+      monthSelects.forEach(id => {
+        const select = document.getElementById(id);
+        select.innerHTML = MONTH_NAMES.map((month, index) =>
+          `<option value="${String(index + 1).padStart(2, '0')}">${month}</option>`
+        ).join('');
+        select.value = String(currentDate.getMonth() + 1).padStart(2, '0');
+      });
+      yearSelects.forEach(id => {
+        const select = document.getElementById(id);
+        select.innerHTML = [2024, 2025, 2026, 2027, 2028]
+          .map(year => `<option value="${year}">${year}</option>`).join('');
+        select.value = String(defaultYear);
+      });
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, character => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      })[character]);
+    }
+
+    function getSelectedEntryMonth() {
+      const month = document.getElementById('kpi-input-month').value;
+      const year = document.getElementById('kpi-input-year').value;
+      return `${year}-${month}`;
+    }
+
+    function isEntryPeriodAllowed(periodicity, month) {
+      const monthNumber = Number(month.slice(5, 7));
+      const cadence = String(periodicity || 'Monthly').toLowerCase().replace(/[-_]/g, ' ');
+      if (!Number.isInteger(monthNumber) || monthNumber < 1 || monthNumber > 12) return false;
+      if (cadence.includes('half')) return monthNumber === 3 || monthNumber === 9;
+      if (cadence.includes('quarter')) return [3, 6, 9, 12].includes(monthNumber);
+      if (cadence.includes('year')) return monthNumber === 3;
+      return true;
+    }
+
+    function entryCadenceHint(periodicity) {
+      const cadence = String(periodicity || 'Monthly').toLowerCase().replace(/[-_]/g, ' ');
+      if (cadence.includes('half')) return 'Enter in September or March';
+      if (cadence.includes('quarter')) return 'Enter in June, September, December, or March';
+      if (cadence.includes('year')) return 'Enter in March (fiscal year end)';
+      return 'Monthly reporting';
     }
 
     function toggleSummaryMode() {
@@ -2118,32 +2381,70 @@
       const den = parseFloat(document.getElementById('new-kpi-den').value);
       const baseline = parseFloat(document.getElementById('new-kpi-baseline').value);
       const target = parseFloat(document.getElementById('new-kpi-target').value);
-      const computedInitial = parseFloat(((num / den) * 100).toFixed(2));
-
-      kpiStore.push({
-        id: 'kpi_' + Date.now(),
+      if (!Number.isFinite(num) || num < 0 || !Number.isFinite(den) || den <= 0) {
+        showToast('Enter a non-negative numerator and a denominator greater than zero.');
+        return;
+      }
+      const computedInitial = Number(((num / den) * 100).toFixed(2));
+      const month = `${document.getElementById('new-kpi-year').value}-${document.getElementById('new-kpi-month').value}`;
+      const [year, monthNumber] = month.split('-');
+      const label = new Date(Number(year), Number(monthNumber) - 1)
+        .toLocaleString('en-US', { month: 'long', year: 'numeric' });
+      if (!isEntryPeriodAllowed(period, month)) {
+        showToast(`The initial entry for a ${period.toLowerCase()} KPI must use its reporting month: ${entryCadenceHint(period)}.`);
+        return;
+      }
+      const block = segment === 'ABP' ? 'Mandia' : 'District Total';
+      const id = 'kpi_' + Date.now();
+      const initialEntry = { block, month, label, num, den, pct: computedInitial, note: '' };
+      const newKpi = {
+        id,
         segment,
         theme,
         department: dept,
         sl_no: sl,
         name,
         periodicity: period,
-        baseline_year: 2024,
+        baseline_year: Number(year),
         baseline_val: baseline,
         target_val: target,
         unit: '%',
+        numerator: num,
+        denominator: den,
+        percentage: computedInitial,
         latest_todo: 'Initial configuration completed.',
-        history: [
-          { block: segment === 'ABP' ? 'Mandia' : 'District Total', month: '2026-08', label: 'August, 2026', num, den, pct: computedInitial }
-        ]
-      });
+        history: [initialEntry]
+      };
+      kpiStore.push(newKpi);
 
       saveAllToStorage();
       toggleModal('add-kpi-modal');
-      showToast(`Indicator "${name}" added & saved.`);
-      syncAdminIndicatorDropdown();
+      pushToGoogleSheet({
+        type: 'kpi_update',
+        kpi_id: id,
+        block,
+        month,
+        label,
+        num,
+        den,
+        pct: computedInitial,
+        note: '',
+        segment,
+        theme,
+        sl_no: sl,
+        name,
+        department: dept,
+        periodicity: period,
+        baseline_year: Number(year),
+        baseline_val: baseline,
+        target_val: target,
+        updated_by: currentUser ? currentUser.username : 'unknown'
+      });
+      showToast(`Indicator "${name}" added, saved, and queued for Google Sheets sync.`);
+      syncAdminEntryThemes();
       renderAdminKpiTable();
-      renderKpis();
+      renderThemeEntryRows();
+      if (currentNav === 'adp' || currentNav === 'abp') renderKpis();
     }
 
     function removeKpi(kpiId) {
@@ -2153,7 +2454,6 @@
         kpiStore = kpiStore.filter(k => k.id !== kpiId);
         saveAllToStorage();
         showToast(`Indicator "${target.name}" removed.`);
-        syncAdminIndicatorDropdown();
         renderAdminKpiTable();
         renderKpis();
       }
@@ -2163,31 +2463,85 @@
       const segment = document.getElementById('kpi-input-segment')?.value || 'ADP';
       const themeSelect = document.getElementById('kpi-input-theme');
       if (!themeSelect) return;
+      const previousTheme = themeSelect.value;
       themeSelect.innerHTML = '';
-      const allOption = document.createElement('option');
-      allOption.value = 'all';
-      allOption.innerText = 'All Themes';
-      themeSelect.appendChild(allOption);
       themesData[segment].forEach(theme => {
         const option = document.createElement('option');
         option.value = theme;
         option.innerText = theme;
         themeSelect.appendChild(option);
       });
-      syncAdminIndicatorDropdown();
+      if (themesData[segment].includes(previousTheme)) themeSelect.value = previousTheme;
+      renderThemeEntryRows();
     }
 
-    function syncAdminIndicatorDropdown() {
-      const select = document.getElementById('kpi-input-indicator');
-      if (!select) return;
-      select.innerHTML = '';
-      const segment = document.getElementById('kpi-input-segment')?.value || 'ADP';
-      const theme = document.getElementById('kpi-input-theme')?.value || 'all';
-      kpiStore.filter(k => k.segment === segment && (theme === 'all' || k.theme === theme)).forEach(k => {
-        const opt = document.createElement('option');
-        opt.value = k.id;
-        opt.innerText = `[${k.theme}] ${k.sl_no} - ${k.name}`;
-        select.appendChild(opt);
+    function renderThemeEntryRows() {
+      const container = document.getElementById('theme-entry-table-container');
+      if (!container) return;
+      const segment = document.getElementById('kpi-input-segment').value;
+      const theme = document.getElementById('kpi-input-theme').value;
+      const block = document.getElementById('kpi-input-block').value;
+      const month = getSelectedEntryMonth();
+      const kpis = kpiStore.filter(kpi => kpi.segment === segment && kpi.theme === theme);
+      const count = document.querySelector('#theme-entry-count span:last-child');
+
+      if (!theme) {
+        if (count) count.innerText = '0 indicators';
+        container.innerHTML = '<div class="p-10 text-center"><span class="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-slate-100 text-slate-500"><i data-lucide="list-filter" class="w-5 h-5"></i></span><p class="font-bold text-slate-700">Select a theme to begin</p><p class="mt-1 text-xs text-slate-500">All indicators registered under that theme will appear here.</p></div>';
+        lucide.createIcons();
+        return;
+      }
+      const dueKpis = kpis.filter(kpi => isEntryPeriodAllowed(kpi.periodicity, month));
+      if (count) count.innerText = `${dueKpis.length} due now · ${kpis.length} total`;
+      if (!kpis.length) {
+        container.innerHTML = `<div class="p-10 text-center"><span class="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-amber-50 text-amber-700"><i data-lucide="inbox" class="w-5 h-5"></i></span><p class="font-bold text-slate-700">No indicators registered yet</p><p class="mt-1 text-xs text-slate-500">There are no indicators under ${escapeHtml(theme)} for ${escapeHtml(segment)}.</p></div>`;
+        lucide.createIcons();
+        return;
+      }
+
+      container.innerHTML = `
+        <table class="w-full text-left">
+          <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200 uppercase">
+            <tr>
+              <th class="px-4 py-3">Indicator</th>
+              <th class="px-4 py-3">Numerator</th>
+              <th class="px-4 py-3">Denominator</th>
+              <th class="px-4 py-3">Percentage</th>
+              <th class="px-4 py-3">Action / To-Do Note <span class="font-normal normal-case text-slate-400">(optional)</span></th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            ${kpis.map(kpi => {
+              const isDue = isEntryPeriodAllowed(kpi.periodicity, month);
+              const entry = kpi.history.find(item => item.block === block && item.month === month);
+              const id = escapeHtml(kpi.id);
+              return `
+                <tr>
+                  <td class="px-4 py-3 min-w-[290px]">
+                    <span class="mb-1 inline-flex items-center gap-1 rounded bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600">SL ${escapeHtml(kpi.sl_no)}</span>
+                    <span class="block font-bold leading-snug text-slate-900">${escapeHtml(kpi.name)}</span>
+                    <span class="mt-1 block text-[11px] text-slate-500">${escapeHtml(kpi.department || 'Department not specified')} · ${escapeHtml(kpi.periodicity || 'Monthly')} · ${escapeHtml(entryCadenceHint(kpi.periodicity))}</span>
+                    ${!isDue ? '<span class="mt-1 inline-block rounded bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-500">Not due this month</span>' : ''}
+                  </td>
+                  <td class="px-4 py-3"><input type="number" min="0" step="any" data-entry-num="${id}" value="${entry ? escapeHtml(entry.num) : ''}" placeholder="0" aria-label="Numerator for ${escapeHtml(kpi.name)}" ${isDue ? '' : 'disabled'}></td>
+                  <td class="px-4 py-3"><input type="number" min="0.000001" step="any" data-entry-den="${id}" value="${entry ? escapeHtml(entry.den) : ''}" placeholder="Target" aria-label="Denominator for ${escapeHtml(kpi.name)}" ${isDue ? '' : 'disabled'}></td>
+                  <td class="px-4 py-3"><span data-entry-pct="${id}" class="inline-flex min-w-[76px] justify-center rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 font-black tabular-nums text-emerald-800">${entry ? Number(entry.pct).toFixed(2) : isDue ? '0.00' : '—'}${entry || isDue ? '%' : ''}</span></td>
+                  <td class="px-4 py-3"><input type="text" data-entry-note="${id}" value="${entry ? escapeHtml(entry.note || '') : ''}" placeholder="Add an action or next step..." aria-label="Action note for ${escapeHtml(kpi.name)}" ${isDue ? '' : 'disabled'}></td>
+                </tr>`;
+            }).join('')}
+          </tbody>
+        </table>`;
+
+      container.querySelectorAll('input[data-entry-num], input[data-entry-den]').forEach(input => {
+        input.addEventListener('input', () => {
+          const id = input.getAttribute('data-entry-num') || input.getAttribute('data-entry-den');
+          const numerator = parseFloat(container.querySelector(`[data-entry-num="${CSS.escape(id)}"]`).value);
+          const denominator = parseFloat(container.querySelector(`[data-entry-den="${CSS.escape(id)}"]`).value);
+          const percentage = Number.isFinite(numerator) && Number.isFinite(denominator) && denominator > 0
+            ? ((numerator / denominator) * 100).toFixed(2)
+            : '0.00';
+          container.querySelector(`[data-entry-pct="${CSS.escape(id)}"]`).innerText = `${percentage}%`;
+        });
       });
     }
 
@@ -2265,7 +2619,7 @@
           <td class="px-4 py-2.5 font-bold text-slate-900">${kpi.segment}</td>
           <td class="px-4 py-2.5 font-bold">${kpi.sl_no}</td>
           <td class="px-4 py-2.5 font-bold text-slate-800">${kpi.name}</td>
-          <td class="px-4 py-2.5 text-slate-500">${kpi.theme}</td>
+          <td class="px-4 py-2.5 text-slate-500">${kpi.theme}${kpi.department ? ` · ${kpi.department}` : ''}</td>
           <td class="px-4 py-2.5 font-semibold text-slate-700">${kpi.history.length} records</td>
           <td class="px-4 py-2.5 text-right">
             <button onclick="removeKpi('${kpi.id}')" class="text-rose-600 hover:text-rose-800 font-bold p-1">Delete</button>
@@ -2319,58 +2673,78 @@
       showToast(`Password changed/reset for ${role}.`);
     }
 
-    function computeLivePercentage() {
-      const num = parseFloat(document.getElementById('kpi-input-num').value);
-      const den = parseFloat(document.getElementById('kpi-input-den').value);
-      const out = document.getElementById('kpi-computed-output');
-      out.innerText = (!isNaN(num) && !isNaN(den) && den > 0) ? `${((num / den) * 100).toFixed(2)}%` : '0.00%';
-    }
-
-    function handleLiveKpiSave(e) {
+    function handleThemeEntriesSave(e) {
       e.preventDefault();
+      const segment = document.getElementById('kpi-input-segment').value;
+      const theme = document.getElementById('kpi-input-theme').value;
       const block = document.getElementById('kpi-input-block').value;
-      const kpiId = document.getElementById('kpi-input-indicator').value;
-      const monthInput = document.getElementById('kpi-input-month').value;
-      const num = parseFloat(document.getElementById('kpi-input-num').value);
-      const den = parseFloat(document.getElementById('kpi-input-den').value);
-      const note = document.getElementById('kpi-input-note').value;
-      const computedPct = parseFloat(((num / den) * 100).toFixed(2));
+      const monthInput = getSelectedEntryMonth();
+      const label = new Date(Number(monthInput.slice(0, 4)), Number(monthInput.slice(5)) - 1)
+        .toLocaleString('en-US', { month: 'long', year: 'numeric' });
+      const kpis = kpiStore.filter(kpi => kpi.segment === segment && kpi.theme === theme);
+      const entries = [];
 
-      const targetKpi = kpiStore.find(k => k.id === kpiId);
-      if (targetKpi) {
-        const [year, month] = monthInput.split('-');
-        const dateObj = new Date(year, month - 1);
-        const label = dateObj.toLocaleString('en-US', { month: 'long', year: 'numeric' });
+      for (const kpi of kpis) {
+        if (!isEntryPeriodAllowed(kpi.periodicity, monthInput)) continue;
+        const id = CSS.escape(kpi.id);
+        const numeratorInput = document.querySelector(`[data-entry-num="${id}"]`);
+        const denominatorInput = document.querySelector(`[data-entry-den="${id}"]`);
+        const noteInput = document.querySelector(`[data-entry-note="${id}"]`);
+        if (!numeratorInput || !denominatorInput || !noteInput) continue;
 
-        const existingIdx = targetKpi.history.findIndex(h => h.block === block && h.month === monthInput);
-        if (existingIdx >= 0) {
-          targetKpi.history[existingIdx] = { block, month: monthInput, label, num, den, pct: computedPct };
-        } else {
-          targetKpi.history.push({ block, month: monthInput, label, num, den, pct: computedPct });
-          targetKpi.history.sort((a, b) => a.month.localeCompare(b.month));
+        const numeratorText = numeratorInput.value.trim();
+        const denominatorText = denominatorInput.value.trim();
+        const note = noteInput.value.trim();
+        if (!numeratorText && !denominatorText && !note) continue;
+        if (!numeratorText || !denominatorText) {
+          showToast(`Enter both numerator and denominator for "${kpi.name}".`);
+          return;
         }
 
-        if (note.trim()) {
-          targetKpi.latest_todo = note;
+        const num = Number(numeratorText);
+        const den = Number(denominatorText);
+        if (!Number.isFinite(num) || num < 0 || !Number.isFinite(den) || den <= 0) {
+          showToast(`Use a non-negative numerator and a denominator greater than zero for "${kpi.name}".`);
+          return;
         }
-
-        saveAllToStorage();
-        pushToGoogleSheet({
-          type: 'kpi_update',
-          kpi_id: kpiId,
-          block: block,
-          month: monthInput,
-          label: label,
-          num: num,
-          den: den,
-          pct: computedPct,
-          note: note.trim(),
-          updated_by: currentUser ? currentUser.username : 'unknown'
-        });
-        showToast(`Monthly data saved & synced for ${block} (${label}).`);
+        entries.push({ kpi, num, den, pct: Number(((num / den) * 100).toFixed(2)), note });
       }
 
-      toggleModal('admin-modal');
+      if (!entries.length) {
+        const dueCount = kpis.filter(kpi => isEntryPeriodAllowed(kpi.periodicity, monthInput)).length;
+        showToast(dueCount
+          ? 'Enter values or an action note for at least one indicator before saving.'
+          : 'No indicators in this theme are due this month. Select the next reporting period.');
+        return;
+      }
+
+      entries.forEach(({ kpi, num, den, pct, note }) => {
+        const entry = { block, month: monthInput, label, num, den, pct, note };
+        const existingIdx = kpi.history.findIndex(item => item.block === block && item.month === monthInput);
+        if (existingIdx >= 0) kpi.history[existingIdx] = entry;
+        else kpi.history.push(entry);
+        kpi.history.sort((a, b) => a.month.localeCompare(b.month));
+        kpi.numerator = num;
+        kpi.denominator = den;
+        kpi.percentage = pct;
+        if (note) kpi.latest_todo = note;
+        pushToGoogleSheet({
+          type: 'kpi_update',
+          kpi_id: kpi.id,
+          block,
+          month: monthInput,
+          label,
+          num,
+          den,
+          pct,
+          note,
+          updated_by: currentUser ? currentUser.username : 'unknown'
+        });
+      });
+
+      saveAllToStorage();
+      showToast(`${entries.length} indicator entr${entries.length === 1 ? 'y' : 'ies'} saved for ${block} (${label}) and queued for Google Sheets sync.`);
+      renderThemeEntryRows();
       renderKpis();
       renderBlockMatrixTable();
     }
@@ -2379,7 +2753,8 @@
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
       toast.className = "bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center space-x-2";
-      toast.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i><span>${msg}</span>`;
+      toast.innerHTML = '<i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i><span></span>';
+      toast.querySelector('span').textContent = msg;
       container.appendChild(toast);
       lucide.createIcons();
       setTimeout(() => toast.remove(), 3500);
@@ -2387,8 +2762,11 @@
 
     // Initialize Setup
     loadAllFromStorage();
+    seedReportKpis();
+    normalizeKpiMetrics();
+    saveAllToStorage();
+    populatePeriodSelectors();
     syncAdminEntryThemes();
-    syncAdminIndicatorDropdown();
     renderAdminKpiTable();
     syncSchemesDropdown();
     syncFromGoogleSheet();
