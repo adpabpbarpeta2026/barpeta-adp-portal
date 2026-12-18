@@ -676,6 +676,9 @@
         <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-[11px] text-slate-500">
           <strong>Officer User ID:</strong> <span id="demo-cred-hint">district.admin</span>
         </div>
+        <button type="button" onclick="alert('Password recovery is admin-only. Contact the District Admin to change or reset your password.')" class="text-[11px] font-bold text-amber-700 hover:text-amber-900">
+          Forgot password? Admin reset required
+        </button>
 
         <button type="submit" class="w-full py-2.5 rounded-lg bg-slate-950 hover:bg-slate-800 text-amber-400 font-bold uppercase tracking-wider transition">
           Sign In to Workspace
@@ -706,6 +709,7 @@
         <button onclick="switchAdminTab('data-entry')" id="btn-tab-data-entry" class="pb-2 border-b-2 border-slate-950 text-slate-950">1. Monthly Data Entry</button>
         <button onclick="switchAdminTab('project-management')" id="btn-tab-project-management" class="pb-2 border-b-2 border-transparent text-slate-500 hover:text-slate-800">2. Project & Scheme Status</button>
         <button onclick="switchAdminTab('kpi-management')" id="btn-tab-kpi-management" class="pb-2 border-b-2 border-transparent text-slate-500 hover:text-slate-800">3. Indicator Catalog</button>
+        <button onclick="switchAdminTab('account-management')" id="btn-tab-account-management" class="pb-2 border-b-2 border-transparent text-slate-500 hover:text-slate-800">4. Officer Accounts</button>
       </div>
 
       <!-- TAB 1: Monthly Entry Form -->
@@ -858,6 +862,38 @@
         </div>
       </div>
 
+      <!-- TAB 4: Admin-only account/password management -->
+      <div id="tab-account-management" class="hidden space-y-4 mt-4">
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+          <h4 class="text-sm font-bold text-amber-950">Admin-only password management</h4>
+          <p class="text-[11px] text-slate-600 mt-1">Reset or change passwords for officers. Officers can only log in and cannot change or recover passwords themselves.</p>
+        </div>
+        <form onsubmit="handleAdminPasswordReset(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end text-xs">
+          <div>
+            <label class="block font-bold text-slate-700 uppercase mb-1">Officer Account</label>
+            <select id="account-reset-role" class="w-full border border-slate-300 rounded-lg p-2.5 bg-white">
+              <option value="District Total">District Admin</option>
+              <option value="Mandia">Mandia</option>
+              <option value="Chenga">Chenga</option>
+              <option value="Baghbor">Baghbor</option>
+              <option value="Ruposi">Ruposi</option>
+              <option value="Barpeta">Barpeta</option>
+              <option value="Bhowanipur">Bhowanipur</option>
+              <option value="Gobardhana">Gobardhana</option>
+              <option value="Gomaphulbari">Gomaphulbari</option>
+              <option value="Kalgachia">Kalgachia</option>
+              <option value="Nodal Officer">Nodal Officer</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 uppercase mb-1">New Password</label>
+            <input type="password" id="account-reset-password" minlength="12" required class="w-full border border-slate-300 rounded-lg p-2.5 bg-white">
+          </div>
+          <button type="submit" class="px-4 py-2.5 rounded-lg bg-slate-950 text-amber-400 font-bold">Change / Reset Password</button>
+        </form>
+        <p class="text-[11px] text-slate-500">“Forgot password” requests must be resolved by the District Admin using this control.</p>
+      </div>
+
     </div>
   </div>
 
@@ -915,6 +951,22 @@
       "Kalgachia": { user: "kalgachia.officer", hash: "405255e5331f0f9f368a8fa67327e87f89c4142abdef44631a27af75f7dadd92" },
       "Nodal Officer": { user: "nodal.officer", hash: "20f999c826316601a2e8f25f64a7b488d8282dd77fbbe6a3a39dfc841d767eca" }
     };
+
+    const ACCOUNT_OVERRIDES_KEY = 'barpetaOfficerCredentialOverrides';
+
+    function getCredentialOverrides() {
+      try {
+        return JSON.parse(localStorage.getItem(ACCOUNT_OVERRIDES_KEY) || '{}');
+      } catch {
+        return {};
+      }
+    }
+
+    function getOfficerCredential(role) {
+      const base = officerCredentials[role];
+      const override = getCredentialOverrides()[role];
+      return override ? { user: override.user || base.user, hash: override.hash } : base;
+    }
 
     let fundPhasesMaster = [
       {
@@ -1460,7 +1512,7 @@
     // AUTHENTICATION & ACCESS CONTROL
     function autofillDemoHint() {
       const role = document.getElementById('login-role').value;
-      const cred = officerCredentials[role];
+      const cred = getOfficerCredential(role);
       document.getElementById('demo-cred-hint').innerText = cred.user;
     }
 
@@ -1488,7 +1540,7 @@
       const pass = document.getElementById('login-password').value.trim();
       const errEl = document.getElementById('login-error');
 
-      const expected = officerCredentials[role];
+      const expected = getOfficerCredential(role);
       const passwordHash = await sha256Hex(pass);
       if (expected && user === expected.user && passwordHash === expected.hash) {
         currentUser = { role, username: user };
@@ -1523,6 +1575,7 @@
       const blockSelect = document.getElementById('kpi-input-block');
       const tabProject = document.getElementById('btn-tab-project-management');
       const tabCatalog = document.getElementById('btn-tab-kpi-management');
+      const tabAccounts = document.getElementById('btn-tab-account-management');
       const roleBadge = document.getElementById('workspace-role-badge');
 
       if (currentUser.role === 'District Total' || currentUser.role === 'Nodal Officer') {
@@ -1530,12 +1583,14 @@
         if (currentUser.role === 'Nodal Officer') blockSelect.value = 'District Total';
         tabProject.classList.remove('hidden');
         tabCatalog.classList.remove('hidden');
+        tabAccounts.classList.toggle('hidden', currentUser.role !== 'District Total');
         roleBadge.innerText = currentUser.role === 'Nodal Officer' ? 'Nodal Officer (District Wide)' : 'District Admin (All 9 Blocks)';
       } else {
         blockSelect.value = currentUser.role;
         blockSelect.disabled = true;
         tabProject.classList.add('hidden');
         tabCatalog.classList.add('hidden');
+        tabAccounts.classList.add('hidden');
         roleBadge.innerText = `${currentUser.role} Block Officer`;
         switchAdminTab('data-entry');
       }
@@ -2212,15 +2267,40 @@
     }
 
     function switchAdminTab(tab) {
-      ['data-entry', 'project-management', 'kpi-management'].forEach(t => {
+      ['data-entry', 'project-management', 'kpi-management', 'account-management'].forEach(t => {
         document.getElementById(`tab-${t}`).classList.add('hidden');
         document.getElementById(`btn-tab-${t}`).className = "pb-2 border-b-2 border-transparent text-slate-500 hover:text-slate-800";
       });
+      if (tab === 'account-management' && (!currentUser || currentUser.role !== 'District Total')) {
+        tab = 'data-entry';
+      }
       document.getElementById(`tab-${tab}`).classList.remove('hidden');
       document.getElementById(`btn-tab-${tab}`).className = "pb-2 border-b-2 border-slate-950 text-slate-950 font-bold";
 
       if (tab === 'kpi-management') renderAdminKpiTable();
       if (tab === 'project-management') syncSchemesDropdown();
+    }
+
+    async function handleAdminPasswordReset(e) {
+      e.preventDefault();
+      if (!currentUser || currentUser.role !== 'District Total') {
+        showToast('Only District Admin can change or reset passwords.');
+        return;
+      }
+      const role = document.getElementById('account-reset-role').value;
+      const password = document.getElementById('account-reset-password').value;
+      if (password.length < 12) {
+        showToast('Password must be at least 12 characters.');
+        return;
+      }
+      const overrides = getCredentialOverrides();
+      overrides[role] = {
+        user: officerCredentials[role].user,
+        hash: await sha256Hex(password)
+      };
+      localStorage.setItem(ACCOUNT_OVERRIDES_KEY, JSON.stringify(overrides));
+      document.getElementById('account-reset-password').value = '';
+      showToast(`Password changed/reset for ${role}.`);
     }
 
     function computeLivePercentage() {
