@@ -79,7 +79,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 97.74
       }
-    ]
+    ],
+    "numerator_label": "Number of ANCs registered within 1st trimester (within 12 weeks)",
+    "denominator_label": "Total no. of pregnant women registered for antenatal care during the month"
   },
   {
     "id": "report_adp_health_nutrition_1_3",
@@ -161,7 +163,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 79.19
       }
-    ]
+    ],
+    "numerator_label": "Total no. of pregnant women registered for antenatal care during the month",
+    "denominator_label": "Estimated Pregnancies"
   },
   {
     "id": "report_adp_health_nutrition_2",
@@ -243,7 +247,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 99.03
       }
-    ]
+    ],
+    "numerator_label": "Number of Pregnant Women who were given supplementary food for 21 or more days during the reporting month",
+    "denominator_label": "Total no. of pregnant women eligible for SNP"
   },
   {
     "id": "report_adp_health_nutrition_3_1",
@@ -325,7 +331,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 100.0
       }
-    ]
+    ],
+    "numerator_label": "Number of PW having severe anaemia (Hb<7) treated",
+    "denominator_label": "Number of PW having Hb level<7 (tested cases)"
   },
   {
     "id": "report_adp_health_nutrition_4_1",
@@ -407,7 +415,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 933.0
       }
-    ]
+    ],
+    "numerator_label": "Number of female live births",
+    "denominator_label": "Number of male live births"
   },
   {
     "id": "report_adp_health_nutrition_4_2",
@@ -489,7 +499,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 99.79
       }
-    ]
+    ],
+    "numerator_label": "No. of institutional deliveries conducted",
+    "denominator_label": "Total number of estimated deliveries"
   },
   {
     "id": "report_adp_health_nutrition_5",
@@ -571,7 +583,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 100.0
       }
-    ]
+    ],
+    "numerator_label": "No. of deliveries at home attended by an SBA trained health worker",
+    "denominator_label": "Number of Home Deliveries attended by SBA + Non SBA"
   },
   {
     "id": "report_adp_health_nutrition_6_1",
@@ -653,7 +667,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 92.55
       }
-    ]
+    ],
+    "numerator_label": "No. of newborns breastfed within one hour of birth",
+    "denominator_label": "Total number of live births (recorded)"
   },
   {
     "id": "report_adp_health_nutrition_6_2",
@@ -735,7 +751,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 20.25
       }
-    ]
+    ],
+    "numerator_label": "Total number of live births with a birth weight less than 2500g",
+    "denominator_label": "Total number of reported live births weighed"
   },
   {
     "id": "report_adp_health_nutrition_6_3",
@@ -817,7 +835,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 100.0
       }
-    ]
+    ],
+    "numerator_label": "Total number of reported live births weighed",
+    "denominator_label": "Total number of live births (recorded)"
   },
   {
     "id": "report_adp_health_nutrition_7",
@@ -899,7 +919,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 19.38
       }
-    ]
+    ],
+    "numerator_label": "Total number of children under-six years with weight for age Z score <-2 SD",
+    "denominator_label": "Total number of children Under-six years enrolled in Anganwadi centre"
   },
   {
     "id": "report_adp_health_nutrition_9_1",
@@ -981,7 +1003,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 0.31
       }
-    ]
+    ],
+    "numerator_label": "Total number of children Under-six years with height for weight Z score less than 3 SD",
+    "denominator_label": "Total number of children Under-six years enrolled in Anganwadi centre"
   },
   {
     "id": "report_adp_health_nutrition_9_2",
@@ -1063,7 +1087,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 3.52
       }
-    ]
+    ],
+    "numerator_label": "Total number of children under 6 years with weight-for-height Z scores between -2 and -3 SD",
+    "denominator_label": "Total number of children Under-six years enrolled in Anganwadi centre"
   },
   {
     "id": "report_adp_health_nutrition_11",
@@ -1145,7 +1171,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 99.49
       }
-    ]
+    ],
+    "numerator_label": "No. of children fully immunized (9-11 months) (BCG+ DPT3 + OPV3 + Measles1)",
+    "denominator_label": "Live birth female + Live birth male - IMR"
   },
   {
     "id": "report_adp_health_nutrition_12_1",
@@ -1227,7 +1255,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 100.74
       }
-    ]
+    ],
+    "numerator_label": "No. of Tuberculosis (TB) cases notified (Public & Private) among estimated",
+    "denominator_label": "Total number of estimated tuberculosis (TB) cases"
   },
   {
     "id": "report_adp_health_nutrition_12_2",
@@ -1309,7 +1339,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 97.04
       }
-    ]
+    ],
+    "numerator_label": "Number of TB cases treated successfully in public and private institutions",
+    "denominator_label": "No. of Tuberculosis (TB) cases notified (Public & Private)"
   },
   {
     "id": "report_adp_health_nutrition_13_1",
@@ -1346,7 +1378,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 63.09
       }
-    ]
+    ],
+    "numerator_label": "No. of sub-centres/PHCs converted into Health & Wellness Centres (HWCs)",
+    "denominator_label": "Total no. of sub-centres/PHCs"
   },
   {
     "id": "report_adp_health_nutrition_13_2",
@@ -1383,7 +1417,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 12.12
       }
-    ]
+    ],
+    "numerator_label": "No. of Primary Health Centers compliant to Indian Health Standards",
+    "denominator_label": "Total no. of Primary Health Centers"
   },
   {
     "id": "report_adp_health_nutrition_13_3",
@@ -1420,7 +1456,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 100.0
       }
-    ]
+    ],
+    "numerator_label": "Total no. of functional FRUs (First Referral Units)",
+    "denominator_label": "No. of functional FRUs required against the norm"
   },
   {
     "id": "report_adp_health_nutrition_13_4",
@@ -1457,7 +1495,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 100.0
       }
-    ]
+    ],
+    "numerator_label": "No. of specialist services available in district hospitals against IPHS norms",
+    "denominator_label": "Total no. of specialist services required in district hospitals"
   },
   {
     "id": "report_adp_health_nutrition_13_5",
@@ -1494,7 +1534,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 100.0
       }
-    ]
+    ],
+    "numerator_label": "No. of Anganwadis/UPHCs reported to have conducted at least one VHSND/UHSND outreach",
+    "denominator_label": "Total no. of Anganwadis/UPHCs"
   },
   {
     "id": "report_adp_health_nutrition_13_6",
@@ -1531,7 +1573,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 78.27
       }
-    ]
+    ],
+    "numerator_label": "No. of Anganwadis with own buildings",
+    "denominator_label": "Total no. of Anganwadi Centres"
   },
   {
     "id": "report_adp_health_nutrition_13_7",
@@ -1613,7 +1657,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 33.33
       }
-    ]
+    ],
+    "numerator_label": "Number of FRUs with labour room and obstetrics OT NQAS certified",
+    "denominator_label": "Total no. of functional FRUs (First Referral Units)"
   },
   {
     "id": "report_adp_basic_infrastructure_2",
@@ -1695,7 +1741,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 10.78
       }
-    ]
+    ],
+    "numerator_label": "Number of gram panchayats with Bharatnet internet connection",
+    "denominator_label": "Total no. of gram panchayats"
   },
   {
     "id": "report_adp_basic_infrastructure_3_1",
@@ -1777,7 +1825,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 99.53
       }
-    ]
+    ],
+    "numerator_label": "Number of habitations with access to all weather roads under PMGSY",
+    "denominator_label": "Total number of eligible habitations for connectivity under PMGSY"
   },
   {
     "id": "report_adp_basic_infrastructure_3_2",
@@ -1859,7 +1909,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 99.07
       }
-    ]
+    ],
+    "numerator_label": "Cumulative number of kilometers of all-weather road work completed",
+    "denominator_label": "Total sanctioned kilometers in the district under PMGSY"
   },
   {
     "id": "report_adp_basic_infrastructure_6",
@@ -1941,7 +1993,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 100.0
       }
-    ]
+    ],
+    "numerator_label": "Establishment of Common Service Centres at Gram Panchayat level",
+    "denominator_label": "Total no. of gram panchayats"
   },
   {
     "id": "report_adp_basic_infrastructure_7",
@@ -2023,7 +2077,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 75.35
       }
-    ]
+    ],
+    "numerator_label": "Number of houses completed in a month",
+    "denominator_label": "Target for the year"
   },
   {
     "id": "report_adp_education_1_1",
@@ -2051,7 +2107,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 89.72
       }
-    ]
+    ],
+    "numerator_label": "Enrolment in class-VI in year n",
+    "denominator_label": "Enrolment in Class V in year (n-1)"
   },
   {
     "id": "report_adp_education_1_2",
@@ -2133,7 +2191,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 85.4
       }
-    ]
+    ],
+    "numerator_label": "Enrolment in class-IX in year n",
+    "denominator_label": "Enrolment in Class VIII in year (n-1)"
   },
   {
     "id": "report_adp_education_2",
@@ -2215,7 +2275,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 99.86
       }
-    ]
+    ],
+    "numerator_label": "No. of schools with functional girls' toilets",
+    "denominator_label": "Total no. of schools excluding schools only for Boys"
   },
   {
     "id": "report_adp_education_5",
@@ -2297,7 +2359,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 100.0
       }
-    ]
+    ],
+    "numerator_label": "No. of schools with functional drinking water facility",
+    "denominator_label": "Total no. of schools"
   },
   {
     "id": "report_adp_education_6",
@@ -2379,7 +2443,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 100.0
       }
-    ]
+    ],
+    "numerator_label": "No. of schools with functional electricity facility at secondary level",
+    "denominator_label": "Total no. of schools at secondary level"
   },
   {
     "id": "report_adp_education_7",
@@ -2461,7 +2527,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 84.04
       }
-    ]
+    ],
+    "numerator_label": "No. of elementary schools complying with RTE specified Pupil Teacher Ratio",
+    "denominator_label": "No. of elementary schools"
   },
   {
     "id": "report_adp_education_8",
@@ -2489,7 +2557,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 100.0
       }
-    ]
+    ],
+    "numerator_label": "No. of schools providing textbooks to children within 1 month of start of academic session",
+    "denominator_label": "No. of elementary schools"
   },
   {
     "id": "report_adp_agriculture_water_resources_1_1",
@@ -2571,7 +2641,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 1.06
       }
-    ]
+    ],
+    "numerator_label": "Total area under micro-irrigation",
+    "denominator_label": "Total area under cultivation"
   },
   {
     "id": "report_adp_agriculture_water_resources_1_2",
@@ -2589,7 +2661,9 @@ window.STARTER_KPI_REPORTS = [
     "denominator": 0,
     "percentage": 0,
     "latest_todo": "",
-    "history": []
+    "history": [],
+    "numerator_label": "",
+    "denominator_label": ""
   },
   {
     "id": "report_adp_agriculture_water_resources_2_1",
@@ -2617,7 +2691,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 43.27
       }
-    ]
+    ],
+    "numerator_label": "Net sown area in Kharif under PMFBY",
+    "denominator_label": "Net sown area in Kharif"
   },
   {
     "id": "report_adp_agriculture_water_resources_2_2",
@@ -2645,7 +2721,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 19.46
       }
-    ]
+    ],
+    "numerator_label": "Net sown area in Rabi under PMFBY",
+    "denominator_label": "Net sown area in Rabi"
   },
   {
     "id": "report_adp_agriculture_water_resources_3_1",
@@ -2663,7 +2741,9 @@ window.STARTER_KPI_REPORTS = [
     "denominator": 0,
     "percentage": 0,
     "latest_todo": "",
-    "history": []
+    "history": [],
+    "numerator_label": "Total amount of agriculture credit disbursed during the half year",
+    "denominator_label": ""
   },
   {
     "id": "report_adp_agriculture_water_resources_3_2",
@@ -2681,7 +2761,9 @@ window.STARTER_KPI_REPORTS = [
     "denominator": 0,
     "percentage": 0,
     "latest_todo": "",
-    "history": []
+    "history": [],
+    "numerator_label": "",
+    "denominator_label": ""
   },
   {
     "id": "report_adp_agriculture_water_resources_4",
@@ -2699,7 +2781,9 @@ window.STARTER_KPI_REPORTS = [
     "denominator": 0,
     "percentage": 0,
     "latest_todo": "",
-    "history": []
+    "history": [],
+    "numerator_label": "",
+    "denominator_label": ""
   },
   {
     "id": "report_adp_agriculture_water_resources_5_1",
@@ -2727,7 +2811,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 8.32
       }
-    ]
+    ],
+    "numerator_label": "Wheat: Farm Harvest Price (FHP)",
+    "denominator_label": "Wheat: Minimum Support Price (MSP)"
   },
   {
     "id": "report_adp_agriculture_water_resources_5_2",
@@ -2755,7 +2841,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": -5.78
       }
-    ]
+    ],
+    "numerator_label": "Paddy (Common): Farm Harvest Price (FHP)",
+    "denominator_label": "Paddy (Common): Minimum Support Price (MSP)"
   },
   {
     "id": "report_adp_agriculture_water_resources_5_3",
@@ -2783,7 +2871,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 164.12
       }
-    ]
+    ],
+    "numerator_label": "Paddy (Grade A): Farm Harvest Price (FHP)",
+    "denominator_label": "Paddy (Grade A): Minimum Support Price (MSP)"
   },
   {
     "id": "report_adp_agriculture_water_resources_6",
@@ -2811,7 +2901,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 15.91
       }
-    ]
+    ],
+    "numerator_label": "Total area sown under high value crops",
+    "denominator_label": "Total sown area in district"
   },
   {
     "id": "report_adp_agriculture_water_resources_7_1",
@@ -2829,7 +2921,9 @@ window.STARTER_KPI_REPORTS = [
     "denominator": 0,
     "percentage": 0,
     "latest_todo": "",
-    "history": []
+    "history": [],
+    "numerator_label": "",
+    "denominator_label": ""
   },
   {
     "id": "report_adp_agriculture_water_resources_7_2",
@@ -2847,7 +2941,9 @@ window.STARTER_KPI_REPORTS = [
     "denominator": 0,
     "percentage": 0,
     "latest_todo": "",
-    "history": []
+    "history": [],
+    "numerator_label": "",
+    "denominator_label": ""
   },
   {
     "id": "report_adp_agriculture_water_resources_7_3",
@@ -2865,7 +2961,9 @@ window.STARTER_KPI_REPORTS = [
     "denominator": 0,
     "percentage": 0,
     "latest_todo": "",
-    "history": []
+    "history": [],
+    "numerator_label": "",
+    "denominator_label": ""
   },
   {
     "id": "report_adp_agriculture_water_resources_7_4",
@@ -2883,7 +2981,9 @@ window.STARTER_KPI_REPORTS = [
     "denominator": 0,
     "percentage": 0,
     "latest_todo": "",
-    "history": []
+    "history": [],
+    "numerator_label": "",
+    "denominator_label": ""
   },
   {
     "id": "report_adp_agriculture_water_resources_8",
@@ -2956,7 +3056,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 81.75
       }
-    ]
+    ],
+    "numerator_label": "No. of animals vaccinated",
+    "denominator_label": "Total no. of animals"
   },
   {
     "id": "report_adp_agriculture_water_resources_9",
@@ -3029,7 +3131,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 123.96
       }
-    ]
+    ],
+    "numerator_label": "Total number of animals artificially inseminated",
+    "denominator_label": "Total number of animals available for insemination"
   },
   {
     "id": "report_adp_agriculture_water_resources_10",
@@ -3047,7 +3151,9 @@ window.STARTER_KPI_REPORTS = [
     "denominator": 0,
     "percentage": 0,
     "latest_todo": "",
-    "history": []
+    "history": [],
+    "numerator_label": "",
+    "denominator_label": ""
   },
   {
     "id": "report_abp_health_nutrition_1_1",
@@ -3129,7 +3235,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 98.2
       }
-    ]
+    ],
+    "numerator_label": "No. of pregnant women registered for ANC within 1st Trimester",
+    "denominator_label": "Total no. of pregnant women registered for ANC"
   },
   {
     "id": "report_abp_health_nutrition_1_2",
@@ -3211,7 +3319,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 98.1
       }
-    ]
+    ],
+    "numerator_label": "No. of institutional deliveries conducted (Including C sections)",
+    "denominator_label": "Total number of reported deliveries (Institutional + Home delivery)"
   },
   {
     "id": "report_abp_health_nutrition_1_3",
@@ -3293,7 +3403,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 7.49
       }
-    ]
+    ],
+    "numerator_label": "Total number of live births with a birth weight less than 2500g",
+    "denominator_label": "Total number of reported live births weighed"
   },
   {
     "id": "report_abp_health_nutrition_1_4",
@@ -3375,7 +3487,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 57.14
       }
-    ]
+    ],
+    "numerator_label": "Total number of NQAS certified facilities + state NQAS certified facilities in the block",
+    "denominator_label": "Total no. of Public Health Facilities in the Aspirational Block"
   },
   {
     "id": "report_abp_health_nutrition_1_5",
@@ -3457,7 +3571,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 83.25
       }
-    ]
+    ],
+    "numerator_label": "Total number of people screened for hypertension",
+    "denominator_label": "Total targeted Population (age 30 plus)"
   },
   {
     "id": "report_abp_health_nutrition_1_6",
@@ -3539,7 +3655,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 84.06
       }
-    ]
+    ],
+    "numerator_label": "Total number of people screened for diabetes",
+    "denominator_label": "Total targeted Population (age 30 plus)"
   },
   {
     "id": "report_abp_health_nutrition_1_7",
@@ -3621,7 +3739,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 93.33
       }
-    ]
+    ],
+    "numerator_label": "TB Successfully treated in the quarter",
+    "denominator_label": "TB cases Notification in the quarter of last year"
   },
   {
     "id": "report_abp_health_nutrition_1_8",
@@ -3703,7 +3823,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 99.94
       }
-    ]
+    ],
+    "numerator_label": "Number of Pregnant Women who were given supplementary food for 21 or more days",
+    "denominator_label": "Total no. of pregnant women eligible for SNP"
   },
   {
     "id": "report_abp_health_nutrition_1_9",
@@ -3785,7 +3907,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 99.89
       }
-    ]
+    ],
+    "numerator_label": "Number of children (6m-6y) given supplementary food for 21 or more days",
+    "denominator_label": "Total number of children (6m-6y) eligible for SNP"
   },
   {
     "id": "report_abp_health_nutrition_1_10",
@@ -3867,7 +3991,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 99.94
       }
-    ]
+    ],
+    "numerator_label": "Number of children measured",
+    "denominator_label": "Number of children enrolled"
   },
   {
     "id": "report_abp_health_nutrition_1_11",
@@ -3949,7 +4075,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 0.43
       }
-    ]
+    ],
+    "numerator_label": "Total number of children under 5 years with weight-for-height below -3 Z-scores",
+    "denominator_label": "Total number of children under 5 years measured in Anganwadi centre"
   },
   {
     "id": "report_abp_health_nutrition_1_12",
@@ -4031,7 +4159,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 4.5
       }
-    ]
+    ],
+    "numerator_label": "Total number of children under 5 years with weight-for-height between -2 and -3 Z-scores",
+    "denominator_label": "Total number of children under 5 years measured in Anganwadi centre"
   },
   {
     "id": "report_abp_health_nutrition_1_13",
@@ -4113,7 +4243,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 100.0
       }
-    ]
+    ],
+    "numerator_label": "Number of Anganwadi Centres with functional toilets",
+    "denominator_label": "Total Number of Operational Anganwadi Centres"
   },
   {
     "id": "report_abp_health_nutrition_1_14",
@@ -4195,7 +4327,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 100.0
       }
-    ]
+    ],
+    "numerator_label": "Number of Anganwadi Centres with drinking water facilities",
+    "denominator_label": "Total Number of Operational Anganwadi Centres"
   },
   {
     "id": "report_abp_education_2_1",
@@ -4250,7 +4384,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 75.71
       }
-    ]
+    ],
+    "numerator_label": "Enrolment of boy students in class-IX in year n",
+    "denominator_label": "Enrolment of boy students in Class VIII in year (n-1)"
   },
   {
     "id": "report_abp_education_2_2",
@@ -4305,7 +4441,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 77.06
       }
-    ]
+    ],
+    "numerator_label": "Enrolment of girl students in class-IX in year n",
+    "denominator_label": "Enrolment of girl students in class VIII in year (n-1)"
   },
   {
     "id": "report_abp_education_2_3",
@@ -4360,7 +4498,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 43.87
       }
-    ]
+    ],
+    "numerator_label": "Enrolment of boy students in class-XI in year n",
+    "denominator_label": "Enrolment of boy students in class X in year (n-1)"
   },
   {
     "id": "report_abp_education_2_4",
@@ -4415,7 +4555,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 40.54
       }
-    ]
+    ],
+    "numerator_label": "Enrolment of girl students in class-XI in year n",
+    "denominator_label": "Enrolment of girl students in class X in year (n-1)"
   },
   {
     "id": "report_abp_education_2_5",
@@ -4470,7 +4612,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 54.29
       }
-    ]
+    ],
+    "numerator_label": "Total number of elementary schools having PTR less than equal to 30",
+    "denominator_label": "Total number of elementary schools in the block"
   },
   {
     "id": "report_abp_education_2_6",
@@ -4525,7 +4669,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 100.0
       }
-    ]
+    ],
+    "numerator_label": "Total number of schools with adequate no. of girls' toilet facilities (1 per 40 girls)",
+    "denominator_label": "Total numbers of girls and Co-Ed schools"
   },
   {
     "id": "report_abp_education_2_7",
@@ -4580,7 +4726,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 100.0
       }
-    ]
+    ],
+    "numerator_label": "No. of schools having trained teachers for teaching CWSN",
+    "denominator_label": "Total numbers of schools"
   },
   {
     "id": "report_abp_education_2_8",
@@ -4635,7 +4783,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 13.37
       }
-    ]
+    ],
+    "numerator_label": "No. of boy students having 60% and above marks in class X board exam",
+    "denominator_label": "Total number of boy students appeared in class X board exam"
   },
   {
     "id": "report_abp_education_2_9",
@@ -4690,7 +4840,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 8.92
       }
-    ]
+    ],
+    "numerator_label": "No. of girl students having 60% and above marks in class X board exam",
+    "denominator_label": "Total number of girl students appeared in class X board exam"
   },
   {
     "id": "report_abp_education_2_10",
@@ -4745,7 +4897,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 12.64
       }
-    ]
+    ],
+    "numerator_label": "No. of boy students having 60% and above marks in class XII board exam",
+    "denominator_label": "Total number of boy students appeared in class XII board exam"
   },
   {
     "id": "report_abp_education_2_11",
@@ -4800,7 +4954,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 21.75
       }
-    ]
+    ],
+    "numerator_label": "No. of girl students having 60% and above marks in class XII board exam",
+    "denominator_label": "Total number of girl students appeared in class XII board exam"
   },
   {
     "id": "report_abp_agriculture_allied_services_3_1",
@@ -4818,7 +4974,9 @@ window.STARTER_KPI_REPORTS = [
     "denominator": 0,
     "percentage": 0,
     "latest_todo": "",
-    "history": []
+    "history": [],
+    "numerator_label": "Total numbers of FPOs formed in the block",
+    "denominator_label": "Total number of FPOs sanctioned in the block"
   },
   {
     "id": "report_abp_agriculture_allied_services_3_2",
@@ -4900,7 +5058,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 96.46
       }
-    ]
+    ],
+    "numerator_label": "Total no. of beneficiaries with AEPB Seeded",
+    "denominator_label": "Total no. of beneficiaries with land details seeded"
   },
   {
     "id": "report_abp_agriculture_allied_services_3_3",
@@ -4937,7 +5097,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 73.91
       }
-    ]
+    ],
+    "numerator_label": "Total number of Soil Health cards generated",
+    "denominator_label": "Total soil sample collection target"
   },
   {
     "id": "report_abp_agriculture_allied_services_3_4",
@@ -5019,7 +5181,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 100.0
       }
-    ]
+    ],
+    "numerator_label": "Number of bovines animals vaccinated",
+    "denominator_label": "Total no. of targeted bovine population"
   },
   {
     "id": "report_abp_agriculture_allied_services_3_5",
@@ -5037,7 +5201,9 @@ window.STARTER_KPI_REPORTS = [
     "denominator": 0,
     "percentage": 0,
     "latest_todo": "",
-    "history": []
+    "history": [],
+    "numerator_label": "",
+    "denominator_label": ""
   },
   {
     "id": "report_abp_social_development_5_1",
@@ -5055,7 +5221,9 @@ window.STARTER_KPI_REPORTS = [
     "denominator": 0,
     "percentage": 0,
     "latest_todo": "",
-    "history": []
+    "history": [],
+    "numerator_label": "",
+    "denominator_label": ""
   },
   {
     "id": "report_abp_social_development_5_3",
@@ -5137,7 +5305,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 101.32
       }
-    ]
+    ],
+    "numerator_label": "Total number of eligible households (HHs) added to SHGs",
+    "denominator_label": "Target eligible HHs"
   },
   {
     "id": "report_abp_social_development_5_4",
@@ -5219,7 +5389,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 95.11
       }
-    ]
+    ],
+    "numerator_label": "Total number of SHGs receiving revolving fund",
+    "denominator_label": "Total number of SHGs in the block"
   },
   {
     "id": "report_abp_basic_infrastructure_4_1",
@@ -5301,7 +5473,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 98.31
       }
-    ]
+    ],
+    "numerator_label": "Number of households with functional tap water connections",
+    "denominator_label": "Total number of households in the block"
   },
   {
     "id": "report_abp_basic_infrastructure_4_2",
@@ -5383,7 +5557,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 100.0
       }
-    ]
+    ],
+    "numerator_label": "Number of villages declared Open Defecation Free (ODF) plus",
+    "denominator_label": "Total number of Villages in a block"
   },
   {
     "id": "report_abp_basic_infrastructure_4_3",
@@ -5465,7 +5641,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 0.0
       }
-    ]
+    ],
+    "numerator_label": "Number of Gram Panchayats with Bharat Net",
+    "denominator_label": "Total no. of Gram Panchayats"
   },
   {
     "id": "report_abp_basic_infrastructure_4_4",
@@ -5547,7 +5725,9 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 0.0
       }
-    ]
+    ],
+    "numerator_label": "Number of Gram Panchayats with Live BharatNet connection",
+    "denominator_label": "Number of Gram Panchayats with BharatNet"
   },
   {
     "id": "report_abp_basic_infrastructure_4_5",
@@ -5629,6 +5809,8 @@ window.STARTER_KPI_REPORTS = [
         "note": "",
         "reported_pct": 74.48
       }
-    ]
+    ],
+    "numerator_label": "Number of households constructed under PMAY",
+    "denominator_label": "Cumulative Target of PMAY in the block"
   }
 ];

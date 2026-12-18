@@ -733,11 +733,15 @@
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-[10px] font-semibold text-slate-600 uppercase mb-1">Initial Numerator (Achieved)</label>
+              <label class="block text-[10px] font-semibold text-slate-600 uppercase mb-1">What does the numerator measure?</label>
+              <input type="text" id="new-kpi-num-label" required placeholder="e.g. Children fully immunized" class="w-full border border-slate-300 rounded-lg p-2 bg-white mb-2">
+              <label class="block text-[10px] font-semibold text-slate-600 uppercase mb-1">Initial Numerator Value (Achieved)</label>
               <input type="number" min="0" step="any" id="new-kpi-num" oninput="calculateModalPercentage()" required placeholder="e.g. 1200" class="w-full border border-slate-300 rounded-lg p-2 bg-white">
             </div>
             <div>
-              <label class="block text-[10px] font-semibold text-slate-600 uppercase mb-1">Initial Denominator (Total Target Base)</label>
+              <label class="block text-[10px] font-semibold text-slate-600 uppercase mb-1">What is the denominator / base?</label>
+              <input type="text" id="new-kpi-den-label" required placeholder="e.g. Total children eligible" class="w-full border border-slate-300 rounded-lg p-2 bg-white mb-2">
+              <label class="block text-[10px] font-semibold text-slate-600 uppercase mb-1">Initial Denominator Value (Total Base)</label>
               <input type="number" min="0.000001" step="any" id="new-kpi-den" oninput="calculateModalPercentage()" required placeholder="e.g. 1500" class="w-full border border-slate-300 rounded-lg p-2 bg-white">
             </div>
           </div>
@@ -1589,7 +1593,7 @@
     }
 
     function seedReportKpis() {
-      if (localStorage.getItem(KPI_REPORT_SEED_KEY) === 'done') return;
+      const alreadySeeded = localStorage.getItem(KPI_REPORT_SEED_KEY) === 'done';
       if (!Array.isArray(window.STARTER_KPI_REPORTS)) {
         throw new Error('The starter KPI report catalog could not be loaded.');
       }
@@ -1601,18 +1605,22 @@
           String(kpi.sl_no) === String(starter.sl_no)
         );
         if (!existing) {
-          kpiStore.push({ ...starter, history: starter.history.map(entry => ({ ...entry })) });
+          if (!alreadySeeded) kpiStore.push({ ...starter, history: starter.history.map(entry => ({ ...entry })) });
           return;
         }
 
         if (!Array.isArray(existing.history)) existing.history = [];
-        starter.history.forEach(entry => {
-          const alreadySaved = existing.history.some(saved =>
-            saved.block === entry.block && saved.month === entry.month
-          );
-          if (!alreadySaved) existing.history.push({ ...entry });
-        });
+        if (!alreadySeeded) {
+          starter.history.forEach(entry => {
+            const alreadySaved = existing.history.some(saved =>
+              saved.block === entry.block && saved.month === entry.month
+            );
+            if (!alreadySaved) existing.history.push({ ...entry });
+          });
+        }
         if (!existing.unit) existing.unit = starter.unit;
+        if (!existing.numerator_label && starter.numerator_label) existing.numerator_label = starter.numerator_label;
+        if (!existing.denominator_label && starter.denominator_label) existing.denominator_label = starter.denominator_label;
       });
 
       localStorage.setItem(KPI_REPORT_SEED_KEY, 'done');
@@ -2376,6 +2384,8 @@
       const sl = document.getElementById('new-kpi-sl').value;
       const dept = document.getElementById('new-kpi-dept').value;
       const name = document.getElementById('new-kpi-name').value;
+      const numeratorLabel = document.getElementById('new-kpi-num-label').value.trim();
+      const denominatorLabel = document.getElementById('new-kpi-den-label').value.trim();
       const period = document.getElementById('new-kpi-period').value;
       const num = parseFloat(document.getElementById('new-kpi-num').value);
       const den = parseFloat(document.getElementById('new-kpi-den').value);
@@ -2404,6 +2414,8 @@
         department: dept,
         sl_no: sl,
         name,
+        numerator_label: numeratorLabel,
+        denominator_label: denominatorLabel,
         periodicity: period,
         baseline_year: Number(year),
         baseline_val: baseline,
@@ -2433,6 +2445,8 @@
         theme,
         sl_no: sl,
         name,
+        numerator_label: numeratorLabel,
+        denominator_label: denominatorLabel,
         department: dept,
         periodicity: period,
         baseline_year: Number(year),
@@ -2523,8 +2537,14 @@
                     <span class="mt-1 block text-[11px] text-slate-500">${escapeHtml(kpi.department || 'Department not specified')} · ${escapeHtml(kpi.periodicity || 'Monthly')} · ${escapeHtml(entryCadenceHint(kpi.periodicity))}</span>
                     ${!isDue ? '<span class="mt-1 inline-block rounded bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-500">Not due this month</span>' : ''}
                   </td>
-                  <td class="px-4 py-3"><input type="number" min="0" step="any" data-entry-num="${id}" value="${entry ? escapeHtml(entry.num) : ''}" placeholder="0" aria-label="Numerator for ${escapeHtml(kpi.name)}" ${isDue ? '' : 'disabled'}></td>
-                  <td class="px-4 py-3"><input type="number" min="0.000001" step="any" data-entry-den="${id}" value="${entry ? escapeHtml(entry.den) : ''}" placeholder="Target" aria-label="Denominator for ${escapeHtml(kpi.name)}" ${isDue ? '' : 'disabled'}></td>
+                  <td class="px-4 py-3">
+                    <span class="mb-1 block max-w-[190px] text-[10px] leading-snug text-slate-500">${escapeHtml(kpi.numerator_label || 'Numerator / achieved value')}</span>
+                    <input type="number" min="0" step="any" data-entry-num="${id}" value="${entry ? escapeHtml(entry.num) : ''}" placeholder="Value" aria-label="Numerator value for ${escapeHtml(kpi.name)}" ${isDue ? '' : 'disabled'}>
+                  </td>
+                  <td class="px-4 py-3">
+                    <span class="mb-1 block max-w-[190px] text-[10px] leading-snug text-slate-500">${escapeHtml(kpi.denominator_label || 'Denominator / base value')}</span>
+                    <input type="number" min="0.000001" step="any" data-entry-den="${id}" value="${entry ? escapeHtml(entry.den) : ''}" placeholder="Value" aria-label="Denominator value for ${escapeHtml(kpi.name)}" ${isDue ? '' : 'disabled'}>
+                  </td>
                   <td class="px-4 py-3"><span data-entry-pct="${id}" class="inline-flex min-w-[76px] justify-center rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 font-black tabular-nums text-emerald-800">${entry ? Number(entry.pct).toFixed(2) : isDue ? '0.00' : '—'}${entry || isDue ? '%' : ''}</span></td>
                   <td class="px-4 py-3"><input type="text" data-entry-note="${id}" value="${entry ? escapeHtml(entry.note || '') : ''}" placeholder="Add an action or next step..." aria-label="Action note for ${escapeHtml(kpi.name)}" ${isDue ? '' : 'disabled'}></td>
                 </tr>`;
@@ -2738,6 +2758,8 @@
           den,
           pct,
           note,
+          numerator_label: kpi.numerator_label || '',
+          denominator_label: kpi.denominator_label || '',
           updated_by: currentUser ? currentUser.username : 'unknown'
         });
       });
