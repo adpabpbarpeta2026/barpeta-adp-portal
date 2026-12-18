@@ -388,6 +388,13 @@
                   <option value="cum3">Q3 snapshot (Oct-Dec)</option>
                   <option value="cum4">Q4 snapshot (Jan-Mar)</option>
                 </optgroup>
+                <optgroup label="Financial year">
+                  <option value="fy2024">FY 2024-25</option>
+                  <option value="fy2025">FY 2025-26</option>
+                  <option value="fy2026">FY 2026-27</option>
+                  <option value="fy2027">FY 2027-28</option>
+                  <option value="fy2028">FY 2028-29</option>
+                </optgroup>
                 <optgroup label="Monthly">
                   <option value="2026-04">April 2026</option>
                   <option value="2026-05">May 2026</option>
@@ -441,6 +448,13 @@
               <option value="cum2">Q2 snapshot (Jul-Sep)</option>
               <option value="cum3">Q3 snapshot (Oct-Dec)</option>
               <option value="cum4">Q4 snapshot (Jan-Mar)</option>
+            </optgroup>
+            <optgroup label="Financial year">
+              <option value="fy2024">FY 2024-25</option>
+              <option value="fy2025">FY 2025-26</option>
+              <option value="fy2026">FY 2026-27</option>
+              <option value="fy2027">FY 2027-28</option>
+              <option value="fy2028">FY 2028-29</option>
             </optgroup>
             <optgroup label="All months">
               <option value="2026-04">April 2026</option>
@@ -1919,9 +1933,19 @@
       return labels[period] || null;
     }
 
-    function reportingPeriodKey(month, periodicity) {
+    function fiscalYearStart(month) {
       const [year, monthNumber] = month.split('-').map(Number);
-      const fiscalYear = monthNumber >= 4 ? year : year - 1;
+      return monthNumber >= 4 ? year : year - 1;
+    }
+
+    function fiscalYearFilterStart(period) {
+      const match = /^fy(\d{4})$/.exec(period);
+      return match ? Number(match[1]) : null;
+    }
+
+    function reportingPeriodKey(month, periodicity) {
+      const monthNumber = Number(month.slice(5, 7));
+      const fiscalYear = fiscalYearStart(month);
       const fiscalMonth = (monthNumber + 8) % 12;
       const cadence = String(periodicity || 'Monthly').toLowerCase().replace(/[-_]/g, ' ');
       if (cadence.includes('quarter')) return `${fiscalYear}-q${Math.floor(fiscalMonth / 3) + 1}`;
@@ -1942,11 +1966,16 @@
 
     function getPeriodHistory(kpiHistory, period, periodicity = 'Monthly') {
       const months = periodMonths(period);
+      const fiscalYear = fiscalYearFilterStart(period);
       const blockHistory = kpiHistory
-        .filter(entry => period === 'all' || (months ? months.includes(entry.month) : entry.month === period))
+        .filter(entry => period === 'all' ||
+          (fiscalYear !== null ? fiscalYearStart(entry.month) === fiscalYear :
+            (months ? months.includes(entry.month) : entry.month === period)))
         .sort((a, b) => a.month.localeCompare(b.month));
 
-      if (period === 'all') return collapseHistoryToReportingPeriods(blockHistory, periodicity);
+      if (period === 'all' || fiscalYear !== null) {
+        return collapseHistoryToReportingPeriods(blockHistory, periodicity);
+      }
       if (months) {
         const latest = blockHistory[blockHistory.length - 1];
         return latest ? [{ ...latest, label: periodLabel(period) }] : [];
