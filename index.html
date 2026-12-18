@@ -364,7 +364,7 @@
           <p class="text-xs text-slate-500 mt-1">Multi-phase schemes, field evidence photos, sanction orders, and implementing agencies</p>
         </div>
         <div class="flex items-center space-x-3">
-          <button onclick="openWorkspaceOrLogin(); if(currentUser && currentUser.role==='District Total') switchAdminTab('project-management');" class="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs transition flex items-center space-x-1.5">
+          <button onclick="openWorkspaceOrLogin(); if(currentUser && ['District Total','Nodal Officer','Finance Officer'].includes(currentUser.role)) switchAdminTab('project-management');" class="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs transition flex items-center space-x-1.5">
             <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
             <span>Update Scheme Status</span>
           </button>
@@ -658,6 +658,7 @@
             <option value="Gomaphulbari">Gomaphulbari Block Officer</option>
             <option value="Kalgachia">Kalgachia Block Officer</option>
             <option value="Nodal Officer">Nodal Officer (District Wide)</option>
+            <option value="Finance Officer">Finance Officer (District Wide)</option>
           </select>
         </div>
 
@@ -883,6 +884,7 @@
               <option value="Gomaphulbari">Gomaphulbari</option>
               <option value="Kalgachia">Kalgachia</option>
               <option value="Nodal Officer">Nodal Officer</option>
+              <option value="Finance Officer">Finance Officer</option>
             </select>
           </div>
           <div>
@@ -949,7 +951,8 @@
       "Gobardhana": { user: "gobardhana.officer", hash: "fdc8c1c09adf1c67e89cf3727546003e0f095d0d2d3b37fb95a529f06af46fa2" },
       "Gomaphulbari": { user: "gomaphulbari.officer", hash: "92eb30429b575f6c538354fc67aa3ccc2991df8cc361e8dfe97749619b68ea92" },
       "Kalgachia": { user: "kalgachia.officer", hash: "405255e5331f0f9f368a8fa67327e87f89c4142abdef44631a27af75f7dadd92" },
-      "Nodal Officer": { user: "nodal.officer", hash: "20f999c826316601a2e8f25f64a7b488d8282dd77fbbe6a3a39dfc841d767eca" }
+      "Nodal Officer": { user: "nodal.officer", hash: "20f999c826316601a2e8f25f64a7b488d8282dd77fbbe6a3a39dfc841d767eca" },
+      "Finance Officer": { user: "finance.officer", hash: "cb4460b778304c3897ee8cbd6d6b575ac83989e23399ecdf124c6d3b7210ce29" }
     };
 
     const ACCOUNT_OVERRIDES_KEY = 'barpetaOfficerCredentialOverrides';
@@ -1549,12 +1552,12 @@
         toggleModal('login-modal');
 
         document.getElementById('auth-btn-label').innerText =
-          role === 'District Total' ? 'District Admin' : role === 'Nodal Officer' ? 'Nodal Officer' : `${role} Block`;
+          role === 'District Total' ? 'District Admin' : (role === 'Nodal Officer' || role === 'Finance Officer') ? role : `${role} Block`;
         document.getElementById('logout-btn').classList.remove('hidden');
 
         applyRoleAccess();
         toggleModal('admin-modal');
-        showToast(`Logged in as ${role === 'District Total' ? 'District Admin' : role === 'Nodal Officer' ? 'Nodal Officer' : role + ' Block Officer'}.`);
+        showToast(`Logged in as ${role === 'District Total' ? 'District Admin' : (role === 'Nodal Officer' || role === 'Finance Officer') ? role : role + ' Block Officer'}.`);
       } else {
         errEl.innerText = 'Invalid User ID or Password for selected jurisdiction.';
         errEl.classList.remove('hidden');
@@ -1578,13 +1581,16 @@
       const tabAccounts = document.getElementById('btn-tab-account-management');
       const roleBadge = document.getElementById('workspace-role-badge');
 
-      if (currentUser.role === 'District Total' || currentUser.role === 'Nodal Officer') {
+      const canEditFunds = ['District Total', 'Nodal Officer', 'Finance Officer'].includes(currentUser.role);
+      if (currentUser.role === 'District Total' || currentUser.role === 'Nodal Officer' || currentUser.role === 'Finance Officer') {
         blockSelect.disabled = false;
-        if (currentUser.role === 'Nodal Officer') blockSelect.value = 'District Total';
-        tabProject.classList.remove('hidden');
-        tabCatalog.classList.remove('hidden');
+        if (currentUser.role === 'Nodal Officer' || currentUser.role === 'Finance Officer') blockSelect.value = 'District Total';
+        tabProject.classList.toggle('hidden', !canEditFunds);
+        tabCatalog.classList.toggle('hidden', !['District Total', 'Nodal Officer'].includes(currentUser.role));
         tabAccounts.classList.toggle('hidden', currentUser.role !== 'District Total');
-        roleBadge.innerText = currentUser.role === 'Nodal Officer' ? 'Nodal Officer (District Wide)' : 'District Admin (All 9 Blocks)';
+        roleBadge.innerText = currentUser.role === 'District Total'
+          ? 'District Admin (All 9 Blocks)'
+          : `${currentUser.role} (District Wide)`;
       } else {
         blockSelect.value = currentUser.role;
         blockSelect.disabled = true;
@@ -2216,6 +2222,10 @@
 
     function handleProjectUpdate(e) {
       e.preventDefault();
+      if (!currentUser || !['District Total', 'Nodal Officer', 'Finance Officer'].includes(currentUser.role)) {
+        showToast('Only District Admin, Nodal Officer, or Finance Officer can edit fund/project records.');
+        return;
+      }
       const schemeId = document.getElementById('project-update-scheme').value;
       const status = document.getElementById('project-update-status').value;
       const utilized = parseFloat(document.getElementById('project-update-utilized').value);
@@ -2272,6 +2282,12 @@
         document.getElementById(`btn-tab-${t}`).className = "pb-2 border-b-2 border-transparent text-slate-500 hover:text-slate-800";
       });
       if (tab === 'account-management' && (!currentUser || currentUser.role !== 'District Total')) {
+        tab = 'data-entry';
+      }
+      if (tab === 'project-management' && (!currentUser || !['District Total', 'Nodal Officer', 'Finance Officer'].includes(currentUser.role))) {
+        tab = 'data-entry';
+      }
+      if (tab === 'kpi-management' && (!currentUser || !['District Total', 'Nodal Officer'].includes(currentUser.role))) {
         tab = 'data-entry';
       }
       document.getElementById(`tab-${tab}`).classList.remove('hidden');
