@@ -1,0 +1,2291 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barpeta District | ADP & ABP Transparency, Monitoring & Digitization Portal</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              indigo: '#0F172A',
+              navy: '#1E293B',
+              saffron: '#D97706',
+              saffronDark: '#B45309',
+              amberLight: '#FEF3C7'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'Public Sans', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background: #edf4f8;
+      color: #1e293b;
+    }
+    header {
+      border-top: 4px solid #d97706;
+    }
+    #main-content, main {
+      scroll-margin-top: 6rem;
+    }
+    #view-kpis > div:first-child,
+    #view-block-matrix > div:first-child,
+    #kpi-cards-grid > div,
+    #view-block-matrix > div:last-child {
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    #kpi-cards-grid > div {
+      border-color: #cbd5e1;
+    }
+    .period-control {
+      background: #ffffff;
+      border: 1px solid #94a3b8;
+      border-radius: 0.5rem;
+      min-height: 2.25rem;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen font-sans antialiased">
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-slate-950 text-slate-300 text-xs py-2 px-4 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+      <div class="flex items-center space-x-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span class="font-medium">Government of Assam • Office of District Commissioner, Barpeta</span>
+        <span class="hidden sm:inline text-slate-500">•</span>
+        <span class="hidden sm:inline text-slate-400">NITI Aayog ADP & ABP Live Governance Portal</span>
+      </div>
+      <div class="flex items-center space-x-4">
+        <div class="flex items-center space-x-1.5 bg-slate-900 px-2 py-0.5 rounded border border-slate-800">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+          <span class="text-[11px] text-amber-400 font-semibold" id="live-indicator-header">Auto-Save Active</span>
+        </div>
+        <div id="auth-header-area" class="flex items-center space-x-3">
+          <button onclick="openWorkspaceOrLogin()" class="text-amber-400 hover:text-amber-300 font-bold transition flex items-center space-x-1">
+            <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
+            <span id="auth-btn-label">Officer Login</span>
+          </button>
+          <button id="logout-btn" onclick="handleLogout()" class="hidden text-rose-400 hover:text-rose-300 font-bold transition text-[11px] flex items-center space-x-1">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+            <span>Logout</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Primary Sticky Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-20">
+      <div class="flex items-center space-x-3 cursor-pointer" onclick="switchNav('home')">
+        <div class="w-12 h-12 rounded-full bg-slate-950 flex items-center justify-center text-amber-500 font-extrabold border-2 border-amber-500 shadow-sm text-lg">
+          BD
+        </div>
+        <div>
+          <div class="flex items-center space-x-2">
+            <h1 class="text-xl font-black text-slate-950 tracking-tight leading-none">BARPETA</h1>
+            <span class="bg-amber-100 text-amber-900 text-[10px] font-bold px-1.5 py-0.5 rounded uppercase">ADP & ABP</span>
+          </div>
+          <p class="text-xs text-slate-500 font-medium tracking-wide mt-1 uppercase">District & Block Performance Engine</p>
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="hidden lg:flex items-center space-x-6 text-sm font-semibold text-slate-600">
+        <button onclick="switchNav('home')" class="nav-link hover:text-amber-600 transition" id="nav-home">Home</button>
+        <button onclick="switchNav('adp')" class="nav-link hover:text-amber-600 transition" id="nav-adp">ADP (District & Blocks)</button>
+        <button onclick="switchNav('abp')" class="nav-link hover:text-amber-600 transition" id="nav-abp">ABP (Mandia Block)</button>
+        <button onclick="switchNav('funds')" class="nav-link hover:text-amber-600 transition" id="nav-funds">Funds & Projects</button>
+        <button onclick="switchNav('block-matrix')" class="nav-link hover:text-amber-600 transition" id="nav-block-matrix">Block Comparisons (9)</button>
+        <button onclick="switchNav('rankings')" class="nav-link hover:text-amber-600 transition" id="nav-rankings">Rankings</button>
+        <button onclick="openWorkspaceOrLogin()" class="inline-flex items-center space-x-2 px-3.5 py-2 rounded-lg bg-slate-950 hover:bg-slate-800 text-amber-400 font-bold text-xs shadow-sm transition border border-amber-500/30">
+          <i data-lucide="edit" class="w-3.5 h-3.5 text-amber-400"></i>
+          <span>Update Data / Projects</span>
+        </button>
+      </nav>
+
+      <!-- Mobile Button -->
+      <div class="lg:hidden flex items-center">
+        <button onclick="toggleMobileNav()" class="text-slate-700 p-2 focus:outline-none">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile dropdown -->
+    <div id="mobile-nav" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-2 text-sm font-semibold">
+      <button onclick="switchNav('home'); toggleMobileNav();" class="block w-full text-left py-1 text-slate-700">Home</button>
+      <button onclick="switchNav('adp'); toggleMobileNav();" class="block w-full text-left py-1 text-slate-700">ADP (District & Blocks)</button>
+      <button onclick="switchNav('abp'); toggleMobileNav();" class="block w-full text-left py-1 text-slate-700">ABP (Mandia Block)</button>
+      <button onclick="switchNav('funds'); toggleMobileNav();" class="block w-full text-left py-1 text-slate-700">Funds & Projects</button>
+      <button onclick="switchNav('block-matrix'); toggleMobileNav();" class="block w-full text-left py-1 text-slate-700">Block Comparative Performance</button>
+      <button onclick="switchNav('rankings'); toggleMobileNav();" class="block w-full text-left py-1 text-slate-700">Rankings</button>
+      <button onclick="openWorkspaceOrLogin(); toggleMobileNav();" class="block w-full text-left py-1 text-amber-600 font-bold">Update Data / Projects</button>
+    </div>
+  </header>
+
+  <!-- Live Toast Alert Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 space-y-2"></div>
+
+  <!-- MAIN VIEWPORT CONTAINER -->
+  <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+
+    <!-- VIEW: HOME -->
+    <section id="view-home" class="space-y-10">
+      <div class="bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 rounded-2xl text-white p-6 sm:p-10 shadow-lg border border-slate-800 relative overflow-hidden">
+        <div class="relative z-10 max-w-3xl space-y-4">
+          <div class="inline-flex items-center space-x-2 bg-amber-500/20 border border-amber-500/40 text-amber-400 px-3 py-1 rounded-full text-xs font-bold">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-amber-400 animate-pulse"></i>
+            <span>District & Inter-Block Performance Engine</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-white leading-tight">
+            Barpeta District & Block Performance Portal
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            Monitor district-wide benchmarks and inspect field-level execution across all 9 revenue blocks of Barpeta. Explore comprehensive photo verification galleries, order memos, and implementing agency dossiers for every scheme.
+          </p>
+          <div class="pt-2 flex flex-wrap gap-3">
+            <button onclick="switchNav('funds')" class="px-4 py-2.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs uppercase tracking-wider transition shadow-sm flex items-center space-x-1.5">
+              <i data-lucide="folder-search" class="w-4 h-4"></i>
+              <span>Explore Schemes & Field Photos</span>
+            </button>
+            <button onclick="switchNav('adp')" class="px-4 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 font-bold text-xs uppercase tracking-wider transition border border-slate-700">
+              Block-Wise ADP KPIs
+            </button>
+            <button onclick="switchNav('block-matrix')" class="px-4 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 font-bold text-xs uppercase tracking-wider transition border border-slate-700">
+              Compare 9 Blocks
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Segment Quick-Selector Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white border-2 border-slate-200 hover:border-slate-900 rounded-2xl p-6 shadow-sm transition group cursor-pointer" onclick="switchNav('adp')">
+          <div class="flex justify-between items-start">
+            <div class="space-y-1">
+              <span class="bg-slate-900 text-amber-400 text-xs font-bold px-2.5 py-1 rounded-md uppercase tracking-wider">9-Block Coverage</span>
+              <h3 class="text-xl font-black text-slate-900 mt-2 group-hover:text-amber-600 transition">Aspirational District Programme (ADP)</h3>
+              <p class="text-xs text-slate-500 font-medium">District-wide metrics filterable across all 9 blocks</p>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center text-slate-800">
+              <i data-lucide="map" class="w-6 h-6"></i>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-2 mt-6 pt-4 border-t border-slate-100 text-center">
+            <div>
+              <span class="text-[10px] text-slate-400 font-bold uppercase">Composite Score</span>
+              <p class="text-lg font-black text-slate-900 mt-0.5">57.5 (Mar 2026)</p>
+            </div>
+            <div>
+              <span class="text-[10px] text-slate-400 font-bold uppercase">Delta Rank</span>
+              <p class="text-lg font-black text-amber-600 mt-0.5">91st (National)</p>
+            </div>
+            <div>
+              <span class="text-[10px] text-slate-400 font-bold uppercase">Covered Blocks</span>
+              <p class="text-lg font-black text-slate-900 mt-0.5">9 Blocks</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white border-2 border-slate-200 hover:border-slate-900 rounded-2xl p-6 shadow-sm transition group cursor-pointer" onclick="switchNav('abp')">
+          <div class="flex justify-between items-start">
+            <div class="space-y-1">
+              <span class="bg-amber-500 text-slate-950 text-xs font-bold px-2.5 py-1 rounded-md uppercase tracking-wider">Aspirational Block</span>
+              <h3 class="text-xl font-black text-slate-900 mt-2 group-hover:text-amber-600 transition">Aspirational Blocks Programme (ABP)</h3>
+              <p class="text-xs text-slate-500 font-medium">Deep-dive saturation targeting Mandia Development Block</p>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-amber-50 flex items-center justify-center text-amber-600">
+              <i data-lucide="layers" class="w-6 h-6"></i>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-2 mt-6 pt-4 border-t border-slate-100 text-center">
+            <div>
+              <span class="text-[10px] text-slate-400 font-bold uppercase">Target Block</span>
+              <p class="text-lg font-black text-slate-900 mt-0.5">Mandia</p>
+            </div>
+            <div>
+              <span class="text-[10px] text-slate-400 font-bold uppercase">State Delta Rank</span>
+              <p class="text-lg font-black text-emerald-600 mt-0.5">#2 in Assam</p>
+            </div>
+            <div>
+              <span class="text-[10px] text-slate-400 font-bold uppercase">Active Indicators</span>
+              <p class="text-lg font-black text-slate-900 mt-0.5">39 Total</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: KPI ENGINE (WITH BLOCK-WISE ADP FILTERING) -->
+    <section id="view-kpis" class="hidden space-y-6">
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center space-x-2">
+              <span id="kpi-segment-badge" class="px-2.5 py-0.5 rounded text-xs font-bold bg-slate-900 text-amber-400 uppercase">ADP Scope</span>
+              <h2 id="kpi-segment-title" class="text-2xl font-black text-slate-950">Indicators</h2>
+            </div>
+            <p id="kpi-segment-subtitle" class="text-xs text-slate-500 mt-1">Official monitoring metrics with verifiable numerator & denominator data</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="flex items-center space-x-1.5 bg-slate-100 p-1 rounded-lg">
+              <span class="text-[11px] font-bold text-slate-500 uppercase px-2">Block:</span>
+              <select id="kpi-block-filter" onchange="handleBlockFilterChange(this.value)" class="text-xs font-bold bg-white border border-slate-300 rounded px-2.5 py-1.5 text-slate-800 focus:outline-none">
+                <option value="District Total">District Total (All 9 Blocks)</option>
+                <option value="Mandia">Mandia</option>
+                <option value="Chenga">Chenga</option>
+                <option value="Baghbor">Baghbor</option>
+                <option value="Ruposi">Ruposi</option>
+                <option value="Barpeta">Barpeta</option>
+                <option value="Bhowanipur">Bhowanipur</option>
+                <option value="Gobardhana">Gobardhana</option>
+                <option value="Gomaphulbari">Gomaphulbari</option>
+                <option value="Kalgachia">Kalgachia</option>
+              </select>
+            </div>
+            <div class="flex items-center space-x-1.5 bg-slate-100 p-1 rounded-lg">
+              <span class="text-[11px] font-bold text-slate-500 uppercase px-2">Period:</span>
+              <select id="kpi-period-filter" onchange="renderKpis()" class="period-control text-xs font-bold px-2.5 py-1.5 text-slate-800 focus:outline-none">
+                <option value="all">All recorded months</option>
+                <optgroup label="Cumulative periods">
+                  <option value="cum1">1st cumulative (Apr-Jun)</option>
+                  <option value="cum2">2nd cumulative (Jul-Aug)</option>
+                  <option value="cum3">3rd cumulative (Sep-Nov)</option>
+                  <option value="cum4">4th cumulative (Dec-Mar)</option>
+                </optgroup>
+                <optgroup label="Monthly">
+                  <option value="2026-04">April 2026</option>
+                  <option value="2026-05">May 2026</option>
+                  <option value="2026-06">June 2026</option>
+                  <option value="2026-07">July 2026</option>
+                  <option value="2026-08">August 2026</option>
+                  <option value="2026-09">September 2026</option>
+                  <option value="2026-10">October 2026</option>
+                  <option value="2026-11">November 2026</option>
+                  <option value="2026-12">December 2026</option>
+                  <option value="2027-01">January 2027</option>
+                  <option value="2027-02">February 2027</option>
+                  <option value="2027-03">March 2027</option>
+                </optgroup>
+              </select>
+            </div>
+
+            <button onclick="toggleSummaryMode()" id="btn-summary-mode" class="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100 transition">
+              <i data-lucide="list-filter" class="w-3.5 h-3.5"></i>
+              <span id="summary-toggle-text">Summary Mode: OFF</span>
+            </button>
+
+            <button onclick="openAddKpiModal()" class="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition">
+              <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
+              <span>Add New Indicator</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="theme-tabs-container" class="flex overflow-x-auto space-x-2 border-t border-slate-100 pt-4 text-xs font-bold"></div>
+      </div>
+
+      <div id="kpi-cards-grid" class="space-y-4"></div>
+    </section>
+
+    <!-- VIEW: 9 BLOCKS COMPARISON MATRIX -->
+    <section id="view-block-matrix" class="hidden space-y-6">
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col md:flex-row justify-between md:items-center gap-4">
+        <div>
+          <h2 class="text-2xl font-black text-slate-950">District-Wide Block Performance Benchmarking</h2>
+          <p class="text-xs text-slate-500 mt-1">Comparative evaluation across all 9 blocks of Barpeta for key ADP indicators</p>
+        </div>
+        <div class="flex items-center space-x-2">
+          <span class="text-xs font-bold text-slate-500">Benchmark Period:</span>
+          <select id="matrix-month-filter" onchange="renderBlockMatrixTable()" class="text-xs period-control p-2 bg-white font-semibold text-slate-800">
+            <option value="2026-08">August 2026</option>
+            <option value="2026-07">July 2026</option>
+            <option value="2026-03">March 2026</option>
+            <optgroup label="Cumulative periods">
+              <option value="cum1">1st cumulative (Apr-Jun)</option>
+              <option value="cum2">2nd cumulative (Jul-Aug)</option>
+              <option value="cum3">3rd cumulative (Sep-Nov)</option>
+              <option value="cum4">4th cumulative (Dec-Mar)</option>
+            </optgroup>
+            <optgroup label="All months">
+              <option value="2026-04">April 2026</option>
+              <option value="2026-05">May 2026</option>
+              <option value="2026-06">June 2026</option>
+              <option value="2026-09">September 2026</option>
+              <option value="2026-10">October 2026</option>
+              <option value="2026-11">November 2026</option>
+              <option value="2026-12">December 2026</option>
+              <option value="2027-01">January 2027</option>
+              <option value="2027-02">February 2027</option>
+              <option value="2027-03">March 2027</option>
+            </optgroup>
+          </select>
+        </div>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-900 text-white font-bold uppercase">
+              <tr>
+                <th class="px-4 py-3">Block Name</th>
+                <th class="px-4 py-3">Status</th>
+                <th class="px-4 py-3">ANC 1st Tri Reg (%)</th>
+                <th class="px-4 py-3">Institutional Del (%)</th>
+                <th class="px-4 py-3">Girls' Toilet Functional (%)</th>
+                <th class="px-4 py-3">Animal Vac (FMD) (%)</th>
+                <th class="px-4 py-3 text-right">Quick Action</th>
+              </tr>
+            </thead>
+            <tbody id="block-matrix-table-body" class="divide-y divide-slate-100 font-medium text-slate-700"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: FUNDS & PROJECTS REPOSITORY -->
+    <section id="view-funds" class="hidden space-y-6">
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col md:flex-row justify-between md:items-center gap-4">
+        <div>
+          <h2 class="text-2xl font-black text-slate-950">NITI Aayog Special Grant Schemes & Infrastructure Dossiers</h2>
+          <p class="text-xs text-slate-500 mt-1">Multi-phase schemes, field evidence photos, sanction orders, and implementing agencies</p>
+        </div>
+        <div class="flex items-center space-x-3">
+          <button onclick="openWorkspaceOrLogin(); if(currentUser && currentUser.role==='District Total') switchAdminTab('project-management');" class="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs transition flex items-center space-x-1.5">
+            <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+            <span>Update Scheme Status</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="schemes-phases-container" class="space-y-6"></div>
+    </section>
+
+    <!-- VIEW: RANKINGS -->
+    <section id="view-rankings" class="hidden space-y-6">
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+        <h2 class="text-2xl font-black text-slate-950">Champions of Change Benchmarks (March 2026)</h2>
+        <p class="text-xs text-slate-500 mt-1">Official NITI Aayog portal delta rankings</p>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+        <div class="p-4 bg-slate-900 text-white font-bold text-sm flex justify-between">
+          <span>Barpeta District - Sector-Wise National & State Standing</span>
+          <span class="text-amber-400">Score: 57.5</span>
+        </div>
+        <table class="w-full text-left text-xs">
+          <thead class="bg-slate-50 text-slate-600 font-bold border-b uppercase">
+            <tr>
+              <th class="px-5 py-3">Sector</th>
+              <th class="px-5 py-3">Score (Dec 2025)</th>
+              <th class="px-5 py-3">Score (Mar 2026)</th>
+              <th class="px-5 py-3">Delta Rank (Mar 2026)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 font-medium text-slate-700">
+            <tr>
+              <td class="px-5 py-3 font-bold">Health & Nutrition</td>
+              <td class="px-5 py-3">84.4</td>
+              <td class="px-5 py-3 font-bold text-slate-900">82.4</td>
+              <td class="px-5 py-3 text-amber-600 font-bold">73rd</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3 font-bold">Education</td>
+              <td class="px-5 py-3">87.6</td>
+              <td class="px-5 py-3 font-bold text-slate-900">86.1</td>
+              <td class="px-5 py-3 text-amber-600 font-bold">70th</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3 font-bold">Agriculture & Water Resources</td>
+              <td class="px-5 py-3">24.8</td>
+              <td class="px-5 py-3 font-bold text-slate-900">24.3</td>
+              <td class="px-5 py-3 text-amber-600 font-bold">59th</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3 font-bold">Financial Inclusion & Skill Development</td>
+              <td class="px-5 py-3">32.3</td>
+              <td class="px-5 py-3 font-bold text-slate-900">32.8</td>
+              <td class="px-5 py-3 text-emerald-600 font-bold">31st (▲ Top Gainer)</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3 font-bold">Basic Infrastructure</td>
+              <td class="px-5 py-3">49.5</td>
+              <td class="px-5 py-3 font-bold text-slate-900">35.1</td>
+              <td class="px-5 py-3 text-rose-600 font-bold">111th</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL: PROJECT DOSSIER -->
+  <div id="scheme-dossier-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[92vh] overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-6">
+      <div class="flex justify-between items-start border-b border-slate-100 pb-4">
+        <div>
+          <div class="flex items-center space-x-2">
+            <span id="dossier-phase-badge" class="bg-slate-900 text-amber-400 text-[10px] font-black px-2 py-0.5 rounded uppercase">Phase</span>
+            <span id="dossier-sector-badge" class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Sector</span>
+            <span id="dossier-status-badge" class="bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Status</span>
+          </div>
+          <h3 id="dossier-title" class="text-xl font-black text-slate-950 mt-2">Project Dossier</h3>
+          <p id="dossier-agency" class="text-xs text-slate-500 mt-0.5 font-medium">Executing Line Department / Implementing Agency</p>
+        </div>
+        <button onclick="toggleModal('scheme-dossier-modal')" class="text-slate-400 hover:text-slate-600 p-1">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+          <span class="text-[10px] uppercase font-bold text-slate-400">Total Sanctioned</span>
+          <p id="dossier-sanctioned" class="text-lg font-black text-slate-900 mt-0.5">₹0.00 L</p>
+        </div>
+        <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+          <span class="text-[10px] uppercase font-bold text-slate-400">Total Utilized</span>
+          <p id="dossier-utilized" class="text-lg font-black text-emerald-700 mt-0.5">₹0.00 L</p>
+        </div>
+        <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+          <span class="text-[10px] uppercase font-bold text-slate-400">Physical Scope / Units</span>
+          <p id="dossier-units" class="text-lg font-black text-slate-900 mt-0.5">-</p>
+        </div>
+      </div>
+
+      <div class="flex border-b border-slate-200 text-xs font-bold space-x-6">
+        <button onclick="switchDossierTab('photos')" id="btn-dossier-photos" class="pb-2.5 border-b-2 border-slate-950 text-slate-950 flex items-center space-x-1.5">
+          <i data-lucide="camera" class="w-4 h-4"></i>
+          <span>Field Photos & Inspection Evidence</span>
+        </button>
+        <button onclick="switchDossierTab('agency')" id="btn-dossier-agency" class="pb-2.5 border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center space-x-1.5">
+          <i data-lucide="building-2" class="w-4 h-4"></i>
+          <span>Implementing Agency & Nodal Officer</span>
+        </button>
+        <button onclick="switchDossierTab('docs')" id="btn-dossier-docs" class="pb-2.5 border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center space-x-1.5">
+          <i data-lucide="file-check-2" class="w-4 h-4"></i>
+          <span>Sanction Letters & UC Documents</span>
+        </button>
+      </div>
+
+      <div id="dossier-tab-photos" class="space-y-4">
+        <div class="flex justify-between items-center text-xs">
+          <span class="font-bold text-slate-700 uppercase tracking-wider">Stage-Wise Verified Photographs</span>
+          <span class="text-slate-400 text-[11px]">Geotagged Camera Evidence from District Inspections</span>
+        </div>
+        <div id="dossier-photos-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+      </div>
+
+      <div id="dossier-tab-agency" class="hidden space-y-4 text-xs">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-3">
+          <h4 class="font-bold text-slate-900 text-sm">Implementing Agency Information</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <span class="text-slate-400 block uppercase text-[10px] font-bold">Line Department / Agency</span>
+              <p id="dossier-agency-full" class="font-bold text-slate-900 mt-0.5 text-sm">--</p>
+            </div>
+            <div>
+              <span class="text-slate-400 block uppercase text-[10px] font-bold">Division / Office</span>
+              <p id="dossier-agency-div" class="font-bold text-slate-900 mt-0.5">Barpeta Division, Assam</p>
+            </div>
+          </div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-3">
+          <h4 class="font-bold text-slate-900 text-sm">Designated Project Nodal Officer</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <span class="text-slate-400 block uppercase text-[10px] font-bold">Designation</span>
+              <p id="dossier-nodal-title" class="font-bold text-slate-900 mt-0.5">Executive Engineer / District Head</p>
+            </div>
+            <div>
+              <span class="text-slate-400 block uppercase text-[10px] font-bold">Official Communications Email</span>
+              <p id="dossier-nodal-email" class="font-bold text-slate-900 mt-0.5">nodal-officer.barpeta@assam.gov.in</p>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-200 flex justify-end">
+            <button onclick="alert('Sending official inquiry dispatch to Nodal Officer.');" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition">
+              Dispatch Official Communication
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="dossier-tab-docs" class="hidden space-y-3 text-xs">
+        <h4 class="font-bold text-slate-900 text-sm">Archived Sanctions, Orders & Utilization Certificates</h4>
+        <div id="dossier-docs-list" class="space-y-2"></div>
+      </div>
+
+      <div class="pt-4 border-t border-slate-100 flex justify-end">
+        <button onclick="toggleModal('scheme-dossier-modal')" class="px-5 py-2 rounded-lg bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 transition">
+          Close Project Dossier
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD NEW KPI -->
+  <div id="add-kpi-modal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full max-h-[92vh] overflow-y-auto p-6 sm:p-8 shadow-2xl">
+      <div class="flex justify-between items-start border-b border-slate-100 pb-3">
+        <div>
+          <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Indicator Registry</span>
+          <h3 class="text-lg font-black text-slate-950 mt-1">Configure New Indicator with Formula Base</h3>
+          <p class="text-xs text-slate-500">Add an indicator and configure its baseline numerator/denominator values.</p>
+        </div>
+        <button onclick="toggleModal('add-kpi-modal')" class="text-slate-400 hover:text-slate-600">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form onsubmit="handleCreateNewKpi(event)" class="space-y-4 mt-4 text-xs">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 uppercase mb-1">Target Segment</label>
+            <select id="new-kpi-segment" onchange="syncThemesDropdown(this.value)" class="w-full border border-slate-300 rounded-lg p-2.5 bg-white">
+              <option value="ADP">ADP (District Wide & All Blocks)</option>
+              <option value="ABP">ABP (Mandia Block Specific)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 uppercase mb-1">Target Theme</label>
+            <select id="new-kpi-theme" class="w-full border border-slate-300 rounded-lg p-2.5 bg-white"></select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 uppercase mb-1">Sl No (e.g. 1.5)</label>
+            <input type="text" id="new-kpi-sl" required placeholder="1.5" class="w-full border border-slate-300 rounded-lg p-2.5 bg-white">
+          </div>
+          <div class="col-span-2">
+            <label class="block font-bold text-slate-700 uppercase mb-1">Implementing Department</label>
+            <input type="text" id="new-kpi-dept" required placeholder="e.g. Health & Family Welfare" class="w-full border border-slate-300 rounded-lg p-2.5 bg-white">
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 uppercase mb-1">Indicator Name / Description</label>
+          <input type="text" id="new-kpi-name" required placeholder="e.g. Percentage of children screened for micronutrient deficiencies" class="w-full border border-slate-300 rounded-lg p-2.5 bg-white">
+        </div>
+
+        <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-3">
+          <span class="font-bold text-slate-800 uppercase block text-[11px]">Initial Cycle Data Setup (Numerator / Denominator)</span>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-600 uppercase mb-1">Initial Numerator (Achieved)</label>
+              <input type="number" id="new-kpi-num" oninput="calculateModalPercentage()" required placeholder="e.g. 1200" class="w-full border border-slate-300 rounded-lg p-2 bg-white">
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-600 uppercase mb-1">Initial Denominator (Total Target Base)</label>
+              <input type="number" id="new-kpi-den" oninput="calculateModalPercentage()" required placeholder="e.g. 1500" class="w-full border border-slate-300 rounded-lg p-2 bg-white">
+            </div>
+          </div>
+          <div class="flex justify-between items-center text-slate-700 font-bold pt-1">
+            <span>Computed Initial Value:</span>
+            <span id="new-kpi-calc-preview" class="text-emerald-700 font-black text-sm">0.00%</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 uppercase mb-1">Periodicity</label>
+            <select id="new-kpi-period" class="w-full border border-slate-300 rounded-lg p-2.5 bg-white">
+              <option>Monthly</option>
+              <option>Quarterly</option>
+              <option>Half-Yearly</option>
+              <option>Yearly</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 uppercase mb-1">Baseline Value (%)</label>
+            <input type="number" step="0.01" id="new-kpi-baseline" required placeholder="50.0" class="w-full border border-slate-300 rounded-lg p-2.5 bg-white">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 uppercase mb-1">Target Benchmark (%)</label>
+            <input type="number" step="0.01" id="new-kpi-target" required placeholder="100.0" class="w-full border border-slate-300 rounded-lg p-2.5 bg-white">
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 flex justify-end space-x-2">
+          <button type="button" onclick="toggleModal('add-kpi-modal')" class="px-4 py-2 rounded-lg text-slate-600 hover:bg-slate-100 font-semibold">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold uppercase tracking-wider">
+            Register Indicator
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: BLOCK & DISTRICT OFFICER LOGIN -->
+  <div id="login-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl space-y-5">
+      <div class="flex justify-between items-start border-b border-slate-100 pb-3">
+        <div>
+          <span class="bg-slate-900 text-amber-400 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Secure Portal Access</span>
+          <h3 class="text-xl font-black text-slate-950 mt-1">ADP / ABP Officer Login</h3>
+          <p class="text-xs text-slate-500">Select your jurisdiction to enter monthly KPI progress.</p>
+        </div>
+        <button onclick="toggleModal('login-modal')" class="text-slate-400 hover:text-slate-600">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form onsubmit="handleLoginSubmit(event)" class="space-y-4 text-xs">
+        <div>
+          <label class="block font-bold text-slate-700 uppercase mb-1">Jurisdiction / Role</label>
+          <select id="login-role" onchange="autofillDemoHint()" class="w-full border border-slate-300 rounded-lg p-2.5 bg-white font-semibold text-slate-800">
+            <option value="District Total">District Admin (All 9 Blocks)</option>
+            <option value="Mandia">Mandia Block Officer</option>
+            <option value="Chenga">Chenga Block Officer</option>
+            <option value="Baghbor">Baghbor Block Officer</option>
+            <option value="Ruposi">Ruposi Block Officer</option>
+            <option value="Barpeta">Barpeta Block Officer</option>
+            <option value="Bhowanipur">Bhowanipur Block Officer</option>
+            <option value="Gobardhana">Gobardhana Block Officer</option>
+            <option value="Gomaphulbari">Gomaphulbari Block Officer</option>
+            <option value="Kalgachia">Kalgachia Block Officer</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 uppercase mb-1">Officer User ID</label>
+          <input type="text" id="login-username" required placeholder="e.g. mandia_bdo" class="w-full border border-slate-300 rounded-lg p-2.5 bg-white font-medium text-slate-900">
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 uppercase mb-1">Password</label>
+          <input type="password" id="login-password" required placeholder="Enter password" class="w-full border border-slate-300 rounded-lg p-2.5 bg-white font-medium text-slate-900">
+        </div>
+
+        <p id="login-error" class="hidden text-rose-600 font-bold text-[11px] bg-rose-50 border border-rose-200 p-2 rounded-lg"></p>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-[11px] text-slate-500">
+          <strong>Demo Credentials:</strong> <span id="demo-cred-hint">admin_barpeta / admin123</span>
+        </div>
+
+        <button type="submit" class="w-full py-2.5 rounded-lg bg-slate-950 hover:bg-slate-800 text-amber-400 font-bold uppercase tracking-wider transition">
+          Sign In to Workspace
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADMIN & OFFICER WORKSPACE -->
+  <div id="admin-modal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[92vh] overflow-y-auto p-6 sm:p-8 shadow-2xl">
+      <div class="flex justify-between items-start border-b border-slate-100 pb-4">
+        <div>
+          <div class="flex items-center space-x-2">
+            <span class="bg-slate-900 text-amber-400 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Authenticated Workspace</span>
+            <span id="workspace-role-badge" class="text-xs text-slate-400 font-medium">District Planning Cell / Block Officer</span>
+          </div>
+          <h3 class="text-xl font-black text-slate-950 mt-1">Live Update & Management Engine</h3>
+          <p class="text-xs text-slate-500">Submit monthly figures by block, update project physical execution, or remove metrics.</p>
+        </div>
+        <button onclick="toggleModal('admin-modal')" class="text-slate-400 hover:text-slate-600">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="flex border-b border-slate-200 mt-4 space-x-4 text-xs font-bold">
+        <button onclick="switchAdminTab('data-entry')" id="btn-tab-data-entry" class="pb-2 border-b-2 border-slate-950 text-slate-950">1. Monthly Data Entry</button>
+        <button onclick="switchAdminTab('project-management')" id="btn-tab-project-management" class="pb-2 border-b-2 border-transparent text-slate-500 hover:text-slate-800">2. Project & Scheme Status</button>
+        <button onclick="switchAdminTab('kpi-management')" id="btn-tab-kpi-management" class="pb-2 border-b-2 border-transparent text-slate-500 hover:text-slate-800">3. Indicator Catalog</button>
+      </div>
+
+      <!-- TAB 1: Monthly Entry Form -->
+      <div id="tab-data-entry" class="space-y-4 mt-4">
+        <form onsubmit="handleLiveKpiSave(event)" class="space-y-4 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <div>
+              <label class="block font-bold text-slate-700 uppercase mb-1">Programme</label>
+              <select id="kpi-input-segment" onchange="syncAdminEntryThemes()" class="w-full border border-slate-300 rounded-lg p-2.5 bg-white font-semibold text-slate-800">
+                <option value="ADP">ADP</option>
+                <option value="ABP">ABP</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 uppercase mb-1">Theme</label>
+              <select id="kpi-input-theme" onchange="syncAdminIndicatorDropdown()" class="w-full border border-slate-300 rounded-lg p-2.5 bg-white font-semibold text-slate-800"></select>
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 uppercase mb-1">Target Block Jurisdiction</label>
+              <select id="kpi-input-block" class="w-full border border-slate-300 rounded-lg p-2.5 bg-white font-semibold text-slate-800 disabled:bg-slate-100 disabled:text-slate-500">
+                <option value="District Total">District Total (Consolidated)</option>
+                <option value="Mandia">Mandia</option>
+                <option value="Chenga">Chenga</option>
+                <option value="Baghbor">Baghbor</option>
+                <option value="Ruposi">Ruposi</option>
+                <option value="Barpeta">Barpeta</option>
+                <option value="Bhowanipur">Bhowanipur</option>
+                <option value="Gobardhana">Gobardhana</option>
+                <option value="Gomaphulbari">Gomaphulbari</option>
+                <option value="Kalgachia">Kalgachia</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 uppercase mb-1">Target Indicator</label>
+              <select id="kpi-input-indicator" class="w-full border border-slate-300 rounded-lg p-2.5 bg-white text-slate-800 font-semibold"></select>
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 uppercase mb-1">Reporting Month</label>
+              <input type="month" id="kpi-input-month" value="2026-08" class="w-full border border-slate-300 rounded-lg p-2.5 bg-white font-semibold">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <div>
+              <label class="block font-bold text-slate-700 uppercase mb-1">Numerator (Achieved Cases / Count)</label>
+              <input type="number" id="kpi-input-num" required oninput="computeLivePercentage()" placeholder="e.g. 4685" class="w-full border border-slate-300 rounded-lg p-2.5 bg-white text-slate-900 font-bold">
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 uppercase mb-1">Denominator (Eligible / Target Base)</label>
+              <input type="number" id="kpi-input-den" required oninput="computeLivePercentage()" placeholder="e.g. 5300" class="w-full border border-slate-300 rounded-lg p-2.5 bg-white text-slate-900 font-bold">
+            </div>
+          </div>
+
+          <div class="flex justify-between items-center bg-slate-900 text-white p-3 rounded-xl">
+            <span class="font-semibold text-slate-300">Live Computed Value (%):</span>
+            <span id="kpi-computed-output" class="text-lg font-black text-amber-400">0.00%</span>
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-700 uppercase mb-1">
+              Latest Action / To-Do Note <span class="text-slate-400 font-normal">(Replaces previous note directly)</span>
+            </label>
+            <textarea id="kpi-input-note" rows="2" placeholder="Describe actions taken or challenges..." class="w-full border border-slate-300 rounded-lg p-2.5 bg-white"></textarea>
+          </div>
+
+          <div class="flex justify-between items-center pt-2">
+            <button type="button" onclick="resetDemoData()" class="text-rose-600 hover:text-rose-700 font-semibold text-[11px]">
+              Reset Saved Data to Default
+            </button>
+            <button type="submit" class="px-5 py-2.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold uppercase tracking-wider transition">
+              Publish Monthly Figures
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- TAB 2: Project & Scheme Status Management -->
+      <div id="tab-project-management" class="hidden space-y-4 mt-4 text-xs">
+        <div class="p-3 bg-amber-50 border border-amber-200 rounded-xl text-amber-900">
+          <strong>Direct Project Update:</strong> Update physical completion status, released expenditure, and field notes for any sanctioned NITI Aayog scheme.
+        </div>
+        <form onsubmit="handleProjectUpdate(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-bold text-slate-700 uppercase mb-1">Select Sanctioned Scheme</label>
+              <select id="project-update-scheme" onchange="syncProjectEditFields(this.value)" class="w-full border border-slate-300 rounded-lg p-2.5 bg-white font-semibold"></select>
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 uppercase mb-1">Physical Execution Status</label>
+              <select id="project-update-status" class="w-full border border-slate-300 rounded-lg p-2.5 bg-white font-semibold">
+                <option value="Completed">Completed</option>
+                <option value="Ongoing">Ongoing</option>
+                <option value="Not Started">Not Started</option>
+                <option value="On Hold">On Hold</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-bold text-slate-700 uppercase mb-1">Sanctioned Amount (₹ Lakh)</label>
+              <input type="number" step="0.01" id="project-update-sanctioned" disabled class="w-full border border-slate-200 rounded-lg p-2.5 bg-slate-100 text-slate-500 font-bold">
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 uppercase mb-1">Amount Utilized to Date (₹ Lakh)</label>
+              <input type="number" step="0.01" id="project-update-utilized" required class="w-full border border-slate-300 rounded-lg p-2.5 bg-white font-bold text-emerald-700">
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-700 uppercase mb-1">Field Progress Remarks</label>
+            <input type="text" id="project-update-remarks" placeholder="e.g. Roofing completed; final painting underway..." class="w-full border border-slate-300 rounded-lg p-2.5 bg-white">
+          </div>
+
+          <div class="flex justify-end pt-2">
+            <button type="submit" class="px-5 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold uppercase tracking-wider transition">
+              Update Scheme Dossier
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- TAB 3: Indicator Catalog & Removal -->
+      <div id="tab-kpi-management" class="hidden space-y-4 mt-4">
+        <div class="flex justify-between items-center">
+          <div>
+            <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wider">Registered Indicators Catalog</h4>
+            <p class="text-[11px] text-slate-500">Remove retired indicators or inspect registered parameters.</p>
+          </div>
+          <button onclick="openAddKpiModal()" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition flex items-center space-x-1">
+            <i data-lucide="plus" class="w-3 h-3"></i>
+            <span>Add Indicator</span>
+          </button>
+        </div>
+
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200 uppercase">
+              <tr>
+                <th class="px-4 py-2.5">Scope</th>
+                <th class="px-4 py-2.5">Sl</th>
+                <th class="px-4 py-2.5">Indicator Title</th>
+                <th class="px-4 py-2.5">Theme</th>
+                <th class="px-4 py-2.5">Data Points</th>
+                <th class="px-4 py-2.5 text-right">Admin Action</th>
+              </tr>
+            </thead>
+            <tbody id="admin-kpi-table-body" class="divide-y divide-slate-100 font-medium text-slate-700"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-slate-400 text-xs py-8 border-t border-slate-800 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+      <div>
+        <p class="font-bold text-slate-200">District Administration, Barpeta, Government of Assam</p>
+        <p class="text-slate-500">NITI Aayog ADP & ABP Public Governance Transparency Platform.</p>
+      </div>
+      <button onclick="openWorkspaceOrLogin()" class="text-amber-400 font-bold hover:underline">Officer Login / Workspace</button>
+    </div>
+  </footer>
+
+  <!-- APPLICATION ENGINE & GOOGLE SHEETS SYNC -->
+  <script>
+    lucide.createIcons();
+
+    let currentNav = 'home';
+    let currentSegment = 'ADP';
+    let currentThemeIndex = -1;
+    let selectedBlockFilter = 'District Total';
+    let isSummaryMode = false;
+    let currentUser = null;
+
+    const themesData = {
+      ADP: [
+        "Health & Nutrition",
+        "Education",
+        "Agriculture & Water Resources",
+        "Financial Inclusion and Skill Development",
+        "Basic Infrastructure"
+      ],
+      ABP: [
+        "Health & Nutrition",
+        "Education",
+        "Agriculture & Allied Services",
+        "Basic Infrastructure",
+        "Social Development"
+      ]
+    };
+
+    const allBlocks = ["Mandia", "Chenga", "Baghbor", "Ruposi", "Barpeta", "Bhowanipur", "Gobardhana", "Gomaphulbari", "Kalgachia"];
+
+    const officerCredentials = {
+      "District Total": { user: "admin_barpeta", pass: "admin123" },
+      "Mandia": { user: "mandia_bdo", pass: "mandia123" },
+      "Chenga": { user: "chenga_bdo", pass: "chenga123" },
+      "Baghbor": { user: "baghbor_bdo", pass: "baghbor123" },
+      "Ruposi": { user: "ruposi_bdo", pass: "ruposi123" },
+      "Barpeta": { user: "barpeta_bdo", pass: "barpeta123" },
+      "Bhowanipur": { user: "bhowanipur_bdo", pass: "bhowanipur123" },
+      "Gobardhana": { user: "gobardhana_bdo", pass: "gobardhana123" },
+      "Gomaphulbari": { user: "gomaphulbari_bdo", pass: "gomaphulbari123" },
+      "Kalgachia": { user: "kalgachia_bdo", pass: "kalgachia123" }
+    };
+
+    let fundPhasesMaster = [
+      {
+        phase: "PH-I (Dec'19-Jan'20)",
+        sanctioned_amount: 500.00,
+        utilized: 484.22,
+        balance: 15.708,
+        schemes: [
+          {
+            id: "s1",
+            name: "Construction of Girls Toilet at Govt/ Provincialized Schools",
+            sector: "Education",
+            agency: "Samagra Shiksha Abhiyan (SSA) / Education Dept",
+            nodal_officer: "District Mission Co-ordinator, SSA Barpeta",
+            units: "2 Units",
+            sanctioned: 52.90,
+            utilized: 52.90,
+            status: "Completed",
+            remarks: "100% physically completed",
+            photos: [
+              { stage: "Before", title: "Dilapidated Sanitation Block", date: "Jan 2020", caption: "Initial inspection of school premises prior to civil work commencement.", tag: "Survey" },
+              { stage: "During", title: "Septic & Foundation Work", date: "May 2020", caption: "Ramp alignment and brick superstructure casting under NITI Aayog guidelines.", tag: "Civil" },
+              { stage: "After", title: "Functional Girls Toilet Block", date: "Dec 2020", caption: "Fully operationalized sanitation block with functional running water and tiled access.", tag: "Handover" }
+            ],
+            docs: [
+              { title: "Administrative Sanction Order No. PD/BAR/EDN/PH1/02", date: "18-12-2020", type: "PDF", size: "1.4 MB" },
+              { title: "Consolidated Utilization Certificate (Form GFR 12-C)", date: "28-12-2020", type: "PDF", size: "890 KB" }
+            ]
+          },
+          {
+            id: "s2",
+            name: "Accommodation facilities for Community Health Officer / MLHP",
+            sector: "Health",
+            agency: "National Health Mission (NHM) / Health Dept",
+            nodal_officer: "Executive Engineer, Medical Cell Barpeta",
+            units: "16 Units",
+            sanctioned: 200.00,
+            utilized: 200.00,
+            status: "Completed",
+            remarks: "Handed over to Health Dept",
+            photos: [
+              { stage: "After", title: "Sub-Centre CHO Quarters", date: "Nov 2020", caption: "Residences constructed to ensure 24x7 nurse presence in riverine areas.", tag: "Completed" }
+            ],
+            docs: [
+              { title: "Technical Sanction Order NHM/BAR/ENG/2020/41", date: "18-12-2020", type: "PDF", size: "2.1 MB" }
+            ]
+          },
+          {
+            id: "s3",
+            name: "Construction of 20 new Model AWCs with attached toilet blocks, drinking water & Solar Power",
+            sector: "Social Welfare",
+            agency: "Directorate of Social Welfare & P&RD Cell",
+            nodal_officer: "District Social Welfare Officer (DSWO), Barpeta",
+            units: "20 Units",
+            sanctioned: 110.00,
+            utilized: 110.00,
+            status: "Completed",
+            remarks: "Operationalized across multiple blocks",
+            photos: [
+              { stage: "Before", title: "AWC: 21 no Khapanbari", date: "Dec 2019", caption: "Demolished kuccha center without basic sanitary facilities.", tag: "Site Assessment" },
+              { stage: "During", title: "AWC: 90 no. Natun Tamuli Supa", date: "Jun 2020", caption: "Brick masonry and roofing structure under construction.", tag: "Execution" },
+              { stage: "After", title: "Model AWC Natun Tamuli Supa", date: "Jan 2021", caption: "Finished child-friendly model Anganwadi center with drinking water point and solar roof.", tag: "Operational" }
+            ],
+            docs: [
+              { title: "Sanction Letter No. DSW/BAR/AWC-20/2020", date: "18-12-2020", type: "PDF", size: "1.7 MB" },
+              { title: "Solar Power Handover Verification Memo", date: "15-01-2021", type: "PDF", size: "940 KB" }
+            ]
+          },
+          {
+            id: "s4",
+            name: "Minimizing post harvest loss with cold storage structure",
+            sector: "Agriculture",
+            agency: "Department of Agriculture / District Agriculture Office",
+            nodal_officer: "District Agricultural Officer (DAO), Barpeta",
+            units: "1 Unit",
+            sanctioned: 120.00,
+            utilized: 120.00,
+            status: "Completed",
+            remarks: "Cold storage facility functional",
+            photos: [
+              { stage: "After", title: "Centralized Cold Storage Unit", date: "Dec 2020", caption: "Constructed cold room structure reducing vegetable spoilage for farmers.", tag: "Completed" }
+            ],
+            docs: [
+              { title: "Completion Certificate DAO/BAR/COLD/2021", date: "05-02-2021", type: "PDF", size: "1.2 MB" }
+            ]
+          },
+          {
+            id: "s5",
+            name: "Financial Inclusion (Financial Literacy camp)",
+            sector: "Financial Inclusion",
+            agency: "Lead Bank Office / DFS Barpeta",
+            nodal_officer: "Lead District Manager (LDM), Barpeta",
+            units: "258 Camps",
+            sanctioned: 17.03,
+            utilized: 1.32,
+            status: "Ongoing",
+            remarks: "Camps underway across remote gram panchayats",
+            photos: [
+              { stage: "During", title: "Gram Panchayat Financial Camp", date: "Ongoing", caption: "Financial inclusion briefing on PMJDY, PMJJBY, and APY pension schemes.", tag: "Awareness" }
+            ],
+            docs: [
+              { title: "Lead Bank Camp Schedule & Sanction Guideline", date: "22-12-2020", type: "PDF", size: "640 KB" }
+            ]
+          }
+        ]
+      },
+      {
+        phase: "PH-II (Aug'20)",
+        sanctioned_amount: 500.00,
+        utilized: 456.16,
+        balance: 43.84,
+        schemes: [
+          {
+            id: "s6",
+            name: "Construction of New School Building",
+            sector: "Education",
+            agency: "Public Works Department (PWD - Buildings) / SSA",
+            nodal_officer: "Executive Engineer, PWD Buildings, Barpeta",
+            units: "5 Schools",
+            sanctioned: 90.54,
+            utilized: 90.54,
+            status: "Completed",
+            remarks: "Classes commenced",
+            photos: [
+              { stage: "After", title: "Completed Model Primary School", date: "Mar 2021", caption: "Modern multi-classroom brick structure with wide verandas and clean electrification.", tag: "Handover" }
+            ],
+            docs: [
+              { title: "PWD Final Measurement Book & Completion Cert", date: "24-03-2021", type: "PDF", size: "3.2 MB" }
+            ]
+          },
+          {
+            id: "s7",
+            name: "Construction of Additional Classroom (ACR)",
+            sector: "Education",
+            agency: "Samagra Shiksha Abhiyan (SSA)",
+            nodal_officer: "District Engineer, SSA Barpeta",
+            units: "34 Units",
+            sanctioned: 203.38,
+            utilized: 188.98,
+            status: "Ongoing",
+            remarks: "28 Completed, 6 Ongoing",
+            photos: [
+              { stage: "Before", title: "270 No. Khapanbari LP School", date: "Nov 2023", caption: "Overcrowded single classroom setting requiring urgent additional capacity.", tag: "Pre-work" },
+              { stage: "After", title: "ACR at 270 Khapanbari LPS", date: "05-11-2024", caption: "GPS Tagged: Lat 26.251812°, Long 91.054004°, Chaka Bausi Pathar.", tag: "GPS Verified" }
+            ],
+            docs: [
+              { title: "Work Order No. SSA/BAR/ACR-34/2021/11", date: "09-03-2021", type: "PDF", size: "1.9 MB" }
+            ]
+          },
+          {
+            id: "s8",
+            name: "Construction of Girls Toilet",
+            sector: "Education",
+            agency: "Public Health Engineering / SSA Barpeta",
+            nodal_officer: "Executive Engineer, PHE Barpeta Division",
+            units: "56 Units",
+            sanctioned: 206.08,
+            utilized: 176.64,
+            status: "Ongoing",
+            remarks: "45 Completed, 11 Ongoing",
+            photos: [
+              { stage: "After", title: "Completed Twin Girls Toilet", date: "24-11-2024", caption: "Barrier-free ramp, running water connection, overhead tank, and tiled sanitary blocks.", tag: "GPS Verified" }
+            ],
+            docs: [
+              { title: "Physical Inspection Memo: 45 Saturation Units", date: "12-12-2024", type: "PDF", size: "1.5 MB" }
+            ]
+          }
+        ]
+      },
+      {
+        phase: "PH-III (Jan-Feb'21)",
+        sanctioned_amount: 300.00,
+        utilized: 300.00,
+        balance: 0.00,
+        schemes: [
+          {
+            id: "s9",
+            name: "Construction of 42 Model AWCs with drinking water & Solar Power",
+            sector: "Health & Nutrition",
+            agency: "Social Welfare / P&RD Barpeta",
+            nodal_officer: "District Social Welfare Officer, Barpeta",
+            units: "42 Units",
+            sanctioned: 300.00,
+            utilized: 300.00,
+            status: "Completed",
+            remarks: "All 42 electrified with solar power",
+            photos: [
+              { stage: "After", title: "Bilortari hati AWC, Barpeta", date: "2022", caption: "Finished child welfare hub with dedicated kitchen, water tank, and solar panels.", tag: "Solar Saturation" },
+              { stage: "After", title: "778 No. Errartar AWC, Pakabetbari", date: "2022", caption: "Model courtyard center with learning aids and white picket fencing.", tag: "Completed" }
+            ],
+            docs: [
+              { title: "Empowered Committee Approval Memo No. 22", date: "22-10-2021", type: "PDF", size: "2.4 MB" },
+              { title: "Utilization Certificate 100% Saturation", date: "18-05-2022", type: "PDF", size: "1.1 MB" }
+            ]
+          }
+        ]
+      },
+      {
+        phase: "PH-IV (Feb'21-March'21)",
+        sanctioned_amount: 700.00,
+        utilized: 459.20,
+        balance: 240.80,
+        schemes: [
+          {
+            id: "s10",
+            name: "Up gradation of rural library 3 Nos",
+            sector: "Education",
+            agency: "Education Department",
+            nodal_officer: "Inspector of Schools, Barpeta",
+            units: "3 Libraries",
+            sanctioned: 60.00,
+            utilized: 60.00,
+            status: "Completed",
+            remarks: "Books, reading tables, and furniture fully installed",
+            photos: [
+              { stage: "After", title: "Rural Library Reading Hall", date: "2023", caption: "Upgraded reading spaces for students in rural panchayat hubs.", tag: "Operational" }
+            ],
+            docs: [
+              { title: "EC 26th Meeting Sanction Record", date: "15-06-2021", type: "PDF", size: "1.8 MB" }
+            ]
+          },
+          {
+            id: "s11",
+            name: "Construction of science laboratory in 7 Nos Schools",
+            sector: "Education",
+            agency: "SSA Barpeta",
+            nodal_officer: "District Mission Co-ordinator, SSA",
+            units: "7 Schools",
+            sanctioned: 101.81,
+            utilized: 94.08,
+            status: "Completed",
+            remarks: "Laptop distribution & laboratory civil works complete",
+            photos: [
+              { stage: "After", title: "Senior School Science Lab", date: "2023", caption: "Equipped with microscopes, lab chemicals, test apparatus, and laptop benches.", tag: "Operational" }
+            ],
+            docs: [
+              { title: "GeM Tender Procurement Confirmation", date: "08-11-2022", type: "PDF", size: "1.6 MB" }
+            ]
+          },
+          {
+            id: "s12",
+            name: "Renovation of NRC Howly CHC, Extension of 10 beds",
+            sector: "Health & Nutrition",
+            agency: "National Health Mission (NHM)",
+            nodal_officer: "Joint Director of Health Services (JDHS), Barpeta",
+            units: "1 CHC Center",
+            sanctioned: 38.00,
+            utilized: 38.00,
+            status: "Completed",
+            remarks: "10-bed pediatric malnutrition rehabilitation unit active",
+            photos: [
+              { stage: "After", title: "NRC Howly CHC Exterior", date: "2023", caption: "Renovated Nutrition Rehabilitation Centre entry and pediatric outpatient lobby.", tag: "Health" },
+              { stage: "After", title: "10-Bed Inpatient Ward", date: "2023", caption: "Child-friendly ward with clinical bedding, warmers, and child counseling charts.", tag: "Clinical" },
+              { stage: "After", title: "Play Room & Recovery Veranda", date: "2023", caption: "Rehabilitation play area designed for SAM and MAM recovered children.", tag: "Completed" }
+            ],
+            docs: [
+              { title: "Health Dept Inpatient Handover Order", date: "12-04-2023", type: "PDF", size: "2.3 MB" }
+            ]
+          },
+          {
+            id: "s13",
+            name: "Learning outcomes improvement through smart class, library and BaLA",
+            sector: "Education",
+            agency: "Education Dept / SSA Barpeta",
+            nodal_officer: "Inspector of Schools, Barpeta",
+            units: "91 Schools",
+            sanctioned: 181.62,
+            utilized: 181.62,
+            status: "Completed",
+            remarks: "BaLA painting & smart class equipment operational",
+            photos: [
+              { stage: "After", title: "742 No. Kamarpara LP School", date: "2023", caption: "Rupshi Ghilajari Block. External BaLA boundary art and literacy murals.", tag: "BaLA" },
+              { stage: "After", title: "Interactive Smart Classroom", date: "2023", caption: "Assamese vernacular learning murals, mathematical grids, and smart instruction display.", tag: "Classroom" }
+            ],
+            docs: [
+              { title: "BaLA Installation Saturation Verification", date: "30-08-2023", type: "PDF", size: "1.9 MB" }
+            ]
+          }
+        ]
+      },
+      {
+        phase: "PH-V (May'2022)",
+        sanctioned_amount: 387.88,
+        utilized: 258.77,
+        balance: 121.92,
+        schemes: [
+          {
+            id: "s14",
+            name: "Permanent Structure for production of Vermicompost",
+            sector: "Agriculture",
+            agency: "Department of Agriculture, Assam",
+            nodal_officer: "Sub-Divisional Agricultural Officer, Barpeta",
+            units: "109 Units",
+            sanctioned: 60.00,
+            utilized: 60.00,
+            status: "Completed",
+            remarks: "100% completed across farmer groups",
+            photos: [
+              { stage: "After", title: "Vermicompost Unit: Phanita Kowar Das", date: "16-03-2024", caption: "GPS Tagged: Lat 26.434171°, Long 90.867314°.", tag: "GPS Verified" },
+              { stage: "After", title: "Vermicompost Unit: Kumar Ali", date: "14-03-2024", caption: "GPS Tagged: Lat 26.225118°, Long 90.858323°.", tag: "GPS Verified" }
+            ],
+            docs: [
+              { title: "Agriculture Sanction No. AGRI/BAR/VERMI/2022/19", date: "12-05-2022", type: "PDF", size: "1.5 MB" }
+            ]
+          },
+          {
+            id: "s15",
+            name: "Const. Of Girls toilet (Education)",
+            sector: "Education",
+            agency: "SSA Barpeta",
+            nodal_officer: "District Engineer, SSA",
+            units: "133 Units",
+            sanctioned: 66.50,
+            utilized: 28.50,
+            status: "Ongoing",
+            remarks: "57 Completed, balance in execution",
+            photos: [
+              { stage: "After", title: "370 Pahumara LPS Girls Toilet", date: "27-05-2024", caption: "GPS Tagged: Lat 26.26923077°, Long 91.00681707°, Mouri Gaon.", tag: "GPS Verified" }
+            ],
+            docs: [
+              { title: "Physical Milestone Stage Report - Phase 5", date: "10-06-2024", type: "PDF", size: "1.7 MB" }
+            ]
+          },
+          {
+            id: "s16",
+            name: "Extension of Labour Room complex regarding LaQshya at Barpeta Road FRU",
+            sector: "Health",
+            agency: "National Health Mission (NHM)",
+            nodal_officer: "Superintendent, Barpeta Road FRU",
+            units: "1 Complex",
+            sanctioned: 16.24,
+            utilized: 16.24,
+            status: "Completed",
+            remarks: "100% completed as per National LaQshya guidelines",
+            photos: [
+              { stage: "After", title: "LaQshya Certified Labour Room", date: "06-01-2025", caption: "High-grade sterile delivery table, radiant warmer, privacy curtains, and suction units.", tag: "LaQshya" },
+              { stage: "After", title: "Obstetrics Operating Complex", date: "06-01-2025", caption: "Modern delivery and neonatal resuscitation beds meeting IPHS standards.", tag: "Clinical" }
+            ],
+            docs: [
+              { title: "LaQshya Quality Certification Inspection Memo", date: "15-01-2025", type: "PDF", size: "2.8 MB" }
+            ]
+          }
+        ]
+      }
+    ];
+
+    let kpiStore = [
+      {
+        id: 'adp_anc_1st_tri',
+        segment: 'ADP',
+        theme: 'Health & Nutrition',
+        department: 'Health & Family Welfare',
+        sl_no: '1.2',
+        name: 'Percentage of ANC registered within the first trimester against Total ANC Registration',
+        periodicity: 'Monthly',
+        baseline_year: 2018,
+        baseline_val: 87.99,
+        target_val: 100.0,
+        unit: '%',
+        latest_todo: 'Special VHSND camps deployed across char villages.',
+        history: [
+          { block: 'District Total', month: '2026-03', label: 'March, 2026', num: 2633, den: 2734, pct: 96.31 },
+          { block: 'District Total', month: '2026-07', label: 'July, 2026', num: 2860, den: 2928, pct: 97.68 },
+          { block: 'District Total', month: '2026-08', label: 'August, 2026', num: 2599, den: 2670, pct: 97.34 },
+          { block: 'Mandia', month: '2026-08', label: 'August, 2026', num: 731, den: 757, pct: 96.57 },
+          { block: 'Chenga', month: '2026-08', label: 'August, 2026', num: 245, den: 251, pct: 97.61 },
+          { block: 'Baghbor', month: '2026-08', label: 'August, 2026', num: 390, den: 405, pct: 96.30 },
+          { block: 'Ruposi', month: '2026-08', label: 'August, 2026', num: 310, den: 318, pct: 97.48 },
+          { block: 'Barpeta', month: '2026-08', label: 'August, 2026', num: 412, den: 420, pct: 98.10 },
+          { block: 'Bhowanipur', month: '2026-08', label: 'August, 2026', num: 180, den: 186, pct: 96.77 },
+          { block: 'Gobardhana', month: '2026-08', label: 'August, 2026', num: 120, den: 124, pct: 96.77 },
+          { block: 'Gomaphulbari', month: '2026-08', label: 'August, 2026', num: 105, den: 109, pct: 96.33 },
+          { block: 'Kalgachia', month: '2026-08', label: 'August, 2026', num: 106, den: 110, pct: 96.36 }
+        ]
+      },
+      {
+        id: 'adp_inst_del',
+        segment: 'ADP',
+        theme: 'Health & Nutrition',
+        department: 'Health & Family Welfare',
+        sl_no: '4.2',
+        name: 'Percentage of institutional deliveries to total estimated deliveries',
+        periodicity: 'Monthly',
+        baseline_year: 2018,
+        baseline_val: 68.55,
+        target_val: 100.0,
+        unit: '%',
+        latest_todo: 'Strengthen 108 boat ambulance connections.',
+        history: [
+          { block: 'District Total', month: '2026-03', label: 'March, 2026', num: 2344, den: 2365, pct: 99.11 },
+          { block: 'District Total', month: '2026-07', label: 'July, 2026', num: 2532, den: 2544, pct: 99.53 },
+          { block: 'District Total', month: '2026-08', label: 'August, 2026', num: 2919, den: 2926, pct: 99.76 },
+          { block: 'Mandia', month: '2026-08', label: 'August, 2026', num: 389, den: 394, pct: 98.73 },
+          { block: 'Chenga', month: '2026-08', label: 'August, 2026', num: 280, den: 280, pct: 100.0 },
+          { block: 'Baghbor', month: '2026-08', label: 'August, 2026', num: 420, den: 422, pct: 99.52 },
+          { block: 'Ruposi', month: '2026-08', label: 'August, 2026', num: 360, den: 360, pct: 100.0 },
+          { block: 'Barpeta', month: '2026-08', label: 'August, 2026', num: 550, den: 550, pct: 100.0 },
+          { block: 'Bhowanipur', month: '2026-08', label: 'August, 2026', num: 250, den: 250, pct: 100.0 },
+          { block: 'Gobardhana', month: '2026-08', label: 'August, 2026', num: 210, den: 210, pct: 100.0 },
+          { block: 'Gomaphulbari', month: '2026-08', label: 'August, 2026', num: 230, den: 230, pct: 100.0 },
+          { block: 'Kalgachia', month: '2026-08', label: 'August, 2026', num: 230, den: 230, pct: 100.0 }
+        ]
+      },
+      {
+        id: 'adp_edu_girls_toilet',
+        segment: 'ADP',
+        theme: 'Education',
+        department: 'Education Department',
+        sl_no: '2',
+        name: 'Toilet access: percentage schools with functional girls’ toilets',
+        periodicity: 'Monthly',
+        baseline_year: 2018,
+        baseline_val: 100.0,
+        target_val: 100.0,
+        unit: '%',
+        latest_todo: '',
+        history: [
+          { block: 'District Total', month: '2026-03', label: 'March, 2026', num: 1411, den: 1411, pct: 100.0 },
+          { block: 'District Total', month: '2026-07', label: 'July, 2026', num: 1394, den: 1410, pct: 98.87 },
+          { block: 'District Total', month: '2026-08', label: 'August, 2026', num: 1399, den: 1410, pct: 99.22 },
+          { block: 'Mandia', month: '2026-08', label: 'August, 2026', num: 180, den: 180, pct: 100.0 },
+          { block: 'Chenga', month: '2026-08', label: 'August, 2026', num: 135, den: 136, pct: 99.26 },
+          { block: 'Baghbor', month: '2026-08', label: 'August, 2026', num: 160, den: 162, pct: 98.76 },
+          { block: 'Ruposi', month: '2026-08', label: 'August, 2026', num: 148, den: 148, pct: 100.0 },
+          { block: 'Barpeta', month: '2026-08', label: 'August, 2026', num: 210, den: 210, pct: 100.0 },
+          { block: 'Bhowanipur', month: '2026-08', label: 'August, 2026', num: 140, den: 141, pct: 99.29 },
+          { block: 'Gobardhana', month: '2026-08', label: 'August, 2026', num: 142, den: 143, pct: 99.30 },
+          { block: 'Gomaphulbari', month: '2026-08', label: 'August, 2026', num: 142, den: 145, pct: 97.93 },
+          { block: 'Kalgachia', month: '2026-08', label: 'August, 2026', num: 142, den: 145, pct: 97.93 }
+        ]
+      }
+    ];
+
+    // GOOGLE SHEETS LIVE BACKEND URL
+    const SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbzZgiWuVOyFQqFHQENG9jxQLfKdSzWhsADnzEypc5ACSAPaYLbCs6m09JDj_ddiUwrB/exec';
+
+    // LOCALSTORAGE PERSISTENCE
+    const STORAGE_KEYS = {
+      KPI_STORE: 'barpeta_adp_abp_kpis_v1',
+      FUND_PHASES: 'barpeta_adp_abp_funds_v1',
+      AUTH_USER: 'barpeta_adp_abp_user_v1'
+    };
+
+    function saveAllToStorage() {
+      localStorage.setItem(STORAGE_KEYS.KPI_STORE, JSON.stringify(kpiStore));
+      localStorage.setItem(STORAGE_KEYS.FUND_PHASES, JSON.stringify(fundPhasesMaster));
+    }
+
+    function loadAllFromStorage() {
+      const savedKpis = localStorage.getItem(STORAGE_KEYS.KPI_STORE);
+      const savedFunds = localStorage.getItem(STORAGE_KEYS.FUND_PHASES);
+      const savedUser = localStorage.getItem(STORAGE_KEYS.AUTH_USER);
+
+      if (savedKpis) {
+        kpiStore = JSON.parse(savedKpis);
+      }
+      if (savedFunds) {
+        fundPhasesMaster = JSON.parse(savedFunds);
+      }
+      if (savedUser) {
+        currentUser = JSON.parse(savedUser);
+        document.getElementById('auth-btn-label').innerText =
+          currentUser.role === 'District Total' ? 'District Admin' : `${currentUser.role} Block`;
+        document.getElementById('logout-btn').classList.remove('hidden');
+      }
+    }
+
+    async function syncFromGoogleSheet() {
+      const badge = document.getElementById('live-indicator-header');
+      if (badge) badge.innerText = 'Syncing Sheet...';
+
+      try {
+        const res = await fetch(SHEET_API_URL);
+        const json = await res.json();
+        if (json.status !== 'ok') return;
+
+        json.kpis.forEach(row => {
+          const kpi = kpiStore.find(k => k.id === row.kpi_id);
+          if (!kpi) return;
+
+          const entry = {
+            block: row.block,
+            month: String(row.month),
+            label: row.label,
+            num: Number(row.num),
+            den: Number(row.den),
+            pct: Number(row.pct)
+          };
+
+          const idx = kpi.history.findIndex(h => h.block === entry.block && h.month === entry.month);
+          if (idx >= 0) kpi.history[idx] = entry;
+          else kpi.history.push(entry);
+
+          kpi.history.sort((a, b) => a.month.localeCompare(b.month));
+          if (row.note) kpi.latest_todo = row.note;
+        });
+
+        json.schemes.forEach(row => {
+          for (const phase of fundPhasesMaster) {
+            const s = phase.schemes.find(item => item.id === row.scheme_id);
+            if (s) {
+              s.status = row.status;
+              s.utilized = Number(row.utilized);
+              if (row.remarks) s.remarks = row.remarks;
+              break;
+            }
+          }
+        });
+
+        saveAllToStorage();
+        renderKpis();
+        renderBlockMatrixTable();
+        renderFundPhases();
+        if (badge) badge.innerText = 'Live Sheet Synced';
+      } catch (err) {
+        console.error('Sheet sync failed:', err);
+        if (badge) badge.innerText = 'Offline (Cached)';
+      }
+    }
+
+    async function pushToGoogleSheet(payload) {
+      try {
+        await fetch(SHEET_API_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      } catch (err) {
+        console.error('Push to Sheet failed:', err);
+      }
+    }
+
+    function resetDemoData() {
+      if (confirm('Kya aap saara saved data reset karke default values wapas laana chahte hain?')) {
+        localStorage.removeItem(STORAGE_KEYS.KPI_STORE);
+        localStorage.removeItem(STORAGE_KEYS.FUND_PHASES);
+        localStorage.removeItem(STORAGE_KEYS.AUTH_USER);
+        location.reload();
+      }
+    }
+
+    // AUTHENTICATION & ACCESS CONTROL
+    function autofillDemoHint() {
+      const role = document.getElementById('login-role').value;
+      const cred = officerCredentials[role];
+      document.getElementById('demo-cred-hint').innerText = `${cred.user} / ${cred.pass}`;
+    }
+
+    function openWorkspaceOrLogin() {
+      if (!currentUser) {
+        autofillDemoHint();
+        document.getElementById('login-error').classList.add('hidden');
+        toggleModal('login-modal');
+        return;
+      }
+      applyRoleAccess();
+      toggleModal('admin-modal');
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const role = document.getElementById('login-role').value;
+      const user = document.getElementById('login-username').value.trim();
+      const pass = document.getElementById('login-password').value.trim();
+      const errEl = document.getElementById('login-error');
+
+      const expected = officerCredentials[role];
+      if (expected && user === expected.user && pass === expected.pass) {
+        currentUser = { role, username: user };
+        localStorage.setItem(STORAGE_KEYS.AUTH_USER, JSON.stringify(currentUser));
+        errEl.classList.add('hidden');
+        toggleModal('login-modal');
+
+        document.getElementById('auth-btn-label').innerText =
+          role === 'District Total' ? 'District Admin' : `${role} Block`;
+        document.getElementById('logout-btn').classList.remove('hidden');
+
+        applyRoleAccess();
+        toggleModal('admin-modal');
+        showToast(`Logged in as ${role === 'District Total' ? 'District Admin' : role + ' Block Officer'}.`);
+      } else {
+        errEl.innerText = 'Invalid User ID or Password for selected jurisdiction.';
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    function handleLogout() {
+      currentUser = null;
+      localStorage.removeItem(STORAGE_KEYS.AUTH_USER);
+      document.getElementById('auth-btn-label').innerText = 'Officer Login';
+      document.getElementById('logout-btn').classList.add('hidden');
+      document.getElementById('admin-modal').classList.add('hidden');
+      showToast('Logged out successfully.');
+    }
+
+    function applyRoleAccess() {
+      if (!currentUser) return;
+      const blockSelect = document.getElementById('kpi-input-block');
+      const tabProject = document.getElementById('btn-tab-project-management');
+      const tabCatalog = document.getElementById('btn-tab-kpi-management');
+      const roleBadge = document.getElementById('workspace-role-badge');
+
+      if (currentUser.role === 'District Total') {
+        blockSelect.disabled = false;
+        tabProject.classList.remove('hidden');
+        tabCatalog.classList.remove('hidden');
+        roleBadge.innerText = 'District Admin (All 9 Blocks)';
+      } else {
+        blockSelect.value = currentUser.role;
+        blockSelect.disabled = true;
+        tabProject.classList.add('hidden');
+        tabCatalog.classList.add('hidden');
+        roleBadge.innerText = `${currentUser.role} Block Officer`;
+        switchAdminTab('data-entry');
+      }
+    }
+
+    // NAVIGATION
+    function switchNav(nav) {
+      currentNav = nav;
+      document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('text-amber-600', 'font-black'));
+      const activeBtn = document.getElementById(`nav-${nav}`);
+      if (activeBtn) activeBtn.classList.add('text-amber-600', 'font-black');
+
+      ['home', 'kpis', 'block-matrix', 'rankings', 'funds'].forEach(view => {
+        const el = document.getElementById(`view-${view}`);
+        if (el) el.classList.add('hidden');
+      });
+
+      if (nav === 'home') {
+        document.getElementById('view-home').classList.remove('hidden');
+      } else if (nav === 'adp') {
+        currentSegment = 'ADP';
+        currentThemeIndex = -1;
+        setupKpiView();
+        document.getElementById('view-kpis').classList.remove('hidden');
+      } else if (nav === 'abp') {
+        currentSegment = 'ABP';
+        currentThemeIndex = -1;
+        setupKpiView();
+        document.getElementById('view-kpis').classList.remove('hidden');
+      } else if (nav === 'block-matrix') {
+        renderBlockMatrixTable();
+        document.getElementById('view-block-matrix').classList.remove('hidden');
+      } else if (nav === 'funds') {
+        renderFundPhases();
+        document.getElementById('view-funds').classList.remove('hidden');
+      } else if (nav === 'rankings') {
+        document.getElementById('view-rankings').classList.remove('hidden');
+      }
+      lucide.createIcons();
+      window.scrollTo(0, 0);
+    }
+
+    function toggleModal(id) {
+      document.getElementById(id).classList.toggle('hidden');
+      lucide.createIcons();
+    }
+
+    function toggleMobileNav() {
+      document.getElementById('mobile-nav').classList.toggle('hidden');
+    }
+
+    function handleBlockFilterChange(val) {
+      selectedBlockFilter = val;
+      renderKpis();
+    }
+
+    function setupKpiView() {
+      const badge = document.getElementById('kpi-segment-badge');
+      const title = document.getElementById('kpi-segment-title');
+      const subtitle = document.getElementById('kpi-segment-subtitle');
+      const blockFilter = document.getElementById('kpi-block-filter');
+      const tabsContainer = document.getElementById('theme-tabs-container');
+
+      if (currentSegment === 'ADP') {
+        badge.innerText = "District & Block ADP Scope";
+        badge.className = "px-2.5 py-0.5 rounded text-xs font-bold bg-slate-900 text-amber-400 uppercase";
+        title.innerText = "Barpeta District Indicators";
+        subtitle.innerText = "Filterable across all 9 blocks of Barpeta.";
+        blockFilter.parentElement.classList.remove('hidden');
+      } else {
+        badge.innerText = "ABP Saturation Scope";
+        badge.className = "px-2.5 py-0.5 rounded text-xs font-bold bg-amber-500 text-slate-950 uppercase";
+        title.innerText = "Mandia Block Saturation Indicators";
+        subtitle.innerText = "Intensive micro-planning metrics for Mandia Aspirational Block.";
+        blockFilter.parentElement.classList.add('hidden');
+        selectedBlockFilter = 'Mandia';
+      }
+
+      tabsContainer.innerHTML = '';
+      const allBtn = document.createElement('button');
+      allBtn.innerText = 'All Themes';
+      allBtn.className = `px-3.5 py-2 rounded-lg whitespace-nowrap transition ${currentThemeIndex === -1 ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'}`;
+      allBtn.onclick = () => {
+        currentThemeIndex = -1;
+        setupKpiView();
+      };
+      tabsContainer.appendChild(allBtn);
+
+      const themes = themesData[currentSegment];
+      themes.forEach((th, idx) => {
+        const btn = document.createElement('button');
+        btn.innerText = th;
+        btn.className = `px-3.5 py-2 rounded-lg whitespace-nowrap transition ${idx === currentThemeIndex ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'}`;
+        btn.onclick = () => {
+          currentThemeIndex = idx;
+          setupKpiView();
+        };
+        tabsContainer.appendChild(btn);
+      });
+
+      renderKpis();
+    }
+
+    function periodMonths(period) {
+      const ranges = {
+        cum1: ['2026-04', '2026-05', '2026-06'],
+        cum2: ['2026-07', '2026-08'],
+        cum3: ['2026-09', '2026-10', '2026-11'],
+        cum4: ['2026-12', '2027-01', '2027-02', '2027-03']
+      };
+      return ranges[period] || null;
+    }
+
+    function periodLabel(period) {
+      const labels = {
+        cum1: '1st cumulative (Apr-Jun)',
+        cum2: '2nd cumulative (Jul-Aug)',
+        cum3: '3rd cumulative (Sep-Nov)',
+        cum4: '4th cumulative (Dec-Mar)'
+      };
+      return labels[period] || null;
+    }
+
+    function aggregateHistory(entries, label) {
+      if (!entries.length) return null;
+      const num = entries.reduce((sum, entry) => sum + Number(entry.num || 0), 0);
+      const den = entries.reduce((sum, entry) => sum + Number(entry.den || 0), 0);
+      return {
+        month: entries[entries.length - 1].month,
+        label,
+        num,
+        den,
+        pct: den ? Number(((num / den) * 100).toFixed(2)) : 0
+      };
+    }
+
+    function getPeriodHistory(kpiHistory, period) {
+      const months = periodMonths(period);
+      const blockHistory = kpiHistory
+        .filter(entry => period === 'all' || (months ? months.includes(entry.month) : entry.month === period))
+        .sort((a, b) => a.month.localeCompare(b.month));
+
+      if (period === 'all') return blockHistory;
+      if (months) {
+        const cumulative = aggregateHistory(blockHistory, periodLabel(period));
+        return cumulative ? [cumulative] : [];
+      }
+      return blockHistory.filter(entry => entry.month === period);
+    }
+
+    function renderKpis() {
+      const container = document.getElementById('kpi-cards-grid');
+      container.innerHTML = '';
+      const selectedPeriod = document.getElementById('kpi-period-filter')?.value || 'all';
+
+      const currentTheme = themesData[currentSegment][currentThemeIndex];
+      const filteredKpis = kpiStore.filter(k =>
+        k.segment === currentSegment &&
+        (currentThemeIndex === -1 || k.theme === currentTheme)
+      );
+
+      if (filteredKpis.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white border border-slate-200 rounded-2xl p-10 text-center space-y-2">
+            <i data-lucide="info" class="w-8 h-8 text-slate-400 mx-auto"></i>
+            <h4 class="text-sm font-bold text-slate-800">No Indicators in this Theme</h4>
+            <p class="text-xs text-slate-400 max-w-sm mx-auto">Use the button below or open Officer Workspace to add indicators.</p>
+            <button onclick="openAddKpiModal()" class="mt-2 px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold">Add Indicator</button>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      filteredKpis.forEach(kpi => {
+        const blockHistory = getPeriodHistory(kpi.history.filter(h => h.block === selectedBlockFilter), selectedPeriod);
+        const latest = blockHistory[blockHistory.length - 1] || { month: 'N/A', label: 'No Data for this Block', num: 0, den: 0, pct: 0 };
+        const prev = blockHistory[blockHistory.length - 2] || latest;
+        const diff = (latest.pct - prev.pct).toFixed(2);
+        const diffText = diff >= 0 ? `▲ +${diff}%` : `▼ ${diff}%`;
+        const diffColor = diff >= 0 ? 'text-emerald-600' : 'text-rose-600';
+
+        if (isSummaryMode) {
+          const row = document.createElement('div');
+          row.className = "bg-white border border-slate-200 rounded-xl p-4 shadow-xs flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3";
+          row.innerHTML = `
+            <div class="space-y-1">
+              <span class="text-[10px] font-bold text-slate-400">Sl ${kpi.sl_no} • ${kpi.department} • Block: ${selectedBlockFilter}</span>
+              <h4 class="text-sm font-bold text-slate-900">${kpi.name}</h4>
+            </div>
+            <div class="flex items-center space-x-6 text-xs">
+              <div>
+                <span class="text-[10px] text-slate-400 uppercase font-semibold block">Baseline</span>
+                <span class="font-bold text-slate-700">${kpi.baseline_val}%</span>
+              </div>
+              <div>
+                <span class="text-[10px] text-slate-400 uppercase font-semibold block">Latest (${latest.label})</span>
+                <span class="font-black text-slate-950">${latest.pct}%</span>
+              </div>
+              <div>
+                <span class="text-[10px] text-slate-400 uppercase font-semibold block">Target</span>
+                <span class="font-bold text-slate-700">${kpi.target_val}%</span>
+              </div>
+              <button onclick="removeKpi('${kpi.id}')" class="text-rose-600 hover:text-rose-800 p-1" title="Remove Indicator">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          `;
+          container.appendChild(row);
+        } else {
+          const card = document.createElement('div');
+          card.className = "bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-4";
+          card.innerHTML = `
+            <div class="flex justify-between items-start">
+              <div>
+                <span class="text-[10px] font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded">Sl ${kpi.sl_no} • ${kpi.periodicity} • Jurisdiction: ${selectedBlockFilter}</span>
+                <h4 class="text-base font-bold text-slate-900 mt-1">${kpi.name}</h4>
+                <p class="text-xs text-slate-500">${kpi.department}</p>
+              </div>
+              <div class="flex items-center space-x-2">
+                <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200">
+                  Target: ${kpi.target_val}%
+                </span>
+                <button onclick="removeKpi('${kpi.id}')" class="p-1 text-slate-400 hover:text-rose-600 transition" title="Delete Indicator">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-100 rounded-xl p-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div>
+                <span class="text-slate-400 font-semibold block uppercase text-[10px]">Numerator (${latest.label})</span>
+                <span class="text-sm font-bold text-slate-900">${latest.num.toLocaleString()}</span>
+              </div>
+              <div>
+                <span class="text-slate-400 font-semibold block uppercase text-[10px]">Denominator (Base)</span>
+                <span class="text-sm font-bold text-slate-900">${latest.den.toLocaleString()}</span>
+              </div>
+              <div>
+                <span class="text-slate-400 font-semibold block uppercase text-[10px]">Calculated Value</span>
+                <div class="flex items-center space-x-1.5">
+                  <span class="text-base font-black text-slate-950">${latest.pct}%</span>
+                  <span class="text-xs font-bold ${diffColor}">(${diffText})</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <span class="text-[11px] font-bold text-slate-700 uppercase tracking-wider block mb-2">Month-wise Recorded Trajectory (${selectedBlockFilter})</span>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
+                ${blockHistory.length > 0 ? blockHistory.map(h => `
+                  <div class="p-2 rounded bg-slate-50 border border-slate-100 relative group">
+                    <span class="text-[10px] text-slate-400 block font-semibold">${h.label}</span>
+                    <span class="font-bold text-slate-800 text-sm">${h.pct}%</span>
+                    <span class="text-[9px] text-slate-400 block mt-0.5">(${h.num.toLocaleString()}/${h.den.toLocaleString()})</span>
+                  </div>
+                `).join('') : '<p class="text-xs text-slate-400 col-span-4 py-2">No monthly entries for this block yet. Use the workspace to update.</p>'}
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 flex items-start space-x-2 text-xs text-slate-600 bg-amber-50/50 p-3 rounded-xl border border-amber-100">
+              <i data-lucide="clipboard-check" class="w-4 h-4 text-amber-600 mt-0.5 flex-shrink-0"></i>
+              <div>
+                <span class="font-bold text-amber-900">Latest Action / To-Do Note:</span>
+                <p class="mt-0.5">${kpi.latest_todo || 'No pending action note recorded.'}</p>
+              </div>
+            </div>
+          `;
+          container.appendChild(card);
+        }
+      });
+      lucide.createIcons();
+    }
+
+    function renderBlockMatrixTable() {
+      const period = document.getElementById('matrix-month-filter').value;
+      const tbody = document.getElementById('block-matrix-table-body');
+      tbody.innerHTML = '';
+
+      allBlocks.forEach(bName => {
+        const ancKpi = kpiStore.find(k => k.id === 'adp_anc_1st_tri');
+        const instKpi = kpiStore.find(k => k.id === 'adp_inst_del');
+        const toiletKpi = kpiStore.find(k => k.id === 'adp_edu_girls_toilet');
+
+        const ancHistory = getPeriodHistory(ancKpi?.history.filter(h => h.block === bName) || [], period);
+        const instHistory = getPeriodHistory(instKpi?.history.filter(h => h.block === bName) || [], period);
+        const toiletHistory = getPeriodHistory(toiletKpi?.history.filter(h => h.block === bName) || [], period);
+        const ancVal = ancHistory[ancHistory.length - 1]?.pct ?? 'N/A';
+        const instVal = instHistory[instHistory.length - 1]?.pct ?? 'N/A';
+        const toiletVal = toiletHistory[toiletHistory.length - 1]?.pct ?? 'N/A';
+
+        const tr = document.createElement('tr');
+        tr.className = "hover:bg-slate-50";
+        tr.innerHTML = `
+          <td class="px-4 py-3 font-bold text-slate-900">${bName}</td>
+          <td class="px-4 py-3">${bName === 'Mandia' ? '<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-bold text-[10px]">ABP Aspirational</span>' : '<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-bold text-[10px]">ADP Block</span>'}</td>
+          <td class="px-4 py-3 font-bold ${ancVal !== 'N/A' && ancVal >= 90 ? 'text-emerald-700' : 'text-slate-700'}">${ancVal !== 'N/A' ? ancVal + '%' : 'Pending'}</td>
+          <td class="px-4 py-3 font-bold ${instVal !== 'N/A' && instVal >= 95 ? 'text-emerald-700' : 'text-slate-700'}">${instVal !== 'N/A' ? instVal + '%' : 'Pending'}</td>
+          <td class="px-4 py-3 font-bold ${toiletVal !== 'N/A' && toiletVal >= 98 ? 'text-emerald-700' : 'text-slate-700'}">${toiletVal !== 'N/A' ? toiletVal + '%' : 'Pending'}</td>
+          <td class="px-4 py-3 font-bold text-emerald-700">100.0%</td>
+          <td class="px-4 py-3 text-right">
+            <button onclick="selectedBlockFilter='${bName}'; document.getElementById('kpi-block-filter').value='${bName}'; switchNav('adp');" class="text-amber-600 hover:text-amber-700 font-bold">
+              View Indicators →
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderFundPhases() {
+      const container = document.getElementById('schemes-phases-container');
+      container.innerHTML = '';
+
+      fundPhasesMaster.forEach(phase => {
+        const div = document.createElement('div');
+        div.className = "bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm";
+        div.innerHTML = `
+          <div class="p-5 bg-slate-900 text-white flex flex-col sm:flex-row justify-between sm:items-center gap-2">
+            <div>
+              <span class="bg-amber-500 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded uppercase">${phase.phase}</span>
+              <h3 class="text-base font-bold mt-1">Allocation: ₹${phase.sanctioned_amount.toFixed(2)} Lakh</h3>
+            </div>
+            <div class="text-xs text-slate-300">
+              Utilized: <strong class="text-emerald-400">₹${phase.utilized.toFixed(2)} L</strong> | Balance: <strong>₹${phase.balance.toFixed(2)} L</strong>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 text-slate-600 font-bold border-b uppercase">
+                <tr>
+                  <th class="px-4 py-2.5">Scheme Title</th>
+                  <th class="px-4 py-2.5">Sector</th>
+                  <th class="px-4 py-2.5">Units</th>
+                  <th class="px-4 py-2.5">Sanctioned</th>
+                  <th class="px-4 py-2.5">Utilized</th>
+                  <th class="px-4 py-2.5">Status</th>
+                  <th class="px-4 py-2.5 text-right">Project Dossier</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 font-medium text-slate-700">
+                ${phase.schemes.map(s => `
+                  <tr class="hover:bg-slate-50/80 transition">
+                    <td class="px-4 py-3 font-bold text-slate-900 max-w-xs">${s.name}</td>
+                    <td class="px-4 py-3">${s.sector}</td>
+                    <td class="px-4 py-3">${s.units}</td>
+                    <td class="px-4 py-3">₹${s.sanctioned.toFixed(2)} L</td>
+                    <td class="px-4 py-3 font-semibold text-emerald-700">₹${s.utilized.toFixed(2)} L</td>
+                    <td class="px-4 py-3">
+                      <span class="px-2 py-0.5 rounded ${s.status === 'Completed' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'} text-[10px] font-bold">${s.status}</span>
+                    </td>
+                    <td class="px-4 py-3 text-right">
+                      <button onclick="openSchemeDossier('${s.id}')" class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-[11px] transition shadow-xs">
+                        <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                        <span>Explore Project Dossier →</span>
+                      </button>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+      lucide.createIcons();
+    }
+
+    function openSchemeDossier(schemeId) {
+      let foundScheme = null;
+      let parentPhase = null;
+
+      for (const p of fundPhasesMaster) {
+        const item = p.schemes.find(s => s.id === schemeId);
+        if (item) {
+          foundScheme = item;
+          parentPhase = p.phase;
+          break;
+        }
+      }
+      if (!foundScheme) return;
+
+      document.getElementById('dossier-phase-badge').innerText = parentPhase;
+      document.getElementById('dossier-sector-badge').innerText = foundScheme.sector;
+      document.getElementById('dossier-status-badge').innerText = foundScheme.status;
+      document.getElementById('dossier-title').innerText = foundScheme.name;
+      document.getElementById('dossier-agency').innerText = `Implementing Agency: ${foundScheme.agency || 'District Administration Barpeta'}`;
+      document.getElementById('dossier-sanctioned').innerText = `₹${foundScheme.sanctioned.toFixed(2)} Lakh`;
+      document.getElementById('dossier-utilized').innerText = `₹${foundScheme.utilized.toFixed(2)} Lakh`;
+      document.getElementById('dossier-units').innerText = foundScheme.units;
+      document.getElementById('dossier-agency-full').innerText = foundScheme.agency || 'Line Department, Barpeta';
+      document.getElementById('dossier-nodal-title').innerText = foundScheme.nodal_officer || 'Superintending Engineer / District Head';
+
+      const photosGrid = document.getElementById('dossier-photos-grid');
+      photosGrid.innerHTML = '';
+      if (foundScheme.photos && foundScheme.photos.length > 0) {
+        foundScheme.photos.forEach(p => {
+          const pcard = document.createElement('div');
+          pcard.className = "bg-slate-100 rounded-xl overflow-hidden border border-slate-200 flex flex-col justify-between";
+          pcard.innerHTML = `
+            <div class="h-36 bg-slate-200 flex items-center justify-center relative overflow-hidden group">
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent z-10"></div>
+              <i data-lucide="image" class="w-8 h-8 text-slate-400"></i>
+              <span class="absolute top-2 left-2 bg-slate-950/80 text-white text-[10px] font-bold px-2 py-0.5 rounded z-20">${p.stage} Stage</span>
+              <span class="absolute bottom-2 left-2 text-white text-[10px] font-bold z-20 truncate max-w-[90%]">${p.tag}</span>
+            </div>
+            <div class="p-3 bg-white text-xs space-y-1">
+              <div class="flex justify-between items-center text-[10px] text-slate-400">
+                <span class="font-bold text-slate-700 truncate">${p.title}</span>
+                <span>${p.date}</span>
+              </div>
+              <p class="text-[11px] text-slate-500 line-clamp-2 leading-relaxed">${p.caption}</p>
+            </div>
+          `;
+          photosGrid.appendChild(pcard);
+        });
+      } else {
+        photosGrid.innerHTML = `
+          <div class="col-span-3 p-8 text-center bg-slate-50 border border-dashed border-slate-200 rounded-xl">
+            <i data-lucide="camera-off" class="w-8 h-8 text-slate-400 mx-auto mb-1"></i>
+            <p class="text-xs font-bold text-slate-600">Field photos upload pending for this scheme.</p>
+          </div>
+        `;
+      }
+
+      const docsList = document.getElementById('dossier-docs-list');
+      docsList.innerHTML = '';
+      if (foundScheme.docs && foundScheme.docs.length > 0) {
+        foundScheme.docs.forEach(d => {
+          const docItem = document.createElement('div');
+          docItem.className = "flex justify-between items-center p-3 bg-slate-50 border border-slate-200 rounded-xl hover:bg-slate-100 transition";
+          docItem.innerHTML = `
+            <div class="flex items-center space-x-3">
+              <div class="p-2 rounded-lg bg-red-100 text-red-700">
+                <i data-lucide="file-text" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <p class="font-bold text-slate-900">${d.title}</p>
+                <p class="text-[10px] text-slate-400">Sanctioned Date: ${d.date} • ${d.size}</p>
+              </div>
+            </div>
+            <button onclick="alert('Downloading authenticated copy of: ${d.title}');" class="text-amber-600 hover:text-amber-700 font-bold flex items-center space-x-1 text-xs">
+              <span>Download</span>
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            </button>
+          `;
+          docsList.appendChild(docItem);
+        });
+      } else {
+        docsList.innerHTML = `<p class="text-xs text-slate-400 p-4 bg-slate-50 rounded-xl border text-center">Sanction order memo archives linking in progress.</p>`;
+      }
+
+      switchDossierTab('photos');
+      toggleModal('scheme-dossier-modal');
+      lucide.createIcons();
+    }
+
+    function switchDossierTab(tab) {
+      ['photos', 'agency', 'docs'].forEach(t => {
+        document.getElementById(`dossier-tab-${t}`).classList.add('hidden');
+        document.getElementById(`btn-dossier-${t}`).className = "pb-2.5 border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center space-x-1.5";
+      });
+      document.getElementById(`dossier-tab-${tab}`).classList.remove('hidden');
+      document.getElementById(`btn-dossier-${tab}`).className = "pb-2.5 border-b-2 border-slate-950 text-slate-950 font-bold flex items-center space-x-1.5";
+      lucide.createIcons();
+    }
+
+    function calculateModalPercentage() {
+      const num = parseFloat(document.getElementById('new-kpi-num').value);
+      const den = parseFloat(document.getElementById('new-kpi-den').value);
+      const preview = document.getElementById('new-kpi-calc-preview');
+      if (!isNaN(num) && !isNaN(den) && den > 0) {
+        const pct = ((num / den) * 100).toFixed(2);
+        preview.innerText = `${pct}%`;
+        document.getElementById('new-kpi-baseline').value = pct;
+      } else {
+        preview.innerText = "0.00%";
+      }
+    }
+
+    function toggleSummaryMode() {
+      isSummaryMode = !isSummaryMode;
+      document.getElementById('summary-toggle-text').innerText = isSummaryMode ? "Summary Mode: ON" : "Summary Mode: OFF";
+      document.getElementById('btn-summary-mode').classList.toggle('bg-slate-900');
+      document.getElementById('btn-summary-mode').classList.toggle('text-white');
+      renderKpis();
+    }
+
+    function syncThemesDropdown(segment) {
+      const themeSelect = document.getElementById('new-kpi-theme');
+      themeSelect.innerHTML = '';
+      themesData[segment].forEach(th => {
+        const opt = document.createElement('option');
+        opt.value = th;
+        opt.innerText = th;
+        themeSelect.appendChild(opt);
+      });
+    }
+
+    function openAddKpiModal() {
+      const seg = currentSegment;
+      document.getElementById('new-kpi-segment').value = seg;
+      syncThemesDropdown(seg);
+      if (currentThemeIndex >= 0) {
+        document.getElementById('new-kpi-theme').value = themesData[seg][currentThemeIndex];
+      }
+      toggleModal('add-kpi-modal');
+    }
+
+    function handleCreateNewKpi(e) {
+      e.preventDefault();
+      const segment = document.getElementById('new-kpi-segment').value;
+      const theme = document.getElementById('new-kpi-theme').value;
+      const sl = document.getElementById('new-kpi-sl').value;
+      const dept = document.getElementById('new-kpi-dept').value;
+      const name = document.getElementById('new-kpi-name').value;
+      const period = document.getElementById('new-kpi-period').value;
+      const num = parseFloat(document.getElementById('new-kpi-num').value);
+      const den = parseFloat(document.getElementById('new-kpi-den').value);
+      const baseline = parseFloat(document.getElementById('new-kpi-baseline').value);
+      const target = parseFloat(document.getElementById('new-kpi-target').value);
+      const computedInitial = parseFloat(((num / den) * 100).toFixed(2));
+
+      kpiStore.push({
+        id: 'kpi_' + Date.now(),
+        segment,
+        theme,
+        department: dept,
+        sl_no: sl,
+        name,
+        periodicity: period,
+        baseline_year: 2024,
+        baseline_val: baseline,
+        target_val: target,
+        unit: '%',
+        latest_todo: 'Initial configuration completed.',
+        history: [
+          { block: segment === 'ABP' ? 'Mandia' : 'District Total', month: '2026-08', label: 'August, 2026', num, den, pct: computedInitial }
+        ]
+      });
+
+      saveAllToStorage();
+      toggleModal('add-kpi-modal');
+      showToast(`Indicator "${name}" added & saved.`);
+      syncAdminIndicatorDropdown();
+      renderAdminKpiTable();
+      renderKpis();
+    }
+
+    function removeKpi(kpiId) {
+      const target = kpiStore.find(k => k.id === kpiId);
+      if (!target) return;
+      if (confirm(`Are you sure you want to completely remove "${target.name}" and all historical monthly data?`)) {
+        kpiStore = kpiStore.filter(k => k.id !== kpiId);
+        saveAllToStorage();
+        showToast(`Indicator "${target.name}" removed.`);
+        syncAdminIndicatorDropdown();
+        renderAdminKpiTable();
+        renderKpis();
+      }
+    }
+
+    function syncAdminEntryThemes() {
+      const segment = document.getElementById('kpi-input-segment')?.value || 'ADP';
+      const themeSelect = document.getElementById('kpi-input-theme');
+      if (!themeSelect) return;
+      themeSelect.innerHTML = '';
+      const allOption = document.createElement('option');
+      allOption.value = 'all';
+      allOption.innerText = 'All Themes';
+      themeSelect.appendChild(allOption);
+      themesData[segment].forEach(theme => {
+        const option = document.createElement('option');
+        option.value = theme;
+        option.innerText = theme;
+        themeSelect.appendChild(option);
+      });
+      syncAdminIndicatorDropdown();
+    }
+
+    function syncAdminIndicatorDropdown() {
+      const select = document.getElementById('kpi-input-indicator');
+      if (!select) return;
+      select.innerHTML = '';
+      const segment = document.getElementById('kpi-input-segment')?.value || 'ADP';
+      const theme = document.getElementById('kpi-input-theme')?.value || 'all';
+      kpiStore.filter(k => k.segment === segment && (theme === 'all' || k.theme === theme)).forEach(k => {
+        const opt = document.createElement('option');
+        opt.value = k.id;
+        opt.innerText = `[${k.theme}] ${k.sl_no} - ${k.name}`;
+        select.appendChild(opt);
+      });
+    }
+
+    function syncSchemesDropdown() {
+      const select = document.getElementById('project-update-scheme');
+      select.innerHTML = '';
+      fundPhasesMaster.forEach(phase => {
+        phase.schemes.forEach(s => {
+          const opt = document.createElement('option');
+          opt.value = s.id;
+          opt.innerText = `[${phase.phase}] ${s.name}`;
+          select.appendChild(opt);
+        });
+      });
+      if (fundPhasesMaster[0]?.schemes[0]) {
+        syncProjectEditFields(fundPhasesMaster[0].schemes[0].id);
+      }
+    }
+
+    function syncProjectEditFields(schemeId) {
+      for (const phase of fundPhasesMaster) {
+        const s = phase.schemes.find(item => item.id === schemeId);
+        if (s) {
+          document.getElementById('project-update-status').value = s.status.includes('Completed') ? 'Completed' : 'Ongoing';
+          document.getElementById('project-update-sanctioned').value = s.sanctioned;
+          document.getElementById('project-update-utilized').value = s.utilized;
+          document.getElementById('project-update-remarks').value = s.remarks || '';
+          break;
+        }
+      }
+    }
+
+    function handleProjectUpdate(e) {
+      e.preventDefault();
+      const schemeId = document.getElementById('project-update-scheme').value;
+      const status = document.getElementById('project-update-status').value;
+      const utilized = parseFloat(document.getElementById('project-update-utilized').value);
+      const remarks = document.getElementById('project-update-remarks').value;
+
+      for (const phase of fundPhasesMaster) {
+        const s = phase.schemes.find(item => item.id === schemeId);
+        if (s) {
+          s.status = status;
+          s.utilized = utilized;
+          s.remarks = remarks;
+          saveAllToStorage();
+          pushToGoogleSheet({
+            type: 'scheme_update',
+            scheme_id: schemeId,
+            status: status,
+            utilized: utilized,
+            remarks: remarks,
+            updated_by: currentUser ? currentUser.username : 'unknown'
+          });
+          showToast(`Scheme "${s.name}" updated & synced to Google Sheet.`);
+          break;
+        }
+      }
+
+      toggleModal('admin-modal');
+      renderFundPhases();
+    }
+
+    function renderAdminKpiTable() {
+      const tbody = document.getElementById('admin-kpi-table-body');
+      tbody.innerHTML = '';
+      kpiStore.forEach(kpi => {
+        const tr = document.createElement('tr');
+        tr.className = "hover:bg-slate-50";
+        tr.innerHTML = `
+          <td class="px-4 py-2.5 font-bold text-slate-900">${kpi.segment}</td>
+          <td class="px-4 py-2.5 font-bold">${kpi.sl_no}</td>
+          <td class="px-4 py-2.5 font-bold text-slate-800">${kpi.name}</td>
+          <td class="px-4 py-2.5 text-slate-500">${kpi.theme}</td>
+          <td class="px-4 py-2.5 font-semibold text-slate-700">${kpi.history.length} records</td>
+          <td class="px-4 py-2.5 text-right">
+            <button onclick="removeKpi('${kpi.id}')" class="text-rose-600 hover:text-rose-800 font-bold p-1">Delete</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+      lucide.createIcons();
+    }
+
+    function switchAdminTab(tab) {
+      ['data-entry', 'project-management', 'kpi-management'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.add('hidden');
+        document.getElementById(`btn-tab-${t}`).className = "pb-2 border-b-2 border-transparent text-slate-500 hover:text-slate-800";
+      });
+      document.getElementById(`tab-${tab}`).classList.remove('hidden');
+      document.getElementById(`btn-tab-${tab}`).className = "pb-2 border-b-2 border-slate-950 text-slate-950 font-bold";
+
+      if (tab === 'kpi-management') renderAdminKpiTable();
+      if (tab === 'project-management') syncSchemesDropdown();
+    }
+
+    function computeLivePercentage() {
+      const num = parseFloat(document.getElementById('kpi-input-num').value);
+      const den = parseFloat(document.getElementById('kpi-input-den').value);
+      const out = document.getElementById('kpi-computed-output');
+      out.innerText = (!isNaN(num) && !isNaN(den) && den > 0) ? `${((num / den) * 100).toFixed(2)}%` : '0.00%';
+    }
+
+    function handleLiveKpiSave(e) {
+      e.preventDefault();
+      const block = document.getElementById('kpi-input-block').value;
+      const kpiId = document.getElementById('kpi-input-indicator').value;
+      const monthInput = document.getElementById('kpi-input-month').value;
+      const num = parseFloat(document.getElementById('kpi-input-num').value);
+      const den = parseFloat(document.getElementById('kpi-input-den').value);
+      const note = document.getElementById('kpi-input-note').value;
+      const computedPct = parseFloat(((num / den) * 100).toFixed(2));
+
+      const targetKpi = kpiStore.find(k => k.id === kpiId);
+      if (targetKpi) {
+        const [year, month] = monthInput.split('-');
+        const dateObj = new Date(year, month - 1);
+        const label = dateObj.toLocaleString('en-US', { month: 'long', year: 'numeric' });
+
+        const existingIdx = targetKpi.history.findIndex(h => h.block === block && h.month === monthInput);
+        if (existingIdx >= 0) {
+          targetKpi.history[existingIdx] = { block, month: monthInput, label, num, den, pct: computedPct };
+        } else {
+          targetKpi.history.push({ block, month: monthInput, label, num, den, pct: computedPct });
+          targetKpi.history.sort((a, b) => a.month.localeCompare(b.month));
+        }
+
+        if (note.trim()) {
+          targetKpi.latest_todo = note;
+        }
+
+        saveAllToStorage();
+        pushToGoogleSheet({
+          type: 'kpi_update',
+          kpi_id: kpiId,
+          block: block,
+          month: monthInput,
+          label: label,
+          num: num,
+          den: den,
+          pct: computedPct,
+          note: note.trim(),
+          updated_by: currentUser ? currentUser.username : 'unknown'
+        });
+        showToast(`Monthly data saved & synced for ${block} (${label}).`);
+      }
+
+      toggleModal('admin-modal');
+      renderKpis();
+      renderBlockMatrixTable();
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = "bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center space-x-2";
+      toast.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i><span>${msg}</span>`;
+      container.appendChild(toast);
+      lucide.createIcons();
+      setTimeout(() => toast.remove(), 3500);
+    }
+
+    // Initialize Setup
+    loadAllFromStorage();
+    syncAdminEntryThemes();
+    syncAdminIndicatorDropdown();
+    renderAdminKpiTable();
+    syncSchemesDropdown();
+    syncFromGoogleSheet();
+  </script>
+</body>
+</html>
