@@ -371,7 +371,7 @@
               <span id="kpi-segment-badge" class="px-2.5 py-0.5 rounded text-xs font-bold bg-slate-900 text-amber-400 uppercase">ADP Scope</span>
               <h2 id="kpi-segment-title" class="text-2xl font-black text-slate-950">Indicators</h2>
             </div>
-            <p id="kpi-segment-subtitle" class="text-xs text-slate-500 mt-1">Official monitoring metrics with verifiable numerator & denominator data</p>
+            <p id="kpi-segment-subtitle" class="text-xs text-slate-500 mt-1">Official monitoring indicators with cadence-aware ratio and single-value reporting</p>
           </div>
 
           <div class="flex flex-wrap items-center gap-3">
@@ -392,36 +392,7 @@
             </div>
             <div class="flex items-center space-x-1.5 bg-slate-100 p-1 rounded-lg">
               <span class="text-[11px] font-bold text-slate-500 uppercase px-2">Period:</span>
-              <select id="kpi-period-filter" onchange="renderKpis()" class="period-control text-xs font-bold px-2.5 py-1.5 text-slate-800 focus:outline-none">
-                <option value="all">All reporting periods</option>
-                <optgroup label="Fiscal-year reporting windows">
-                  <option value="cum1">Q1 snapshot (Apr-Jun)</option>
-                  <option value="cum2">Q2 snapshot (Jul-Sep)</option>
-                  <option value="cum3">Q3 snapshot (Oct-Dec)</option>
-                  <option value="cum4">Q4 snapshot (Jan-Mar)</option>
-                </optgroup>
-                <optgroup label="Financial year">
-                  <option value="fy2024">FY 2024-25</option>
-                  <option value="fy2025">FY 2025-26</option>
-                  <option value="fy2026">FY 2026-27</option>
-                  <option value="fy2027">FY 2027-28</option>
-                  <option value="fy2028">FY 2028-29</option>
-                </optgroup>
-                <optgroup label="Monthly">
-                  <option value="2026-04">April 2026</option>
-                  <option value="2026-05">May 2026</option>
-                  <option value="2026-06">June 2026</option>
-                  <option value="2026-07">July 2026</option>
-                  <option value="2026-08">August 2026</option>
-                  <option value="2026-09">September 2026</option>
-                  <option value="2026-10">October 2026</option>
-                  <option value="2026-11">November 2026</option>
-                  <option value="2026-12">December 2026</option>
-                  <option value="2027-01">January 2027</option>
-                  <option value="2027-02">February 2027</option>
-                  <option value="2027-03">March 2027</option>
-                </optgroup>
-              </select>
+              <select id="kpi-period-filter" onchange="renderKpis()" class="period-control text-xs font-bold px-2.5 py-1.5 text-slate-800 focus:outline-none"></select>
             </div>
 
             <button onclick="toggleSummaryMode()" id="btn-summary-mode" class="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100 transition">
@@ -451,36 +422,7 @@
         </div>
         <div class="flex items-center space-x-2">
           <span class="text-xs font-bold text-slate-500">Benchmark Period:</span>
-          <select id="matrix-month-filter" onchange="renderBlockMatrixTable()" class="text-xs period-control p-2 bg-white font-semibold text-slate-800">
-            <option value="2026-08">August 2026</option>
-            <option value="2026-07">July 2026</option>
-            <option value="2026-03">March 2026</option>
-            <optgroup label="Fiscal-year reporting windows">
-              <option value="cum1">Q1 snapshot (Apr-Jun)</option>
-              <option value="cum2">Q2 snapshot (Jul-Sep)</option>
-              <option value="cum3">Q3 snapshot (Oct-Dec)</option>
-              <option value="cum4">Q4 snapshot (Jan-Mar)</option>
-            </optgroup>
-            <optgroup label="Financial year">
-              <option value="fy2024">FY 2024-25</option>
-              <option value="fy2025">FY 2025-26</option>
-              <option value="fy2026">FY 2026-27</option>
-              <option value="fy2027">FY 2027-28</option>
-              <option value="fy2028">FY 2028-29</option>
-            </optgroup>
-            <optgroup label="All months">
-              <option value="2026-04">April 2026</option>
-              <option value="2026-05">May 2026</option>
-              <option value="2026-06">June 2026</option>
-              <option value="2026-09">September 2026</option>
-              <option value="2026-10">October 2026</option>
-              <option value="2026-11">November 2026</option>
-              <option value="2026-12">December 2026</option>
-              <option value="2027-01">January 2027</option>
-              <option value="2027-02">February 2027</option>
-              <option value="2027-03">March 2027</option>
-            </optgroup>
-          </select>
+          <select id="matrix-month-filter" onchange="renderBlockMatrixTable()" class="text-xs period-control p-2 bg-white font-semibold text-slate-800"></select>
         </div>
       </div>
 
@@ -690,8 +632,8 @@
       <div class="flex justify-between items-start border-b border-slate-100 pb-3">
         <div>
           <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Indicator Registry</span>
-          <h3 class="text-lg font-black text-slate-950 mt-1">Configure New Indicator with Formula Base</h3>
-          <p class="text-xs text-slate-500">Add an indicator and configure its baseline numerator/denominator values.</p>
+          <h3 class="text-lg font-black text-slate-950 mt-1">Configure New Indicator Progress</h3>
+          <p class="text-xs text-slate-500">Choose ratio-based or single-value reporting to match the indicator.</p>
         </div>
         <button onclick="toggleModal('add-kpi-modal')" class="text-slate-400 hover:text-slate-600">
           <i data-lucide="x" class="w-5 h-5"></i>
@@ -702,7 +644,7 @@
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block font-bold text-slate-700 uppercase mb-1">Target Segment</label>
-            <select id="new-kpi-segment" onchange="syncThemesDropdown(this.value)" class="w-full border border-slate-300 rounded-lg p-2.5 bg-white">
+            <select id="new-kpi-segment" onchange="syncThemesDropdown(this.value); populateYearSelect('new-kpi-year', this.value); syncNewKpiEntryMode()" class="w-full border border-slate-300 rounded-lg p-2.5 bg-white">
               <option value="ADP">ADP (District Wide & All Blocks)</option>
               <option value="ABP">ABP (Mandia Block Specific)</option>
             </select>
@@ -731,6 +673,13 @@
               <option>Yearly</option>
             </select>
           </div>
+          <div>
+            <label class="block font-bold text-slate-700 uppercase mb-1">Progress Entry Type</label>
+            <select id="new-kpi-entry-mode" onchange="syncNewKpiEntryMode()" class="w-full border border-slate-300 rounded-lg p-2.5 bg-white">
+              <option value="ratio">Numerator + denominator (calculated %)</option>
+              <option value="value">Single value with unit</option>
+            </select>
+          </div>
         </div>
 
         <div>
@@ -749,11 +698,11 @@
           </div>
         </div>
 
-        <div class="p-4 bg-amber-50/70 border border-amber-200 rounded-2xl space-y-3">
+        <div id="new-kpi-ratio-fields" class="p-4 bg-amber-50/70 border border-amber-200 rounded-2xl space-y-3">
           <div class="flex items-start gap-2">
             <i data-lucide="calculator" class="w-4 h-4 text-amber-700 mt-0.5"></i>
             <div>
-              <span class="font-bold text-slate-800 uppercase block text-[11px]">Initial Cycle Data</span>
+              <span class="font-bold text-slate-800 uppercase block text-[11px]">Initial Entry Data</span>
               <span class="text-[11px] text-slate-500">Enter achieved and base values; percentage is calculated automatically.</span>
             </div>
           </div>
@@ -772,18 +721,30 @@
             </div>
           </div>
           <div class="flex justify-between items-center text-slate-700 font-bold pt-2 border-t border-amber-200">
-            <span class="text-[11px] uppercase tracking-wide">Computed Initial Value</span>
+            <span id="new-kpi-calc-label" class="text-[11px] uppercase tracking-wide">Computed Initial Percentage</span>
             <span id="new-kpi-calc-preview" class="text-emerald-800 bg-white border border-emerald-200 rounded-lg px-3 py-1.5 font-black text-sm">0.00%</span>
           </div>
         </div>
 
+        <div id="new-kpi-value-fields" class="hidden p-4 bg-sky-50 border border-sky-200 rounded-2xl space-y-3">
+          <div>
+            <label class="block font-bold text-slate-700 uppercase mb-1">Measurement Unit</label>
+            <input type="text" id="new-kpi-unit" oninput="syncNewKpiEntryMode()" placeholder="e.g. Number, Quintal, Kilogram per Hectare, %" class="w-full border border-slate-300 rounded-lg p-2 bg-white">
+          </div>
+          <div>
+            <label class="block text-[10px] font-semibold text-slate-600 uppercase mb-1">Initial progress value</label>
+            <input type="number" step="any" id="new-kpi-value" oninput="calculateModalPercentage()" placeholder="Enter the reported value" class="w-full border border-slate-300 rounded-lg p-2 bg-white">
+          </div>
+          <div class="text-[11px] text-slate-600">This KPI is recorded directly in its measurement unit; no numerator or denominator is required. Values may be negative when the indicator calls for it.</div>
+        </div>
+
         <div class="grid grid-cols-3 gap-3">
           <div>
-            <label class="block font-bold text-slate-700 uppercase mb-1">Baseline Value (%)</label>
+            <label id="new-kpi-baseline-label" class="block font-bold text-slate-700 uppercase mb-1">Baseline Value (%)</label>
             <input type="number" step="0.01" id="new-kpi-baseline" required placeholder="50.0" class="w-full border border-slate-300 rounded-lg p-2.5 bg-white">
           </div>
           <div>
-            <label class="block font-bold text-slate-700 uppercase mb-1">Target Benchmark (%)</label>
+            <label id="new-kpi-target-label" class="block font-bold text-slate-700 uppercase mb-1">Target Benchmark (%)</label>
             <input type="number" step="0.01" id="new-kpi-target" required placeholder="100.0" class="w-full border border-slate-300 rounded-lg p-2.5 bg-white">
           </div>
         </div>
@@ -887,7 +848,7 @@
         <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 px-1">
           <div>
             <h4 class="text-base font-black text-slate-900">Theme-wise KPI data entry</h4>
-            <p class="text-xs text-slate-500 mt-1">Rows are enabled only when the selected month matches each indicator’s reporting cadence (fiscal year: April–March).</p>
+            <p class="text-xs text-slate-500 mt-1">Rows are enabled only when the selected month matches each indicator’s reporting cadence. Ratio KPIs ask for numerator and denominator; other KPIs use their own unit.</p>
           </div>
           <span id="theme-entry-count" class="inline-flex items-center gap-1.5 w-fit rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-[11px] font-bold text-amber-900">
             <i data-lucide="list-checks" class="w-3.5 h-3.5"></i>
@@ -1578,25 +1539,82 @@
       localStorage.setItem(STORAGE_KEYS.FUND_PHASES, JSON.stringify(fundPhasesMaster));
     }
 
+    function getKpiEntryMode(kpi) {
+      if (kpi.entry_mode === 'ratio' || kpi.entry_mode === 'value') return kpi.entry_mode;
+      return kpi.numerator_label?.trim() && kpi.denominator_label?.trim() ? 'ratio' : 'value';
+    }
+
+    function getHistoryEntryMode(kpi, entry) {
+      if (entry.entry_mode === 'ratio' || entry.entry_mode === 'value') return entry.entry_mode;
+      return Number(entry.den) > 0 ? 'ratio' : getKpiEntryMode(kpi);
+    }
+
+    function getKpiRatioFactor(kpi) {
+      return String(kpi.unit || '%').toLowerCase().includes('thousand') ? 1000 : 100;
+    }
+
+    function formatRatioValue(value, unitLabel) {
+      const unit = String(unitLabel || '%').toLowerCase();
+      const suffix = unit === '%' || unit.includes('percent') ? '%' : unitLabel;
+      const formattedValue = Number(value || 0).toFixed(2);
+      return suffix === '%' ? `${formattedValue}%` : `${formattedValue} ${escapeHtml(suffix)}`.trim();
+    }
+
+    function formatKpiRatio(kpi, value) {
+      return formatRatioValue(value, kpi.unit);
+    }
+
+    function formatMetricNumber(value) {
+      return Number.isFinite(Number(value)) ? Number(value).toLocaleString(undefined, { maximumFractionDigits: 2 }) : '—';
+    }
+
+    function formatDirectMetric(value, unitLabel) {
+      const unit = String(unitLabel || '').toLowerCase();
+      const formattedValue = formatMetricNumber(value);
+      return unit === '%' || unit.includes('percent')
+        ? `${formattedValue}%`
+        : `${formattedValue}${unitLabel ? ` ${escapeHtml(unitLabel)}` : ''}`;
+    }
+
+    function formatKpiResult(kpi, entry) {
+      if (getHistoryEntryMode(kpi, entry) === 'ratio') {
+        return formatKpiRatio(kpi, entry.pct);
+      }
+      return formatDirectMetric(entry.value, entry.unit || kpi.unit);
+    }
+
+    function formatKpiBenchmark(kpi, value) {
+      if (value === null || value === undefined || value === '' || !Number.isFinite(Number(value))) return 'Not set';
+      const suffix = getKpiEntryMode(kpi) === 'ratio'
+        ? (String(kpi.unit || '%').toLowerCase().includes('percent') || kpi.unit === '%' ? '%' : kpi.unit)
+        : kpi.unit || '';
+      return formatDirectMetric(value, suffix);
+    }
+
     function normalizeKpiMetrics() {
       kpiStore.forEach(kpi => {
         if (!Array.isArray(kpi.history)) kpi.history = [];
         kpi.history.forEach(entry => {
-          entry.num = Number(entry.num) || 0;
-          entry.den = Number(entry.den) || 0;
-          entry.pct = entry.den > 0 ? Number(((entry.num / entry.den) * 100).toFixed(2)) : 0;
+          entry.entry_mode = getHistoryEntryMode(kpi, entry);
+          if (entry.entry_mode === 'ratio') {
+            entry.num = Number(entry.num) || 0;
+            entry.den = Number(entry.den) || 0;
+            entry.pct = entry.den > 0 ? Number(((entry.num / entry.den) * getKpiRatioFactor(kpi)).toFixed(2)) : 0;
+          } else {
+            entry.value = Number(entry.value ?? entry.num) || 0;
+            entry.pct = null;
+          }
         });
         const latest = [...kpi.history].sort((a, b) => a.month.localeCompare(b.month)).at(-1);
-        kpi.numerator = latest ? latest.num : Number(kpi.numerator) || 0;
-        kpi.denominator = latest ? latest.den : Number(kpi.denominator) || 0;
-        kpi.percentage = latest ? latest.pct : Number(kpi.percentage) || 0;
+        if (latest && latest.entry_mode === 'value') {
+          kpi.value = latest.value;
+          kpi.percentage = null;
+        } else {
+          kpi.numerator = latest ? latest.num : Number(kpi.numerator) || 0;
+          kpi.denominator = latest ? latest.den : Number(kpi.denominator) || 0;
+          kpi.percentage = latest ? latest.pct : Number(kpi.percentage) || 0;
+        }
       });
-    }
-
-    function formatOptionalPercentage(value) {
-      return value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value))
-        ? `${Number(value)}%`
-        : 'Not set';
     }
 
     function loadAllFromStorage() {
@@ -1665,13 +1683,26 @@
           const kpi = kpiStore.find(k => k.id === row.kpi_id);
           if (!kpi) return;
 
+          const previousEntry = kpi.history.find(historyEntry =>
+            historyEntry.block === row.block && historyEntry.month === String(row.month)
+          );
+          const entryMode = row.entry_mode === 'value' || row.value !== undefined ||
+            (row.entry_mode !== 'ratio' && previousEntry && getHistoryEntryMode(kpi, previousEntry) === 'value') ||
+            (row.entry_mode !== 'ratio' && !previousEntry && getKpiEntryMode(kpi) === 'value')
+            ? 'value'
+            : 'ratio';
           const entry = {
             block: row.block,
             month: String(row.month),
             label: row.label,
-            num: Number(row.num),
-            den: Number(row.den),
-            pct: Number(row.den) > 0 ? Number(((Number(row.num) / Number(row.den)) * 100).toFixed(2)) : 0,
+            entry_mode: entryMode,
+            num: entryMode === 'ratio' ? Number(row.num) : undefined,
+            den: entryMode === 'ratio' ? Number(row.den) : undefined,
+            value: entryMode === 'value' ? Number(row.value ?? row.num) : undefined,
+            unit: entryMode === 'value' ? row.unit || kpi.unit : undefined,
+            pct: entryMode === 'ratio' && Number(row.den) > 0
+              ? Number(((Number(row.num) / Number(row.den)) * getKpiRatioFactor(kpi)).toFixed(2))
+              : entryMode === 'value' ? null : 0,
             note: row.note || '',
             numerator_label: row.numerator_label || '',
             denominator_label: row.denominator_label || ''
@@ -1684,9 +1715,15 @@
           else kpi.history.push(entry);
 
           kpi.history.sort((a, b) => a.month.localeCompare(b.month));
-          kpi.numerator = entry.num;
-          kpi.denominator = entry.den;
-          kpi.percentage = entry.pct;
+          if (entry.entry_mode === 'value') {
+            kpi.value = entry.value;
+            kpi.unit = row.unit || kpi.unit;
+            kpi.entry_mode = 'value';
+          } else {
+            kpi.numerator = entry.num;
+            kpi.denominator = entry.den;
+            kpi.percentage = entry.pct;
+          }
           if (entry.note) kpi.latest_todo = entry.note;
         });
 
@@ -1888,6 +1925,7 @@
       const subtitle = document.getElementById('kpi-segment-subtitle');
       const blockFilter = document.getElementById('kpi-block-filter');
       const tabsContainer = document.getElementById('theme-tabs-container');
+      populateHistoricalPeriodSelect('kpi-period-filter', currentSegment, true);
 
       if (currentSegment === 'ADP') {
         badge.innerText = "District & Block ADP Scope";
@@ -1959,6 +1997,10 @@
       return match ? Number(match[1]) : null;
     }
 
+    function isYearlyCadence(cadence) {
+      return cadence.includes('year') || cadence.includes('annual');
+    }
+
     function reportingPeriodKey(month, periodicity) {
       const monthNumber = Number(month.slice(5, 7));
       const fiscalYear = fiscalYearStart(month);
@@ -1966,7 +2008,7 @@
       const cadence = String(periodicity || 'Monthly').toLowerCase().replace(/[-_]/g, ' ');
       if (cadence.includes('quarter')) return `${fiscalYear}-q${Math.floor(fiscalMonth / 3) + 1}`;
       if (cadence.includes('half')) return `${fiscalYear}-h${fiscalMonth < 6 ? 1 : 2}`;
-      if (cadence.includes('year')) return `${fiscalYear}-y`;
+      if (isYearlyCadence(cadence)) return `${fiscalYear}-y`;
       return month;
     }
 
@@ -2025,12 +2067,28 @@
 
       filteredKpis.forEach(kpi => {
         const blockHistory = getPeriodHistory(kpi.history.filter(h => h.block === selectedBlockFilter), selectedPeriod, kpi.periodicity);
-        const latest = blockHistory[blockHistory.length - 1] || { month: 'N/A', label: 'No Data for this Block', num: 0, den: 0, pct: 0 };
-        const reportedValueDiffers = latest.reported_pct !== undefined &&
+        const latest = blockHistory[blockHistory.length - 1] || {
+          month: 'N/A',
+          label: 'No Data for this Block',
+          entry_mode: getKpiEntryMode(kpi),
+          num: 0,
+          den: 0,
+          pct: 0,
+          value: 0
+        };
+        const latestMode = getHistoryEntryMode(kpi, latest);
+        const latestResult = formatKpiResult(kpi, latest);
+        const latestMetric = latestMode === 'ratio' ? latest.pct : latest.value;
+        const previousMetric = getHistoryEntryMode(kpi, blockHistory[blockHistory.length - 2] || latest) === 'ratio'
+          ? (blockHistory[blockHistory.length - 2] || latest).pct
+          : (blockHistory[blockHistory.length - 2] || latest).value;
+        const reportedValueDiffers = latestMode === 'ratio' && latest.reported_pct !== undefined &&
           Math.abs(Number(latest.reported_pct) - latest.pct) > 0.02;
-        const prev = blockHistory[blockHistory.length - 2] || latest;
-        const diff = (latest.pct - prev.pct).toFixed(2);
-        const diffText = diff >= 0 ? `▲ +${diff}%` : `▼ ${diff}%`;
+        const diff = (Number(latestMetric || 0) - Number(previousMetric || 0)).toFixed(2);
+        const diffValue = latestMode === 'ratio'
+          ? formatKpiRatio(kpi, diff)
+          : formatDirectMetric(diff, kpi.unit).replace(/&amp;/g, '&');
+        const diffText = diff >= 0 ? `▲ +${diffValue}` : `▼ ${diffValue}`;
         const diffColor = diff >= 0 ? 'text-emerald-600' : 'text-rose-600';
 
         if (isSummaryMode) {
@@ -2044,15 +2102,15 @@
             <div class="flex items-center space-x-6 text-xs">
               <div>
                 <span class="text-[10px] text-slate-400 uppercase font-semibold block">Baseline</span>
-                <span class="font-bold text-slate-700">${formatOptionalPercentage(kpi.baseline_val)}</span>
+                <span class="font-bold text-slate-700">${formatKpiBenchmark(kpi, kpi.baseline_val)}</span>
               </div>
               <div>
                 <span class="text-[10px] text-slate-400 uppercase font-semibold block">Latest (${latest.label})</span>
-                <span class="font-black text-slate-950">${latest.pct}%</span>
+                <span class="font-black text-slate-950">${latestResult}</span>
               </div>
               <div>
                 <span class="text-[10px] text-slate-400 uppercase font-semibold block">Target</span>
-                <span class="font-bold text-slate-700">${formatOptionalPercentage(kpi.target_val)}</span>
+                <span class="font-bold text-slate-700">${formatKpiBenchmark(kpi, kpi.target_val)}</span>
               </div>
               <button onclick="removeKpi('${kpi.id}')" class="text-rose-600 hover:text-rose-800 p-1" title="Remove Indicator">
                 <i data-lucide="trash-2" class="w-4 h-4"></i>
@@ -2072,7 +2130,7 @@
               </div>
               <div class="flex items-center space-x-2">
                 <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200">
-                  Target: ${formatOptionalPercentage(kpi.target_val)}
+                  Target: ${formatKpiBenchmark(kpi, kpi.target_val)}
                 </span>
                 <button onclick="removeKpi('${kpi.id}')" class="p-1 text-slate-400 hover:text-rose-600 transition" title="Delete Indicator">
                   <i data-lucide="trash-2" class="w-4 h-4"></i>
@@ -2080,20 +2138,27 @@
               </div>
             </div>
 
-            <div class="bg-slate-50 border border-slate-100 rounded-xl p-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="bg-slate-50 border border-slate-100 rounded-xl p-4 grid grid-cols-1 ${latestMode === 'ratio' ? 'sm:grid-cols-3' : 'sm:grid-cols-2'} gap-3 text-xs">
+              ${latestMode === 'ratio' ? `
+                <div>
+                  <span class="text-slate-400 font-semibold block uppercase text-[10px]">Numerator (${latest.label})</span>
+                  <span class="text-sm font-bold text-slate-900">${formatMetricNumber(latest.num)}</span>
+                </div>
+                <div>
+                  <span class="text-slate-400 font-semibold block uppercase text-[10px]">Denominator (Base)</span>
+                  <span class="text-sm font-bold text-slate-900">${formatMetricNumber(latest.den)}</span>
+                </div>
+              ` : `
+                <div>
+                  <span class="text-slate-400 font-semibold block uppercase text-[10px]">Reported value (${latest.label})</span>
+                  <span class="text-sm font-bold text-slate-900">${formatKpiResult(kpi, latest)}</span>
+                </div>
+              `}
               <div>
-                <span class="text-slate-400 font-semibold block uppercase text-[10px]">Numerator (${latest.label})</span>
-                <span class="text-sm font-bold text-slate-900">${latest.num.toLocaleString()}</span>
-              </div>
-              <div>
-                <span class="text-slate-400 font-semibold block uppercase text-[10px]">Denominator (Base)</span>
-                <span class="text-sm font-bold text-slate-900">${latest.den.toLocaleString()}</span>
-              </div>
-              <div>
-                <span class="text-slate-400 font-semibold block uppercase text-[10px]">Calculated Value</span>
+                <span class="text-slate-400 font-semibold block uppercase text-[10px]">${latestMode === 'ratio' && String(kpi.unit || '%').toLowerCase().includes('percent') ? 'Calculated Percentage' : latestMode === 'ratio' ? 'Calculated Rate' : 'Change from Previous Period'}</span>
                 <div class="flex items-center space-x-1.5">
-                  <span class="text-base font-black text-slate-950">${latest.pct}%</span>
-                  <span class="text-xs font-bold ${diffColor}">(${diffText})</span>
+                  <span class="text-base font-black text-slate-950">${latestMode === 'ratio' ? latestResult : (blockHistory.length > 1 ? `${diff} ${kpi.unit || ''}` : '—')}</span>
+                  <span class="text-xs font-bold ${diffColor}">${blockHistory.length > 1 ? `(${diffText})` : ''}</span>
                 </div>
                 ${reportedValueDiffers ? `<span class="mt-1 block text-[10px] text-amber-700">Report value: ${latest.reported_pct} ${kpi.unit || ''}</span>` : ''}
               </div>
@@ -2105,8 +2170,8 @@
                 ${blockHistory.length > 0 ? blockHistory.map(h => `
                   <div class="p-2 rounded bg-slate-50 border border-slate-100 relative group">
                     <span class="text-[10px] text-slate-400 block font-semibold">${h.label}</span>
-                    <span class="font-bold text-slate-800 text-sm">${h.pct}%</span>
-                    <span class="text-[9px] text-slate-400 block mt-0.5">(${h.num.toLocaleString()}/${h.den.toLocaleString()})</span>
+                    <span class="font-bold text-slate-800 text-sm">${formatKpiResult(kpi, h)}</span>
+                    <span class="text-[9px] text-slate-400 block mt-0.5">${getHistoryEntryMode(kpi, h) === 'ratio' ? `(${formatMetricNumber(h.num)}/${formatMetricNumber(h.den)})` : 'Single-value report'}</span>
                   </div>
                 `).join('') : '<p class="text-xs text-slate-400 col-span-4 py-2">No monthly entries for this block yet. Use the workspace to update.</p>'}
               </div>
@@ -2320,9 +2385,17 @@
     }
 
     function calculateModalPercentage() {
+      const preview = document.getElementById('new-kpi-calc-preview');
+      if (document.getElementById('new-kpi-entry-mode').value === 'value') {
+        const value = document.getElementById('new-kpi-value').value;
+        const unit = document.getElementById('new-kpi-unit').value.trim();
+        preview.innerText = value === ''
+          ? `Enter a value${unit ? ` (${unit})` : ''}`
+          : formatDirectMetric(value, unit).replace(/&amp;/g, '&');
+        return;
+      }
       const num = parseFloat(document.getElementById('new-kpi-num').value);
       const den = parseFloat(document.getElementById('new-kpi-den').value);
-      const preview = document.getElementById('new-kpi-calc-preview');
       if (!isNaN(num) && !isNaN(den) && den > 0) {
         const pct = ((num / den) * 100).toFixed(2);
         preview.innerText = `${pct}%`;
@@ -2331,18 +2404,82 @@
       }
     }
 
+    function syncNewKpiEntryMode() {
+      const mode = document.getElementById('new-kpi-entry-mode').value;
+      const ratioFields = document.getElementById('new-kpi-ratio-fields');
+      const valueFields = document.getElementById('new-kpi-value-fields');
+      const ratioInputs = ratioFields.querySelectorAll('input');
+      const valueInputs = valueFields.querySelectorAll('input');
+      ratioFields.classList.toggle('hidden', mode !== 'ratio');
+      valueFields.classList.toggle('hidden', mode !== 'value');
+      ratioInputs.forEach(input => {
+        input.disabled = mode !== 'ratio';
+        input.required = mode === 'ratio';
+      });
+      valueInputs.forEach(input => {
+        input.disabled = mode !== 'value';
+        input.required = mode === 'value';
+      });
+      const baselineSuffix = mode === 'ratio' ? '%' : document.getElementById('new-kpi-unit').value || 'unit';
+      document.getElementById('new-kpi-baseline-label').innerText = `Baseline Value (${baselineSuffix})`;
+      document.getElementById('new-kpi-target-label').innerText = `Target Benchmark (${baselineSuffix})`;
+      document.getElementById('new-kpi-calc-label').innerText = mode === 'ratio'
+        ? 'Computed Initial Percentage'
+        : 'Initial Progress Value';
+      calculateModalPercentage();
+    }
+
     const MONTH_NAMES = [
       'January', 'February', 'March', 'April', 'May', 'June',
       'July', 'August', 'September', 'October', 'November', 'December'
     ];
 
+    function getSegmentYearBounds(segment) {
+      const startYear = segment === 'ABP' ? 2023 : 2018;
+      const endYear = Math.max(2028, new Date().getFullYear() + 2);
+      return { startYear, endYear };
+    }
+
+    function populateYearSelect(id, segment, preferredYear) {
+      const select = document.getElementById(id);
+      if (!select) return;
+      const { startYear, endYear } = getSegmentYearBounds(segment);
+      const currentValue = preferredYear || Number(select.value) || new Date().getFullYear();
+      const years = Array.from({ length: endYear - startYear + 1 }, (_, index) => startYear + index);
+      select.innerHTML = years.map(year => `<option value="${year}">${year}</option>`).join('');
+      select.value = String(years.includes(currentValue) ? currentValue : Math.min(Math.max(currentValue, startYear), endYear));
+    }
+
+    function populateHistoricalPeriodSelect(id, segment, includeAll) {
+      const select = document.getElementById(id);
+      if (!select) return;
+      const previousValue = select.value;
+      const { startYear, endYear } = getSegmentYearBounds(segment);
+      const allOption = includeAll ? '<option value="all">All reporting periods</option>' : '';
+      const fiscalYears = Array.from({ length: endYear - startYear + 1 }, (_, index) => startYear + index)
+        .map(year => `<option value="fy${year}">FY ${year}-${String(year + 1).slice(-2)}</option>`).join('');
+      const monthOptions = [];
+      for (let year = startYear; year <= endYear; year++) {
+        for (let month = 1; month <= 12; month++) {
+          const value = `${year}-${String(month).padStart(2, '0')}`;
+          const label = `${MONTH_NAMES[month - 1]} ${year}`;
+          monthOptions.push(`<option value="${value}">${label}</option>`);
+        }
+      }
+      select.innerHTML = `${allOption}<optgroup label="Financial year">${fiscalYears}</optgroup><optgroup label="Month">${monthOptions.join('')}</optgroup>`;
+      if ([...select.options].some(option => option.value === previousValue)) {
+        select.value = previousValue;
+      } else if (includeAll) {
+        select.value = 'all';
+      } else {
+        const currentDate = new Date();
+        select.value = `${currentDate.getFullYear()}-${String(currentDate.getMonth() + 1).padStart(2, '0')}`;
+      }
+    }
+
     function populatePeriodSelectors() {
       const monthSelects = ['new-kpi-month', 'kpi-input-month'];
-      const yearSelects = ['new-kpi-year', 'kpi-input-year'];
       const currentDate = new Date();
-      const defaultYear = currentDate.getFullYear() >= 2024 && currentDate.getFullYear() <= 2028
-        ? currentDate.getFullYear()
-        : 2026;
 
       monthSelects.forEach(id => {
         const select = document.getElementById(id);
@@ -2351,12 +2488,12 @@
         ).join('');
         select.value = String(currentDate.getMonth() + 1).padStart(2, '0');
       });
-      yearSelects.forEach(id => {
-        const select = document.getElementById(id);
-        select.innerHTML = [2024, 2025, 2026, 2027, 2028]
-          .map(year => `<option value="${year}">${year}</option>`).join('');
-        select.value = String(defaultYear);
-      });
+      const adminSegment = document.getElementById('kpi-input-segment').value;
+      const registrationSegment = document.getElementById('new-kpi-segment').value;
+      populateYearSelect('kpi-input-year', adminSegment, currentDate.getFullYear());
+      populateYearSelect('new-kpi-year', registrationSegment, currentDate.getFullYear());
+      populateHistoricalPeriodSelect('kpi-period-filter', currentSegment, true);
+      populateHistoricalPeriodSelect('matrix-month-filter', 'ADP', false);
     }
 
     function escapeHtml(value) {
@@ -2381,7 +2518,7 @@
       if (!Number.isInteger(monthNumber) || monthNumber < 1 || monthNumber > 12) return false;
       if (cadence.includes('half')) return monthNumber === 3 || monthNumber === 9;
       if (cadence.includes('quarter')) return [3, 6, 9, 12].includes(monthNumber);
-      if (cadence.includes('year')) return monthNumber === 3;
+      if (isYearlyCadence(cadence)) return monthNumber === 3;
       return true;
     }
 
@@ -2389,7 +2526,7 @@
       const cadence = String(periodicity || 'Monthly').toLowerCase().replace(/[-_]/g, ' ');
       if (cadence.includes('half')) return 'Enter in September or March';
       if (cadence.includes('quarter')) return 'Enter in June, September, December, or March';
-      if (cadence.includes('year')) return 'Enter in March (fiscal year end)';
+      if (isYearlyCadence(cadence)) return 'Enter in March (fiscal year end)';
       return 'Monthly reporting';
     }
 
@@ -2410,12 +2547,15 @@
         opt.innerText = th;
         themeSelect.appendChild(opt);
       });
+      populateYearSelect('new-kpi-year', segment);
     }
 
     function openAddKpiModal() {
       const seg = currentSegment;
       document.getElementById('new-kpi-segment').value = seg;
       syncThemesDropdown(seg);
+      document.getElementById('new-kpi-entry-mode').value = 'ratio';
+      syncNewKpiEntryMode();
       if (currentThemeIndex >= 0) {
         document.getElementById('new-kpi-theme').value = themesData[seg][currentThemeIndex];
       }
@@ -2429,18 +2569,29 @@
       const sl = document.getElementById('new-kpi-sl').value;
       const dept = document.getElementById('new-kpi-dept').value;
       const name = document.getElementById('new-kpi-name').value;
+      const entryMode = document.getElementById('new-kpi-entry-mode').value;
       const numeratorLabel = document.getElementById('new-kpi-num-label').value.trim();
       const denominatorLabel = document.getElementById('new-kpi-den-label').value.trim();
       const period = document.getElementById('new-kpi-period').value;
-      const num = parseFloat(document.getElementById('new-kpi-num').value);
-      const den = parseFloat(document.getElementById('new-kpi-den').value);
+      const unit = entryMode === 'value' ? document.getElementById('new-kpi-unit').value.trim() : '%';
+      const num = entryMode === 'ratio' ? parseFloat(document.getElementById('new-kpi-num').value) : null;
+      const den = entryMode === 'ratio' ? parseFloat(document.getElementById('new-kpi-den').value) : null;
+      const value = entryMode === 'value' ? parseFloat(document.getElementById('new-kpi-value').value) : null;
       const baseline = parseFloat(document.getElementById('new-kpi-baseline').value);
       const target = parseFloat(document.getElementById('new-kpi-target').value);
-      if (!Number.isFinite(num) || num < 0 || !Number.isFinite(den) || den <= 0) {
+      if (entryMode === 'ratio' && (!Number.isFinite(num) || num < 0 || !Number.isFinite(den) || den <= 0)) {
         showToast('Enter a non-negative numerator and a denominator greater than zero.');
         return;
       }
-      const computedInitial = Number(((num / den) * 100).toFixed(2));
+      if (entryMode === 'value' && (!unit || !Number.isFinite(value))) {
+        showToast('Enter a measurement unit and a valid initial progress value.');
+        return;
+      }
+      if (!Number.isFinite(baseline) || !Number.isFinite(target)) {
+        showToast('Enter numeric baseline and target values in the selected measurement unit.');
+        return;
+      }
+      const computedInitial = entryMode === 'ratio' ? Number(((num / den) * 100).toFixed(2)) : null;
       const month = `${document.getElementById('new-kpi-year').value}-${document.getElementById('new-kpi-month').value}`;
       const [year, monthNumber] = month.split('-');
       const label = new Date(Number(year), Number(monthNumber) - 1)
@@ -2451,7 +2602,9 @@
       }
       const block = segment === 'ABP' ? 'Mandia' : 'District Total';
       const id = 'kpi_' + Date.now();
-      const initialEntry = { block, month, label, num, den, pct: computedInitial, note: '' };
+      const initialEntry = entryMode === 'ratio'
+        ? { block, month, label, entry_mode: 'ratio', num, den, pct: computedInitial, note: '' }
+        : { block, month, label, entry_mode: 'value', value, unit, pct: null, note: '' };
       const newKpi = {
         id,
         segment,
@@ -2459,15 +2612,17 @@
         department: dept,
         sl_no: sl,
         name,
-        numerator_label: numeratorLabel,
-        denominator_label: denominatorLabel,
+        entry_mode: entryMode,
+        numerator_label: entryMode === 'ratio' ? numeratorLabel : '',
+        denominator_label: entryMode === 'ratio' ? denominatorLabel : '',
         periodicity: period,
         baseline_year: Number(year),
         baseline_val: baseline,
         target_val: target,
-        unit: '%',
-        numerator: num,
-        denominator: den,
+        unit,
+        numerator: entryMode === 'ratio' ? num : undefined,
+        denominator: entryMode === 'ratio' ? den : undefined,
+        value: entryMode === 'value' ? value : undefined,
         percentage: computedInitial,
         latest_todo: 'Initial configuration completed.',
         history: [initialEntry]
@@ -2482,8 +2637,11 @@
         block,
         month,
         label,
-        num,
-        den,
+        entry_mode: entryMode,
+        num: entryMode === 'ratio' ? num : value,
+        den: entryMode === 'ratio' ? den : null,
+        value: entryMode === 'value' ? value : undefined,
+        unit,
         pct: computedInitial,
         note: '',
         segment,
@@ -2522,6 +2680,7 @@
       const segment = document.getElementById('kpi-input-segment')?.value || 'ADP';
       const themeSelect = document.getElementById('kpi-input-theme');
       if (!themeSelect) return;
+      populateYearSelect('kpi-input-year', segment);
       const previousTheme = themeSelect.value;
       themeSelect.innerHTML = '';
       themesData[segment].forEach(theme => {
@@ -2563,9 +2722,9 @@
           <thead class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200 uppercase">
             <tr>
               <th class="px-4 py-3">Indicator</th>
-              <th class="px-4 py-3">Numerator definition + value</th>
-              <th class="px-4 py-3">Denominator definition + value</th>
-              <th class="px-4 py-3">Percentage</th>
+              <th class="px-4 py-3">Numerator / progress value</th>
+              <th class="px-4 py-3">Denominator / base</th>
+              <th class="px-4 py-3">Calculated % / reported value</th>
               <th class="px-4 py-3">Action / To-Do Note <span class="font-normal normal-case text-slate-400">(optional)</span></th>
             </tr>
           </thead>
@@ -2573,6 +2732,7 @@
             ${kpis.map(kpi => {
               const isDue = isEntryPeriodAllowed(kpi.periodicity, month);
               const entry = kpi.history.find(item => item.block === block && item.month === month);
+              const entryMode = entry ? getHistoryEntryMode(kpi, entry) : getKpiEntryMode(kpi);
               const id = escapeHtml(kpi.id);
               return `
                 <tr>
@@ -2583,29 +2743,46 @@
                     ${!isDue ? '<span class="mt-1 inline-block rounded bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-500">Not due this month</span>' : ''}
                   </td>
                   <td class="px-4 py-3">
-                    <input type="text" data-entry-num-label="${id}" value="${escapeHtml(kpi.numerator_label || '')}" placeholder="What are you counting?" aria-label="Numerator definition for ${escapeHtml(kpi.name)}" ${isDue ? '' : 'disabled'}>
-                    <input type="number" min="0" step="any" data-entry-num="${id}" value="${entry ? escapeHtml(entry.num) : ''}" placeholder="Numerator value" aria-label="Numerator value for ${escapeHtml(kpi.name)}" ${isDue ? '' : 'disabled'}>
+                    ${entryMode === 'ratio' ? `
+                      <input type="text" data-entry-num-label="${id}" value="${escapeHtml(kpi.numerator_label || entry?.numerator_label || '')}" placeholder="What are you counting?" aria-label="Numerator definition for ${escapeHtml(kpi.name)}" ${isDue ? '' : 'disabled'}>
+                      <input type="number" min="0" step="any" data-entry-num="${id}" data-entry-factor="${getKpiRatioFactor(kpi)}" data-entry-unit="${escapeHtml(kpi.unit || '%')}" value="${entry ? escapeHtml(entry.num) : ''}" placeholder="Numerator value" aria-label="Numerator value for ${escapeHtml(kpi.name)}" ${isDue ? '' : 'disabled'}>
+                    ` : `
+                      <span class="mb-1 block text-[10px] font-bold uppercase text-slate-500">Direct value · ${escapeHtml(kpi.unit || 'value')}</span>
+                      <input type="number" step="any" data-entry-value="${id}" data-entry-unit="${escapeHtml(kpi.unit || 'value')}" value="${entry ? escapeHtml(entry.value ?? entry.num ?? '') : ''}" placeholder="Enter ${escapeHtml(kpi.unit || 'value')}" aria-label="Progress value (${escapeHtml(kpi.unit || 'value')}) for ${escapeHtml(kpi.name)}" ${isDue ? '' : 'disabled'}>
+                    `}
                   </td>
                   <td class="px-4 py-3">
-                    <input type="text" data-entry-den-label="${id}" value="${escapeHtml(kpi.denominator_label || '')}" placeholder="What is the total/base?" aria-label="Denominator definition for ${escapeHtml(kpi.name)}" ${isDue ? '' : 'disabled'}>
-                    <input type="number" min="0.000001" step="any" data-entry-den="${id}" value="${entry ? escapeHtml(entry.den) : ''}" placeholder="Denominator value" aria-label="Denominator value for ${escapeHtml(kpi.name)}" ${isDue ? '' : 'disabled'}>
+                    ${entryMode === 'ratio' ? `
+                      <input type="text" data-entry-den-label="${id}" value="${escapeHtml(kpi.denominator_label || entry?.denominator_label || '')}" placeholder="What is the total/base?" aria-label="Denominator definition for ${escapeHtml(kpi.name)}" ${isDue ? '' : 'disabled'}>
+                      <input type="number" min="0.000001" step="any" data-entry-den="${id}" value="${entry ? escapeHtml(entry.den) : ''}" placeholder="Denominator value" aria-label="Denominator value for ${escapeHtml(kpi.name)}" ${isDue ? '' : 'disabled'}>
+                    ` : '<span class="text-xs italic text-slate-400">Not required for this KPI</span>'}
                   </td>
-                  <td class="px-4 py-3"><span data-entry-pct="${id}" class="inline-flex min-w-[76px] justify-center rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 font-black tabular-nums text-emerald-800">${entry ? Number(entry.pct).toFixed(2) : isDue ? '0.00' : '—'}${entry || isDue ? '%' : ''}</span></td>
+                  <td class="px-4 py-3"><span data-entry-result="${id}" class="inline-flex min-w-[76px] justify-center rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 font-black tabular-nums text-emerald-800">${entry ? formatKpiResult(kpi, entry) : isDue ? entryMode === 'ratio' ? '0.00%' : `— ${escapeHtml(kpi.unit || '')}` : '—'}</span></td>
                   <td class="px-4 py-3"><input type="text" data-entry-note="${id}" value="${entry ? escapeHtml(entry.note || '') : ''}" placeholder="Add an action or next step..." aria-label="Action note for ${escapeHtml(kpi.name)}" ${isDue ? '' : 'disabled'}></td>
                 </tr>`;
             }).join('')}
           </tbody>
         </table>`;
 
-      container.querySelectorAll('input[data-entry-num], input[data-entry-den]').forEach(input => {
+      container.querySelectorAll('input[data-entry-num], input[data-entry-den], input[data-entry-value]').forEach(input => {
         input.addEventListener('input', () => {
-          const id = input.getAttribute('data-entry-num') || input.getAttribute('data-entry-den');
-          const numerator = parseFloat(container.querySelector(`[data-entry-num="${CSS.escape(id)}"]`).value);
+          const id = input.getAttribute('data-entry-num') || input.getAttribute('data-entry-den') || input.getAttribute('data-entry-value');
+          const result = container.querySelector(`[data-entry-result="${CSS.escape(id)}"]`);
+          const directValue = container.querySelector(`[data-entry-value="${CSS.escape(id)}"]`);
+          if (directValue) {
+            const unit = directValue.dataset.entryUnit;
+            result.innerText = directValue.value === ''
+              ? `— ${unit}`
+              : formatDirectMetric(directValue.value, unit).replace(/&amp;/g, '&');
+            return;
+          }
+          const numeratorInput = container.querySelector(`[data-entry-num="${CSS.escape(id)}"]`);
+          const numerator = parseFloat(numeratorInput.value);
           const denominator = parseFloat(container.querySelector(`[data-entry-den="${CSS.escape(id)}"]`).value);
           const percentage = Number.isFinite(numerator) && Number.isFinite(denominator) && denominator > 0
-            ? ((numerator / denominator) * 100).toFixed(2)
+            ? ((numerator / denominator) * Number(numeratorInput.dataset.entryFactor)).toFixed(2)
             : '0.00';
-          container.querySelector(`[data-entry-pct="${CSS.escape(id)}"]`).innerText = `${percentage}%`;
+          result.innerText = formatRatioValue(percentage, numeratorInput.dataset.entryUnit);
         });
       });
     }
@@ -2752,18 +2929,37 @@
       for (const kpi of kpis) {
         if (!isEntryPeriodAllowed(kpi.periodicity, monthInput)) continue;
         const id = CSS.escape(kpi.id);
+        const directValueInput = document.querySelector(`[data-entry-value="${id}"]`);
         const numeratorLabelInput = document.querySelector(`[data-entry-num-label="${id}"]`);
         const numeratorInput = document.querySelector(`[data-entry-num="${id}"]`);
         const denominatorLabelInput = document.querySelector(`[data-entry-den-label="${id}"]`);
         const denominatorInput = document.querySelector(`[data-entry-den="${id}"]`);
         const noteInput = document.querySelector(`[data-entry-note="${id}"]`);
-        if (!numeratorLabelInput || !numeratorInput || !denominatorLabelInput || !denominatorInput || !noteInput) continue;
+        if (!noteInput) continue;
 
+        const note = noteInput.value.trim();
+
+        if (directValueInput) {
+          const valueText = directValueInput.value.trim();
+          if (!valueText && !note) continue;
+          if (!valueText) {
+            showToast(`Enter a progress value for "${kpi.name}" before saving its action note.`);
+            return;
+          }
+          const value = Number(valueText);
+          if (!Number.isFinite(value)) {
+            showToast(`Enter a valid progress value for "${kpi.name}".`);
+            return;
+          }
+          entries.push({ kpi, entryMode: 'value', value, unit: directValueInput.dataset.entryUnit, note });
+          continue;
+        }
+
+        if (!numeratorLabelInput || !numeratorInput || !denominatorLabelInput || !denominatorInput) continue;
         const numeratorLabel = numeratorLabelInput.value.trim();
         const numeratorText = numeratorInput.value.trim();
         const denominatorLabel = denominatorLabelInput.value.trim();
         const denominatorText = denominatorInput.value.trim();
-        const note = noteInput.value.trim();
         if (!numeratorText && !denominatorText && !note) continue;
         if (!numeratorLabel || !denominatorLabel) {
           showToast(`Enter both numerator and denominator definitions for "${kpi.name}".`);
@@ -2782,11 +2978,12 @@
         }
         entries.push({
           kpi,
+          entryMode: 'ratio',
           numeratorLabel,
           denominatorLabel,
           num,
           den,
-          pct: Number(((num / den) * 100).toFixed(2)),
+          pct: Number(((num / den) * getKpiRatioFactor(kpi)).toFixed(2)),
           note
         });
       }
@@ -2799,17 +2996,49 @@
         return;
       }
 
-      entries.forEach(({ kpi, numeratorLabel, denominatorLabel, num, den, pct, note }) => {
-        kpi.numerator_label = numeratorLabel;
-        kpi.denominator_label = denominatorLabel;
-        const entry = { block, month: monthInput, label, num, den, pct, note, numerator_label: numeratorLabel, denominator_label: denominatorLabel };
+      entries.forEach(item => {
+        const { kpi, note } = item;
+        const entry = item.entryMode === 'ratio'
+          ? {
+              block,
+              month: monthInput,
+              label,
+              entry_mode: 'ratio',
+              num: item.num,
+              den: item.den,
+              pct: item.pct,
+              note,
+              numerator_label: item.numeratorLabel,
+              denominator_label: item.denominatorLabel
+            }
+          : {
+              block,
+              month: monthInput,
+              label,
+              entry_mode: 'value',
+              value: item.value,
+              unit: item.unit,
+              pct: null,
+              note
+            };
+        if (item.entryMode === 'ratio') {
+          kpi.entry_mode = 'ratio';
+          kpi.numerator_label = item.numeratorLabel;
+          kpi.denominator_label = item.denominatorLabel;
+        }
         const existingIdx = kpi.history.findIndex(item => item.block === block && item.month === monthInput);
         if (existingIdx >= 0) kpi.history[existingIdx] = entry;
         else kpi.history.push(entry);
         kpi.history.sort((a, b) => a.month.localeCompare(b.month));
-        kpi.numerator = num;
-        kpi.denominator = den;
-        kpi.percentage = pct;
+        if (entry.entry_mode === 'value') {
+          kpi.value = item.value;
+          kpi.unit = item.unit;
+          kpi.entry_mode = 'value';
+        } else {
+          kpi.numerator = item.num;
+          kpi.denominator = item.den;
+          kpi.percentage = item.pct;
+        }
         if (note) kpi.latest_todo = note;
         pushToGoogleSheet({
           type: 'kpi_update',
@@ -2817,12 +3046,15 @@
           block,
           month: monthInput,
           label,
-          num,
-          den,
-          pct,
+          entry_mode: entry.entry_mode,
+          num: entry.entry_mode === 'ratio' ? entry.num : entry.value,
+          den: entry.entry_mode === 'ratio' ? entry.den : null,
+          value: entry.entry_mode === 'value' ? entry.value : undefined,
+          unit: entry.entry_mode === 'value' ? entry.unit : kpi.unit,
+          pct: entry.pct,
           note,
-          numerator_label: numeratorLabel,
-          denominator_label: denominatorLabel,
+          numerator_label: entry.numerator_label || '',
+          denominator_label: entry.denominator_label || '',
           updated_by: currentUser ? currentUser.username : 'unknown'
         });
       });
