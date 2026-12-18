@@ -657,6 +657,7 @@
             <option value="Gobardhana">Gobardhana Block Officer</option>
             <option value="Gomaphulbari">Gomaphulbari Block Officer</option>
             <option value="Kalgachia">Kalgachia Block Officer</option>
+            <option value="Nodal Officer">Nodal Officer (District Wide)</option>
           </select>
         </div>
 
@@ -673,7 +674,7 @@
         <p id="login-error" class="hidden text-rose-600 font-bold text-[11px] bg-rose-50 border border-rose-200 p-2 rounded-lg"></p>
 
         <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-[11px] text-slate-500">
-          <strong>Demo Credentials:</strong> <span id="demo-cred-hint">admin_barpeta / admin123</span>
+          <strong>Officer User ID:</strong> <span id="demo-cred-hint">district.admin</span>
         </div>
 
         <button type="submit" class="w-full py-2.5 rounded-lg bg-slate-950 hover:bg-slate-800 text-amber-400 font-bold uppercase tracking-wider transition">
@@ -902,16 +903,17 @@
     const allBlocks = ["Mandia", "Chenga", "Baghbor", "Ruposi", "Barpeta", "Bhowanipur", "Gobardhana", "Gomaphulbari", "Kalgachia"];
 
     const officerCredentials = {
-      "District Total": { user: "admin_barpeta", pass: "admin123" },
-      "Mandia": { user: "mandia_bdo", pass: "mandia123" },
-      "Chenga": { user: "chenga_bdo", pass: "chenga123" },
-      "Baghbor": { user: "baghbor_bdo", pass: "baghbor123" },
-      "Ruposi": { user: "ruposi_bdo", pass: "ruposi123" },
-      "Barpeta": { user: "barpeta_bdo", pass: "barpeta123" },
-      "Bhowanipur": { user: "bhowanipur_bdo", pass: "bhowanipur123" },
-      "Gobardhana": { user: "gobardhana_bdo", pass: "gobardhana123" },
-      "Gomaphulbari": { user: "gomaphulbari_bdo", pass: "gomaphulbari123" },
-      "Kalgachia": { user: "kalgachia_bdo", pass: "kalgachia123" }
+      "District Total": { user: "district.admin", hash: "637eb6ea091448c164c1df9e4be36ee787ad2eb490f33d0d3ff635be0a96c9c7" },
+      "Mandia": { user: "mandia.officer", hash: "6efad647a2fb5da2f310b9024d567eeebfa3a5d07270f6a051926a5c00426952" },
+      "Chenga": { user: "chenga.officer", hash: "e462d90f3ee8121e3cb2570ed2567cf8b35d6ea638ffea30ad4c0c5ad2d042db" },
+      "Baghbor": { user: "baghbor.officer", hash: "9dde70294fe700152c75127b5fd433d2098fbaff45a69091c8a35e14212a0b4e" },
+      "Ruposi": { user: "ruposi.officer", hash: "96bcb47fdb6966c4f3ca3510ae7cecaaf2c1055cc2b3533c9171e5f2987b38ce" },
+      "Barpeta": { user: "barpeta.officer", hash: "2a51513e21080715240ce0ea36a14fd2dc80888761061f60e9ad7d00fa4190af" },
+      "Bhowanipur": { user: "bhowanipur.officer", hash: "189de5267d51188a1cef98ff450f48ba23438729c4176203fcda1cedb6a89c73" },
+      "Gobardhana": { user: "gobardhana.officer", hash: "fdc8c1c09adf1c67e89cf3727546003e0f095d0d2d3b37fb95a529f06af46fa2" },
+      "Gomaphulbari": { user: "gomaphulbari.officer", hash: "92eb30429b575f6c538354fc67aa3ccc2991df8cc361e8dfe97749619b68ea92" },
+      "Kalgachia": { user: "kalgachia.officer", hash: "405255e5331f0f9f368a8fa67327e87f89c4142abdef44631a27af75f7dadd92" },
+      "Nodal Officer": { user: "nodal.officer", hash: "20f999c826316601a2e8f25f64a7b488d8282dd77fbbe6a3a39dfc841d767eca" }
     };
 
     let fundPhasesMaster = [
@@ -1459,7 +1461,13 @@
     function autofillDemoHint() {
       const role = document.getElementById('login-role').value;
       const cred = officerCredentials[role];
-      document.getElementById('demo-cred-hint').innerText = `${cred.user} / ${cred.pass}`;
+      document.getElementById('demo-cred-hint').innerText = cred.user;
+    }
+
+    async function sha256Hex(value) {
+      const data = new TextEncoder().encode(value);
+      const digest = await crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
     }
 
     function openWorkspaceOrLogin() {
@@ -1473,7 +1481,7 @@
       toggleModal('admin-modal');
     }
 
-    function handleLoginSubmit(e) {
+    async function handleLoginSubmit(e) {
       e.preventDefault();
       const role = document.getElementById('login-role').value;
       const user = document.getElementById('login-username').value.trim();
@@ -1481,19 +1489,20 @@
       const errEl = document.getElementById('login-error');
 
       const expected = officerCredentials[role];
-      if (expected && user === expected.user && pass === expected.pass) {
+      const passwordHash = await sha256Hex(pass);
+      if (expected && user === expected.user && passwordHash === expected.hash) {
         currentUser = { role, username: user };
         localStorage.setItem(STORAGE_KEYS.AUTH_USER, JSON.stringify(currentUser));
         errEl.classList.add('hidden');
         toggleModal('login-modal');
 
         document.getElementById('auth-btn-label').innerText =
-          role === 'District Total' ? 'District Admin' : `${role} Block`;
+          role === 'District Total' ? 'District Admin' : role === 'Nodal Officer' ? 'Nodal Officer' : `${role} Block`;
         document.getElementById('logout-btn').classList.remove('hidden');
 
         applyRoleAccess();
         toggleModal('admin-modal');
-        showToast(`Logged in as ${role === 'District Total' ? 'District Admin' : role + ' Block Officer'}.`);
+        showToast(`Logged in as ${role === 'District Total' ? 'District Admin' : role === 'Nodal Officer' ? 'Nodal Officer' : role + ' Block Officer'}.`);
       } else {
         errEl.innerText = 'Invalid User ID or Password for selected jurisdiction.';
         errEl.classList.remove('hidden');
@@ -1516,11 +1525,12 @@
       const tabCatalog = document.getElementById('btn-tab-kpi-management');
       const roleBadge = document.getElementById('workspace-role-badge');
 
-      if (currentUser.role === 'District Total') {
+      if (currentUser.role === 'District Total' || currentUser.role === 'Nodal Officer') {
         blockSelect.disabled = false;
+        if (currentUser.role === 'Nodal Officer') blockSelect.value = 'District Total';
         tabProject.classList.remove('hidden');
         tabCatalog.classList.remove('hidden');
-        roleBadge.innerText = 'District Admin (All 9 Blocks)';
+        roleBadge.innerText = currentUser.role === 'Nodal Officer' ? 'Nodal Officer (District Wide)' : 'District Admin (All 9 Blocks)';
       } else {
         blockSelect.value = currentUser.role;
         blockSelect.disabled = true;
